@@ -1,56 +1,34 @@
-# Door 24: your Shopify theme
+# Afterglow: עיצוב Shopify לחנות לדים
 
-A custom Shopify theme for a mystery advent-calendar store (24 surprise figures per box).
+עיצוב כהה וזוהר לחנות של תאורת חדר (מקרנים, מנורות, פסי לד).
 
-- **Theme files:** `shopify-theme/`
-- **Ready-to-upload file:** `door24-shopify-theme.zip`
+- **קבצי העיצוב:** `shopify-theme/`
+- **קובץ להעלאה ל-Shopify:** `led-shopify-theme.zip`
 
-## What's in it
+## מה יש בעיצוב
+- **דף הבית:** מנורה זוהרת בחושך, וכפתורי "Pick a vibe" שמחליפים את צבע הזוהר (תכלת, ורוד, סגול, שקיעה), כמו שלט של לד אמיתי.
+  - כשבוחרים מוצר או תמונה, היא מופיעה במקום המנורה המצוירת.
+- **כרטיסי מוצרים:** כשמעבירים את העכבר על מוצר, הוא זוהר בצבע משלו.
+- **סל קניות נפתח מהצד:**
+  - פס התקדמות זוהר למשלוח חינם (כרגע ₪199).
+  - הצעות "Complete the glow" למוצרים נוספים.
+- **דפי מוצר:** כפתורי אפשרויות, התראת "Only X left!" כשהמלאי נמוך, ו-Shop Pay.
+- **עוד:** חיפוש חי, סינון ומיון בדפי אוספים, שאלות נפוצות, הרשמה לניוזלטר, וגם בלוג, צור קשר וחשבונות לקוח.
+- **עריכה:** כל טקסט, צבע ותמונה ניתנים לשינוי בעורך של Shopify, בלי קוד.
 
-- **Advent Grid homepage hero:** 24 calendar doors that swing open when clicked to show what's
-  behind them. From December 1–24, today's door is highlighted automatically. The site remembers
-  which doors a visitor already opened.
-- **Drop countdown:** a live timer to your next release. You pick the date and hour in the
-  editor; it uses your store's time zone.
-- **Slide-out cart:** opens when someone adds a product. It includes:
-  - a free-shipping progress bar
-  - "Add one more box" suggestions
-- **Product page:** image gallery and option buttons. Shows "Only X left!" when stock is low,
-  plus Shop Pay buttons and FAQ-style tabs (What's inside, Shipping, Safety).
-- **Collection pages:** filters, sorting and pages of products.
-- **Live search:** results appear as you type.
-- **Also included:** FAQ, email signup, an "unboxing" video/image section, "Shop by theme" tiles,
-  blog, contact page, customer accounts, password page and gift cards.
-- **Editable in Shopify:** every word, image, color and font can be changed in Shopify's theme
-  editor. No code needed.
+## התקנה (בערך 2 דקות)
+1. הורד את `led-shopify-theme.zip` ואל תפתח אותו.
+2. בניהול של Shopify, היכנס ל-**Online Store ← Themes**.
+3. לחץ על **Add theme ← Upload zip file** ובחר את הקובץ.
+4. התבנית **Afterglow** תופיע ברשימה. לחץ **Customize** כדי לערוך אותה.
+5. לחץ **Publish** רק כשהכול מוכן. עד אז האתר הקיים לא משתנה.
 
-## Install it (about 2 minutes, no code)
+## לפני שמפרסמים
+- **שם החנות:** השם כרגע הוא "qhi0 xenve7 66", והוא מופיע בכותרת ובאותיות הענק בתחתית. משנים אותו ב-Settings ← General.
+- **אוספים:** צור ב-Products ← Collections אוסף אוטומטי לפי תגית:
+  - `Best Sellers`
+  - `Projectors`
 
-1. Download `door24-shopify-theme.zip` (don't unzip it).
-2. In Shopify admin go to **Online Store → Themes**.
-3. Click **Add theme → Upload zip file** and choose the zip.
-4. The theme appears in your theme library as **Door 24**. Click **Customize** to edit it.
-5. When you're happy, click **Publish**. Until then, your current live site stays unchanged.
-
-## Make it yours (in Customize)
-
-- **Logo:** Header section → Logo.
-- **Colors and fonts:** Theme settings (paint-brush icon) → Colors / Typography.
-- **Doors:** click the *Advent grid hero* section. Each door can have:
-  - a caption
-  - a figure picture or a product's photo
-  - a size and color
-- **Countdown date:** *Drop countdown* section → Date (format `2026-12-24`), Hour, Minute.
-- **Free shipping amount:** Theme settings → Cart → Free shipping minimum.
-  This only changes the bar's message. Your real rates are in Settings → Shipping.
-- **Upsell products:** Theme settings → Cart → Suggest products from.
-- **Menus:** Online Store → Navigation. The header uses **Main menu** and the footer uses **Footer**.
-
-## Before you go live
-
-- Replace the sample wording with your real policies:
-  - shipping times in the FAQ
-  - the returns tab on product pages
-  - the safety/age warning
-- Only sell licensed products for movie, TV or brand characters. The theme itself uses no brand
-  names or logos.
+  אחר כך בחר אותם בחלק **Shop by vibe** בדף הבית.
+- **משלוח חינם:** הסכום בפס (₪199) רק מציג הודעה. מחירי המשלוח האמיתיים נקבעים ב-Settings ← Shipping.
+- **טקסטים לדוגמה:** את התשובות בשאלות הנפוצות ובלשונית המשלוח צריך להחליף במדיניות האמיתית שלך.

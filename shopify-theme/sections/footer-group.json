@@ -8,8 +8,8 @@
         "newsletter": {
           "type": "newsletter",
           "settings": {
-            "heading": "Get first dibs on the next drop",
-            "text": "<p>Drop dates, restocks and secret chase reveals. No spam.</p>"
+            "heading": "Be first to see new lights",
+            "text": "<p>New arrivals and restocks. No spam.</p>"
           }
         },
         "shop": {
@@ -30,7 +30,7 @@
           "type": "text",
           "settings": {
             "heading": "About",
-            "text": "<p>Mystery advent calendars packed with 24 collectible figures from the movies, shows and trends you love.</p>"
+            "text": "<p>Galaxy projectors, sunset lamps and LED lights that turn any room into a mood.</p>"
           }
         }
       },

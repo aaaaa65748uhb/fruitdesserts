@@ -11,13 +11,25 @@
   assign body_weight_medium = body_font_medium.weight | default: body_font.weight
   assign body_weight_bold = body_font_bold.weight | default: 700
 
-  assign light_text = '#FFFFFF'
-  assign dark_text = settings.color_ink
+  comment
+    Whichever of page background / text is darker becomes the "dark" contrast
+    color, so the theme works in both light and dark designs.
+  endcomment
+  assign bg_brightness = settings.color_background | color_brightness
+  assign ink_brightness = settings.color_ink | color_brightness
+  if ink_brightness < bg_brightness
+    assign dark_text = settings.color_ink
+    assign light_text = settings.color_background
+  else
+    assign dark_text = settings.color_background
+    assign light_text = settings.color_ink
+  endif
 
   assign cherry_brightness = settings.color_cherry | color_brightness
   assign razz_brightness = settings.color_razz | color_brightness
   assign apple_brightness = settings.color_apple | color_brightness
   assign mango_brightness = settings.color_mango | color_brightness
+  assign panel_brightness = settings.color_panel | color_brightness
 
   if cherry_brightness > 115
     assign on_cherry = dark_text
@@ -38,6 +50,11 @@
     assign on_mango = dark_text
   else
     assign on_mango = light_text
+  endif
+  if panel_brightness > 115
+    assign on_panel = dark_text
+  else
+    assign on_panel = light_text
   endif
 -%}
 {% style %}
@@ -69,6 +86,10 @@
     --on-razz: {{ on_razz }};
     --on-apple: {{ on_apple }};
     --on-mango: {{ on_mango }};
+    --color-panel: {{ settings.color_panel }};
+    --on-panel: {{ on_panel }};
+    --color-dark: {{ dark_text }};
+    --color-light: {{ light_text }};
     --color-button: {{ settings.color_button }};
     --color-button-text: {{ settings.color_button_text }};
     --color-button-hover: {{ settings.color_button_hover }};

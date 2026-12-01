@@ -571,6 +571,24 @@
   customElements.define('advent-grid', AdventGrid);
 
   /* ======================================================================
+     Glow hero: vibe buttons change the glow color
+     ====================================================================== */
+  class GlowHero extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener('click', (event) => {
+        const chip = event.target.closest('[data-vibe]');
+        if (!chip || !this.contains(chip)) return;
+        this.querySelectorAll('[data-vibe]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(button === chip));
+        });
+        this.style.setProperty('--vibe', chip.dataset.vibe);
+        announce(chip.dataset.announce);
+      });
+    }
+  }
+  customElements.define('glow-hero', GlowHero);
+
+  /* ======================================================================
      Drop countdown
      ====================================================================== */
   class DropCountdown extends HTMLElement {

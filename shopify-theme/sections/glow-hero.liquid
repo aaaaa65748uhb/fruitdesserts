@@ -1,0 +1,207 @@
+{%- comment -%}
+  Glow hero: a lamp (product photo, or a CSS-drawn orb until one is chosen)
+  glowing in the dark. "Pick a vibe" buttons change the glow color, like the
+  remote of a real LED light.
+{%- endcomment -%}
+{%- liquid
+  assign first_vibe = section.blocks.first.settings.color | default: settings.color_apple
+  assign hero_image = section.settings.image
+  if hero_image == blank and section.settings.product != blank
+    assign hero_image = section.settings.product.featured_image
+  endif
+  assign heading_tag = section.settings.heading_tag | default: 'h1'
+  assign vibes_id = 'Vibes-' | append: section.id
+-%}
+<glow-hero
+  class="glow-hero{% if section.settings.image_blend == 'screen' %} glow-hero--screen{% endif %}"
+  style="--vibe: {{ first_vibe }}"
+>
+  <div class="glow-hero__wash" aria-hidden="true"></div>
+  <div class="page-width glow-hero__inner">
+    <div class="glow-hero__copy">
+      {%- if section.settings.heading != blank -%}
+        <{{ heading_tag }} class="display glow-hero__heading">{{ section.settings.heading }}</{{ heading_tag }}>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="lead glow-hero__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+      <div class="glow-hero__actions">
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--large">
+            {{- section.settings.button_label | escape -}}
+            {%- render 'icon', icon: 'arrow-right', class: 'icon--small' -%}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}
+          <a href="{{ section.settings.secondary_link | default: routes.collections_url }}" class="btn btn--large btn--secondary">
+            {{- section.settings.secondary_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="vibes" role="group" aria-labelledby="{{ vibes_id }}">
+          <span class="vibes__label label" id="{{ vibes_id }}">{{ section.settings.vibes_label | escape }}</span>
+          {%- for block in section.blocks -%}
+            {%- assign vibe_announce = 'sections.glow_hero.vibe_selected_html' | t: name: block.settings.label -%}
+            <button
+              type="button"
+              class="vibe"
+              data-vibe="{{ block.settings.color }}"
+              data-announce="{{ vibe_announce | escape }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+              style="--swatch: {{ block.settings.color }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="vibe__swatch" aria-hidden="true"></span>
+              {{- block.settings.label | escape -}}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="glow-hero__stage">
+      <div class="glow-hero__halo" aria-hidden="true"></div>
+      {%- if hero_image != blank -%}
+        {{
+          hero_image
+          | image_url: width: 1400
+          | image_tag:
+            loading: 'eager',
+            fetchpriority: 'high',
+            widths: '500, 700, 900, 1100, 1400',
+            sizes: '(min-width: 990px) 42vw, 90vw',
+            class: 'glow-hero__img'
+        }}
+      {%- else -%}
+        <div class="glow-hero__lamp" aria-hidden="true">
+          <span class="glow-hero__orb"></span>
+          <span class="glow-hero__stand"></span>
+        </div>
+      {%- endif -%}
+      <div class="glow-hero__floor" aria-hidden="true"></div>
+    </div>
+  </div>
+</glow-hero>
+
+{% schema %}
+{
+  "name": "Glow hero",
+  "class": "glow-hero-section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Italic words glow in the selected vibe color.",
+      "default": "Turn off the lights. <em>Turn on the mood.</em>"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Galaxy projectors, sunset lamps and LED strips that turn any room into a scene."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop all lights"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Second button label",
+      "default": "Browse collections"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Second button link"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "A product photo works best. Leave empty to show a glowing lamp drawing."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Or use a product's photo"
+    },
+    {
+      "type": "select",
+      "id": "image_blend",
+      "label": "Photo background",
+      "options": [
+        { "value": "none", "label": "Show as is" },
+        { "value": "screen", "label": "Hide a black background" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Vibe buttons"
+    },
+    {
+      "type": "text",
+      "id": "vibes_label",
+      "label": "Label",
+      "default": "Pick a vibe"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "vibe",
+      "name": "Vibe",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Name",
+          "default": "Ocean"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Glow color",
+          "default": "#2DE2FF"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Glow hero",
+      "blocks": [
+        { "type": "vibe", "settings": { "label": "Ocean", "color": "#2DE2FF" } },
+        { "type": "vibe", "settings": { "label": "Neon pink", "color": "#FF3DCB" } },
+        { "type": "vibe", "settings": { "label": "Galaxy", "color": "#8A5CFF" } },
+        { "type": "vibe", "settings": { "label": "Sunset", "color": "#FF8A3D" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,8 +1,8 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Door 24",
-    "theme_version": "1.0.0",
+    "theme_name": "Afterglow",
+    "theme_version": "2.0.0",
     "theme_author": "Custom build",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
@@ -18,43 +18,50 @@
         "type": "color",
         "id": "color_background",
         "label": "Page background",
-        "default": "#FCFAFF"
+        "default": "#08070E"
       },
       {
         "type": "color",
         "id": "color_ink",
-        "label": "Ink",
-        "info": "Text, outlines and dark sections.",
-        "default": "#160F29"
+        "label": "Text",
+        "info": "Main text color. Keep it high-contrast against the page background.",
+        "default": "#F3F0FA"
+      },
+      {
+        "type": "color",
+        "id": "color_panel",
+        "label": "Panels",
+        "info": "Footer, dark bands and raised surfaces.",
+        "default": "#15121F"
       },
       {
         "type": "header",
-        "content": "Candy colors",
-        "info": "Used for calendar doors, product cards, countdown tiles and highlights. Text on top switches between ink and white automatically for contrast."
+        "content": "Glow colors",
+        "info": "Used for highlights, product tiles, collection cards and glows. Text on top switches between light and dark automatically for contrast."
       },
       {
         "type": "color",
         "id": "color_cherry",
-        "label": "Cherry",
-        "default": "#FF3D6E"
+        "label": "Glow 1 (pink)",
+        "default": "#FF3DCB"
       },
       {
         "type": "color",
         "id": "color_razz",
-        "label": "Blue raspberry",
-        "default": "#3B5BFF"
+        "label": "Glow 2 (violet)",
+        "default": "#7445FF"
       },
       {
         "type": "color",
         "id": "color_apple",
-        "label": "Sour apple",
-        "default": "#C5F23A"
+        "label": "Glow 3 (cyan)",
+        "default": "#2DE2FF"
       },
       {
         "type": "color",
         "id": "color_mango",
-        "label": "Mango",
-        "default": "#FFB21F"
+        "label": "Glow 4 (sunset)",
+        "default": "#FF8A3D"
       },
       {
         "type": "header",
@@ -64,25 +71,25 @@
         "type": "color",
         "id": "color_button",
         "label": "Button background",
-        "default": "#160F29"
+        "default": "#2DE2FF"
       },
       {
         "type": "color",
         "id": "color_button_text",
         "label": "Button text",
-        "default": "#FFFFFF"
+        "default": "#08070E"
       },
       {
         "type": "color",
         "id": "color_button_hover",
         "label": "Button hover background",
-        "default": "#FF3D6E"
+        "default": "#FF3DCB"
       },
       {
         "type": "color",
         "id": "color_button_hover_text",
         "label": "Button hover text",
-        "default": "#160F29"
+        "default": "#08070E"
       }
     ]
   },
@@ -174,9 +181,9 @@
       {
         "type": "checkbox",
         "id": "card_blend_images",
-        "label": "Blend white photo backgrounds into the card color",
-        "info": "Best for product photos shot on plain white.",
-        "default": true
+        "label": "Blend white photo backgrounds into the tile",
+        "info": "Only for light page backgrounds. Leave off for dark designs.",
+        "default": false
       },
       {
         "type": "checkbox",
@@ -232,7 +239,7 @@
         "id": "free_shipping_threshold",
         "label": "Free shipping minimum",
         "info": "In your store's main currency. Use 0 to hide the bar. The bar only shows to shoppers browsing in your main currency. This doesn't change your real shipping rates. Set those in Settings > Shipping.",
-        "default": 50
+        "default": 199
       },
       {
         "type": "header",
@@ -248,7 +255,7 @@
         "type": "text",
         "id": "cart_upsell_heading",
         "label": "Heading",
-        "default": "Add one more box"
+        "default": "Complete the glow"
       },
       {
         "type": "collection",

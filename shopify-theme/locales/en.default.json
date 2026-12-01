@@ -32,11 +32,11 @@
     "search": {
       "title": "Search",
       "open": "Open search",
-      "placeholder": "Search calendars, themes, figures…",
+      "placeholder": "Search projectors, lamps, strips…",
       "products": "Products",
-      "collections": "Themes",
+      "collections": "Collections",
       "pages": "Pages",
-      "no_results": "Nothing behind this door for \"{{ terms }}\". Try another word.",
+      "no_results": "Nothing lit up for \"{{ terms }}\". Try another word.",
       "view_all": "See all results for \"{{ terms }}\"",
       "results_summary": {
         "one": "{{ count }} result for {{ terms }}",
@@ -85,7 +85,10 @@
       "view_all": "View all"
     },
     "collection_list": {
-      "placeholder": "Your theme"
+      "placeholder": "Your collection"
+    },
+    "glow_hero": {
+      "vibe_selected_html": "Glow color: {{ name }}"
     }
   },
   "products": {
@@ -95,7 +98,7 @@
       "unavailable": "Unavailable",
       "on_sale": "Sale",
       "choose_options": "Choose options",
-      "placeholder_title": "Mystery calendar",
+      "placeholder_title": "Galaxy projector",
       "quantity": "Quantity",
       "decrease_quantity": "Decrease quantity",
       "increase_quantity": "Increase quantity",
@@ -137,14 +140,14 @@
       "to": "To"
     },
     "empty": {
-      "title": "No calendars here yet",
-      "text": "Try removing a filter or check back after the next drop."
+      "title": "Nothing here yet",
+      "text": "Try removing a filter or check back soon."
     }
   },
   "search": {
     "title": "Search",
     "submit": "Search",
-    "prompt": "Type a theme, character or trend to find your calendar.",
+    "prompt": "Search for a projector, a lamp or a color.",
     "types": {
       "product": "Product",
       "page": "Page",
@@ -176,8 +179,8 @@
     },
     "empty": {
       "title": "Your cart is empty",
-      "text": "All 24 doors are still waiting for you.",
-      "button": "Shop calendars",
+      "text": "Your room is still in the dark.",
+      "button": "Shop lights",
       "login_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to check out faster."
     },
     "free_shipping": {
@@ -190,7 +193,7 @@
     "label": "Email",
     "placeholder": "Your email",
     "button": "Sign up",
-    "success": "You're on the list. Watch your inbox on drop day!"
+    "success": "You're on the list. New lights are coming your way."
   },
   "contact": {
     "name": "Name",
@@ -220,9 +223,9 @@
   },
   "templates": {
     "404": {
-      "title": "This door is empty",
-      "subtext": "The page you're looking for isn't here. Maybe it's behind another door.",
-      "button": "Shop calendars"
+      "title": "Lights out",
+      "subtext": "This page doesn't exist. Let's get you somewhere brighter.",
+      "button": "Shop lights"
     }
   },
   "password": {

@@ -5,8 +5,8 @@
     "announcement": {
       "type": "announcement-bar",
       "settings": {
-        "text": "New calendar drops every month. Sign up for first dibs.",
-        "tone": "apple"
+        "text": "Turn off the lights. Turn on the mood.",
+        "tone": "ink"
       }
     },
     "header": {
