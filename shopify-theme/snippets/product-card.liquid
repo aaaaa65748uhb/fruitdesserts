@@ -84,7 +84,7 @@
           {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'quick-add-form' -%}
             <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
             <div class="form-error" data-form-error role="alert" hidden></div>
-            <button type="submit" name="add" class="btn btn--small btn--full">
+            <button type="submit" name="add" class="btn btn--small btn--secondary btn--full">
               {{- 'products.product.add_to_cart' | t -}}
               <span class="sr-only">: {{ product.title | escape }}</span>
             </button>

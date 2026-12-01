@@ -7,13 +7,6 @@
           "type": "title",
           "settings": {}
         },
-        "subtitle": {
-          "type": "text",
-          "settings": {
-            "text": "Turn any room into a mood.",
-            "style": "subtitle"
-          }
-        },
         "price": {
           "type": "price",
           "settings": {}
@@ -39,13 +32,6 @@
             "show_dynamic_checkout": true
           }
         },
-        "callout": {
-          "type": "text",
-          "settings": {
-            "text": "Plug in, pick a color, relax.",
-            "style": "callout"
-          }
-        },
         "description": {
           "type": "description",
           "settings": {}
@@ -53,8 +39,8 @@
         "tab_inside": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "In the box",
-            "content": "<p>Everything included is listed in the product description above.</p>"
+            "heading": "What's in the box",
+            "content": "<p>Everything included is listed in the product description.</p>"
           }
         },
         "tab_shipping": {
@@ -67,34 +53,56 @@
         "tab_safety": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Care & safety",
+            "heading": "Care and safety",
             "content": "<p>Don't look straight into the light source. Keep away from water unless the product says it's waterproof. Unplug when not in use for long periods.</p>"
+          }
+        },
+        "trust_shipping": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "truck",
+            "text": "Free shipping on orders over ₪199"
+          }
+        },
+        "trust_tracking": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "shield",
+            "text": "Tracked delivery to your door"
+          }
+        },
+        "trust_checkout": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
           }
         }
       },
       "block_order": [
         "title",
-        "subtitle",
         "price",
         "inventory",
         "variant_picker",
         "quantity",
         "buy_buttons",
-        "callout",
+        "trust_shipping",
+        "trust_tracking",
+        "trust_checkout",
         "description",
         "tab_inside",
         "tab_shipping",
         "tab_safety"
       ],
       "settings": {
-        "media_tone": "razz",
+        "media_tone": "sunken",
         "blend_images": false
       }
     },
     "related": {
       "type": "related-products",
       "settings": {
-        "heading": "Complete the setup",
+        "heading": "You may also like",
         "products_to_show": 4
       }
     }

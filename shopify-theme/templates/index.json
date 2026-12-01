@@ -1,67 +1,66 @@
 {
   "sections": {
     "hero": {
-      "type": "glow-hero",
+      "type": "image-hero",
+      "settings": {
+        "overlay": 45,
+        "height": "large",
+        "content_position": "bottom-left",
+        "heading": "Light that sets the mood",
+        "heading_tag": "h1",
+        "text": "Projectors, lamps and LED strips for bedrooms, gaming setups and living rooms.",
+        "button_label": "Shop all lighting",
+        "button_link": "shopify://collections/all",
+        "secondary_label": "Shop by category"
+      }
+    },
+    "benefits": {
+      "type": "value-props",
       "blocks": {
-        "vibe_ocean": {
-          "type": "vibe",
+        "b1": {
+          "type": "benefit",
           "settings": {
-            "label": "Ocean",
-            "color": "#2DE2FF"
+            "icon": "truck",
+            "title": "Free shipping over ₪199",
+            "text": "Applied automatically at checkout."
           }
         },
-        "vibe_pink": {
-          "type": "vibe",
+        "b2": {
+          "type": "benefit",
           "settings": {
-            "label": "Neon pink",
-            "color": "#FF3DCB"
+            "icon": "shield",
+            "title": "Tracked delivery",
+            "text": "We email your tracking link when your order ships."
           }
         },
-        "vibe_galaxy": {
-          "type": "vibe",
+        "b3": {
+          "type": "benefit",
           "settings": {
-            "label": "Galaxy",
-            "color": "#8A5CFF"
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Encrypted payments powered by Shopify."
           }
         },
-        "vibe_sunset": {
-          "type": "vibe",
+        "b4": {
+          "type": "benefit",
           "settings": {
-            "label": "Sunset",
-            "color": "#FF8A3D"
+            "icon": "chat",
+            "title": "Here to help",
+            "text": "Questions about an order? Message us anytime."
           }
         }
       },
       "block_order": [
-        "vibe_ocean",
-        "vibe_pink",
-        "vibe_galaxy",
-        "vibe_sunset"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ],
       "settings": {
-        "heading": "Turn off the lights. <em>Turn on the mood.</em>",
-        "heading_tag": "h1",
-        "text": "Galaxy projectors, sunset lamps and LED strips that turn any room into a scene.",
-        "button_label": "Shop all lights",
-        "button_link": "shopify://collections/all",
-        "secondary_label": "Browse collections",
-        "image_blend": "none",
-        "vibes_label": "Pick a vibe"
+        "label": "Why shop with us"
       }
     },
-    "featured": {
-      "type": "featured-collection",
-      "settings": {
-        "heading": "Light it up",
-        "text": "Projectors, lamps and strips that change a room the second you switch them on.",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "columns_mobile": "2",
-        "show_view_all": true
-      }
-    },
-    "vibes": {
+    "categories": {
       "type": "collection-list",
       "blocks": {
         "c1": {
@@ -88,19 +87,31 @@
         "c4"
       ],
       "settings": {
-        "heading": "Shop by vibe",
+        "heading": "Shop by category",
         "columns_desktop": 4
       }
     },
-    "glow": {
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Featured lighting",
+        "text": "Our current favorites for bedrooms, desks and gaming setups.",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_view_all": true
+      }
+    },
+    "story": {
       "type": "media-text",
       "settings": {
         "media_ratio": "landscape",
         "media_position": "left",
-        "heading": "Watch it glow",
-        "text": "<p>Plug in, pick a color, press play. Turn a bedroom, a gaming setup or a living room into a scene in seconds.</p>",
+        "heading": "Made for dark rooms",
+        "text": "<p>Projectors and lamps look their best after sunset. Place one on a shelf or desk, point it at a light wall or ceiling, and choose a color or effect with the remote.</p>",
         "button_label": "Shop projectors",
-        "tone": "light",
+        "tone": "sunken",
         "media_tone": "razz"
       }
     },
@@ -131,15 +142,15 @@
         "q4": {
           "type": "question",
           "settings": {
-            "question": "Where do projectors look best?",
-            "answer": "<p>In a dark room, on a light, flat ceiling or wall. The darker the room, the brighter the effect.</p>"
+            "question": "Where do projectors work best?",
+            "answer": "<p>In a dark room, on a light, flat ceiling or wall. The darker the room, the clearer the effect.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
-            "question": "What if my light arrives damaged?",
-            "answer": "<p>Message us with a photo and your order number and we'll sort it out.</p>"
+            "question": "What if my order arrives damaged?",
+            "answer": "<p>Message us with a photo and your order number and we'll make it right.</p>"
           }
         }
       },
@@ -151,24 +162,25 @@
         "q5"
       ],
       "settings": {
-        "heading": "Good to know",
-        "text": "<p>Still have a question? Message us and a real person will answer.</p>"
+        "heading": "Frequently asked questions",
+        "text": "<p>Can't find what you're looking for? Contact us and we'll get back to you.</p>"
       }
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "heading": "Be first to see new lights",
-        "text": "<p>New arrivals and restocks, straight to your inbox. Unsubscribe anytime.</p>",
-        "tone": "razz"
+        "heading": "Join our newsletter",
+        "text": "<p>Hear about new products and offers first. Unsubscribe anytime.</p>",
+        "tone": "ink"
       }
     }
   },
   "order": [
     "hero",
+    "benefits",
+    "categories",
     "featured",
-    "vibes",
-    "glow",
+    "story",
     "faq",
     "newsletter"
   ]

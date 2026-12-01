@@ -5,7 +5,7 @@
     "announcement": {
       "type": "announcement-bar",
       "settings": {
-        "text": "Turn off the lights. Turn on the mood.",
+        "text": "Free shipping on orders over ₪199",
         "tone": "ink"
       }
     },

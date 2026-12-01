@@ -5,7 +5,7 @@
 <section class="section-pad newsletter tone-{{ section.settings.tone }} band" aria-labelledby="{{ heading_id }}">
   <div class="page-width newsletter__inner">
     <div>
-      <h2 class="display" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+      <h2 class="h1" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
       {%- if section.settings.text != blank -%}
         <div class="rte lead">{{ section.settings.text }}</div>
       {%- endif -%}
@@ -46,13 +46,13 @@
       "type": "inline_richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "Be first to see new lights"
+      "default": "Join our newsletter"
     },
     {
       "type": "richtext",
       "id": "text",
       "label": "Text",
-      "default": "<p>New arrivals and restocks, straight to your inbox. Unsubscribe anytime.</p>"
+      "default": "<p>Hear about new products and offers first. Unsubscribe anytime.</p>"
     },
     {
       "type": "select",
@@ -65,7 +65,7 @@
         { "value": "mango", "label": "Mango" },
         { "value": "ink", "label": "Ink" }
       ],
-      "default": "cherry"
+      "default": "ink"
     }
   ],
   "presets": [

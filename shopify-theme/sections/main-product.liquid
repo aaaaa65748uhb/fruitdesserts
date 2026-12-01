@@ -197,6 +197,14 @@
               <div class="product__description rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
             {%- endif -%}
 
+          {%- when 'trust_item' -%}
+            {%- if block.settings.text != blank -%}
+              <p class="trust-item" {{ block.shopify_attributes }}>
+                {%- render 'icon', icon: block.settings.icon, class: 'icon--small' -%}
+                <span>{{ block.settings.text }}</span>
+              </p>
+            {%- endif -%}
+
           {%- when 'collapsible_tab' -%}
             <details class="accordion" {{ block.shopify_attributes }}>
               <summary>
@@ -228,13 +236,28 @@
       "id": "media_tone",
       "label": "Image background color",
       "options": [
-        { "value": "cherry", "label": "Cherry" },
-        { "value": "razz", "label": "Blue raspberry" },
-        { "value": "apple", "label": "Sour apple" },
-        { "value": "mango", "label": "Mango" },
-        { "value": "sunken", "label": "Soft gray" }
+        {
+          "value": "cherry",
+          "label": "Cherry"
+        },
+        {
+          "value": "razz",
+          "label": "Blue raspberry"
+        },
+        {
+          "value": "apple",
+          "label": "Sour apple"
+        },
+        {
+          "value": "mango",
+          "label": "Mango"
+        },
+        {
+          "value": "sunken",
+          "label": "Soft gray"
+        }
       ],
-      "default": "mango"
+      "default": "sunken"
     },
     {
       "type": "checkbox",
@@ -260,17 +283,25 @@
         {
           "type": "inline_richtext",
           "id": "text",
-          "label": "Text",
-          "default": "Turn any room into a mood."
+          "label": "Text"
         },
         {
           "type": "select",
           "id": "style",
           "label": "Style",
           "options": [
-            { "value": "body", "label": "Body" },
-            { "value": "subtitle", "label": "Subtitle" },
-            { "value": "callout", "label": "Callout" }
+            {
+              "value": "body",
+              "label": "Body"
+            },
+            {
+              "value": "subtitle",
+              "label": "Subtitle"
+            },
+            {
+              "value": "callout",
+              "label": "Callout"
+            }
           ],
           "default": "subtitle"
         }
@@ -355,6 +386,46 @@
           "type": "page",
           "id": "page",
           "label": "Content from a page"
+        }
+      ]
+    },
+    {
+      "type": "trust_item",
+      "name": "Trust line",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Delivery truck"
+            },
+            {
+              "value": "lock",
+              "label": "Lock"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "return",
+              "label": "Return arrow"
+            },
+            {
+              "value": "chat",
+              "label": "Chat bubble"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Free shipping on orders over ₪199"
         }
       ]
     }

@@ -32,11 +32,11 @@
     "search": {
       "title": "Search",
       "open": "Open search",
-      "placeholder": "Search projectors, lamps, strips…",
+      "placeholder": "Search lighting",
       "products": "Products",
       "collections": "Collections",
       "pages": "Pages",
-      "no_results": "Nothing lit up for \"{{ terms }}\". Try another word.",
+      "no_results": "No results for \"{{ terms }}\". Try a different search.",
       "view_all": "See all results for \"{{ terms }}\"",
       "results_summary": {
         "one": "{{ count }} result for {{ terms }}",
@@ -64,15 +64,6 @@
     }
   },
   "sections": {
-    "advent": {
-      "door_label_html": "Door {{ number }}",
-      "door_reveal_html": "Door {{ number }} opened: {{ caption }}",
-      "door_opened_html": "Door {{ number }} opened",
-      "close_all": "Close all doors",
-      "doors_reset": "All doors closed",
-      "progress": "[opened] of [total] doors opened",
-      "today": "Today"
-    },
     "countdown": {
       "timer_label": "Time left until the drop",
       "drop_date": "Drop starts {{ date }}",
@@ -86,9 +77,6 @@
     },
     "collection_list": {
       "placeholder": "Your collection"
-    },
-    "glow_hero": {
-      "vibe_selected_html": "Glow color: {{ name }}"
     }
   },
   "products": {
@@ -98,7 +86,7 @@
       "unavailable": "Unavailable",
       "on_sale": "Sale",
       "choose_options": "Choose options",
-      "placeholder_title": "Galaxy projector",
+      "placeholder_title": "Product name",
       "quantity": "Quantity",
       "decrease_quantity": "Decrease quantity",
       "increase_quantity": "Increase quantity",
@@ -115,10 +103,10 @@
         "unit_price": "Unit price"
       },
       "inventory": {
-        "in_stock": "In stock, ready to ship",
+        "in_stock": "In stock",
         "low_stock": {
-          "one": "Only {{ count }} left!",
-          "other": "Only {{ count }} left!"
+          "one": "Low stock: {{ count }} left",
+          "other": "Low stock: {{ count }} left"
         }
       }
     }
@@ -140,14 +128,14 @@
       "to": "To"
     },
     "empty": {
-      "title": "Nothing here yet",
-      "text": "Try removing a filter or check back soon."
+      "title": "No products found",
+      "text": "Try removing a filter or browse all lighting."
     }
   },
   "search": {
     "title": "Search",
     "submit": "Search",
-    "prompt": "Search for a projector, a lamp or a color.",
+    "prompt": "Search by product, room or color.",
     "types": {
       "product": "Product",
       "page": "Page",
@@ -179,8 +167,8 @@
     },
     "empty": {
       "title": "Your cart is empty",
-      "text": "Your room is still in the dark.",
-      "button": "Shop lights",
+      "text": "Browse our lighting to find something you love.",
+      "button": "Shop all lighting",
       "login_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to check out faster."
     },
     "free_shipping": {
@@ -193,7 +181,7 @@
     "label": "Email",
     "placeholder": "Your email",
     "button": "Sign up",
-    "success": "You're on the list. New lights are coming your way."
+    "success": "Thanks for subscribing."
   },
   "contact": {
     "name": "Name",
@@ -223,9 +211,9 @@
   },
   "templates": {
     "404": {
-      "title": "Lights out",
-      "subtext": "This page doesn't exist. Let's get you somewhere brighter.",
-      "button": "Shop lights"
+      "title": "Page not found",
+      "subtext": "The page you're looking for doesn't exist or has moved.",
+      "button": "Continue shopping"
     }
   },
   "password": {

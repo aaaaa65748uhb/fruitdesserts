@@ -8,8 +8,8 @@
         "newsletter": {
           "type": "newsletter",
           "settings": {
-            "heading": "Be first to see new lights",
-            "text": "<p>New arrivals and restocks. No spam.</p>"
+            "heading": "Join our newsletter",
+            "text": "<p>New products and offers. No spam.</p>"
           }
         },
         "shop": {
@@ -30,7 +30,7 @@
           "type": "text",
           "settings": {
             "heading": "About",
-            "text": "<p>Galaxy projectors, sunset lamps and LED lights that turn any room into a mood.</p>"
+            "text": "<p>Projectors, lamps and LED lighting for bedrooms, gaming setups and living rooms.</p>"
           }
         }
       },
@@ -41,7 +41,7 @@
         "about"
       ],
       "settings": {
-        "show_wordmark": true,
+        "show_wordmark": false,
         "wordmark": "",
         "show_payment_icons": true
       }

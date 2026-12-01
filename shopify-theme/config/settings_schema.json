@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Afterglow",
-    "theme_version": "2.0.0",
+    "theme_version": "3.0.0",
     "theme_author": "Custom build",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
@@ -18,50 +18,50 @@
         "type": "color",
         "id": "color_background",
         "label": "Page background",
-        "default": "#08070E"
+        "default": "#0F0F11"
       },
       {
         "type": "color",
         "id": "color_ink",
         "label": "Text",
         "info": "Main text color. Keep it high-contrast against the page background.",
-        "default": "#F3F0FA"
+        "default": "#F4F4F5"
       },
       {
         "type": "color",
         "id": "color_panel",
         "label": "Panels",
-        "info": "Footer, dark bands and raised surfaces.",
-        "default": "#15121F"
+        "info": "Cards, footer, drawers and raised surfaces.",
+        "default": "#18181B"
       },
       {
         "type": "header",
-        "content": "Glow colors",
-        "info": "Used for highlights, product tiles, collection cards and glows. Text on top switches between light and dark automatically for contrast."
+        "content": "Accents",
+        "info": "Used sparingly: sale prices, highlights and progress bars. Text on top switches between light and dark automatically for contrast."
       },
       {
         "type": "color",
         "id": "color_cherry",
-        "label": "Glow 1 (pink)",
-        "default": "#FF3DCB"
+        "label": "Sale",
+        "default": "#F26B6B"
       },
       {
         "type": "color",
         "id": "color_razz",
-        "label": "Glow 2 (violet)",
-        "default": "#7445FF"
+        "label": "Secondary surface",
+        "default": "#232328"
       },
       {
         "type": "color",
         "id": "color_apple",
-        "label": "Glow 3 (cyan)",
-        "default": "#2DE2FF"
+        "label": "Accent",
+        "default": "#F5A524"
       },
       {
         "type": "color",
         "id": "color_mango",
-        "label": "Glow 4 (sunset)",
-        "default": "#FF8A3D"
+        "label": "Highlight",
+        "default": "#E4E4E7"
       },
       {
         "type": "header",
@@ -71,25 +71,25 @@
         "type": "color",
         "id": "color_button",
         "label": "Button background",
-        "default": "#2DE2FF"
+        "default": "#F4F4F5"
       },
       {
         "type": "color",
         "id": "color_button_text",
         "label": "Button text",
-        "default": "#08070E"
+        "default": "#0F0F11"
       },
       {
         "type": "color",
         "id": "color_button_hover",
         "label": "Button hover background",
-        "default": "#FF3DCB"
+        "default": "#FFFFFF"
       },
       {
         "type": "color",
         "id": "color_button_hover_text",
         "label": "Button hover text",
-        "default": "#08070E"
+        "default": "#0F0F11"
       }
     ]
   },
@@ -100,7 +100,7 @@
         "type": "font_picker",
         "id": "type_heading_font",
         "label": "Heading font",
-        "default": "bricolage_grotesque_n8"
+        "default": "host_grotesk_n6"
       },
       {
         "type": "range",
@@ -116,7 +116,7 @@
         "type": "font_picker",
         "id": "type_body_font",
         "label": "Body font",
-        "default": "rubik_n4"
+        "default": "host_grotesk_n4"
       },
       {
         "type": "range",
@@ -148,10 +148,10 @@
         "id": "corner_radius",
         "label": "Corner roundness",
         "min": 0,
-        "max": 32,
+        "max": 24,
         "step": 2,
         "unit": "px",
-        "default": 18
+        "default": 10
       }
     ]
   },
@@ -255,7 +255,7 @@
         "type": "text",
         "id": "cart_upsell_heading",
         "label": "Heading",
-        "default": "Complete the glow"
+        "default": "You might also like"
       },
       {
         "type": "collection",
