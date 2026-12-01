@@ -1,0 +1,64 @@
+{%- assign heading_id = 'ContactHeading-' | append: section.id -%}
+<section class="section-pad--tight" aria-labelledby="{{ heading_id }}">
+  <div class="page-width page-width--narrow">
+    <h2 class="h2" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+    {%- form 'contact', id: 'ContactForm', class: 'contact-form stack' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="form-message form-message--success" role="status">{{ 'contact.success' | t }}</p>
+      {%- elsif form.errors -%}
+        <div class="form-error" role="alert" id="ContactForm-errors">
+          <p>{{ 'contact.error_heading' | t }}</p>
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+      <div class="contact-form__row">
+        <div class="field">
+          <label class="field-label" for="ContactForm-name">{{ 'contact.name' | t }}</label>
+          <input class="input" type="text" id="ContactForm-name" name="contact[{{ 'contact.name' | t }}]" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+        </div>
+        <div class="field">
+          <label class="field-label" for="ContactForm-email">{{ 'contact.email' | t }} <span aria-hidden="true">*</span></label>
+          <input
+            class="input"
+            type="email"
+            id="ContactForm-email"
+            name="contact[email]"
+            autocomplete="email"
+            required
+            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            {% if form.errors contains 'email' %}aria-invalid="true" aria-describedby="ContactForm-errors"{% endif %}
+          >
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="ContactForm-phone">{{ 'contact.phone' | t }}</label>
+        <input class="input" type="tel" id="ContactForm-phone" name="contact[{{ 'contact.phone' | t }}]" autocomplete="tel" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}">
+      </div>
+      <div class="field">
+        <label class="field-label" for="ContactForm-body">{{ 'contact.comment' | t }}</label>
+        <textarea class="textarea" id="ContactForm-body" name="contact[{{ 'contact.comment' | t }}]">{{ form.body }}</textarea>
+      </div>
+      <button type="submit" class="btn">{{ 'contact.send' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "class": "contact-form-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ask us anything"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

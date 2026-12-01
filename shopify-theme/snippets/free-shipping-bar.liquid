@@ -1,0 +1,40 @@
+{%- comment -%}
+  Free shipping progress. Threshold is in the store's main currency, so the bar
+  only shows when the shopper's cart uses that currency.
+{%- endcomment -%}
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | default: 0 | times: 100 | round
+  assign show_bar = false
+  if threshold > 0 and cart.currency.iso_code == shop.currency
+    assign show_bar = true
+  endif
+-%}
+{%- if show_bar -%}
+  {%- liquid
+    assign remaining = threshold | minus: cart.total_price
+    assign progress = cart.total_price | times: 100 | divided_by: threshold
+    if progress > 100
+      assign progress = 100
+    endif
+    assign remaining_money = remaining | money
+  -%}
+  <div class="ship-bar">
+    <p class="ship-bar__text">
+      {%- if remaining > 0 -%}
+        {{ 'cart.free_shipping.remaining_html' | t: amount: remaining_money }}
+      {%- else -%}
+        {{ 'cart.free_shipping.unlocked' | t }}
+      {%- endif -%}
+    </p>
+    <div
+      class="ship-bar__track"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ progress }}"
+      aria-label="{{ 'cart.free_shipping.progress_label' | t }}"
+    >
+      <span class="ship-bar__fill" style="width: {{ progress }}%"></span>
+    </div>
+  </div>
+{%- endif -%}

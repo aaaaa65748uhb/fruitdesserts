@@ -1,0 +1,205 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign logo_alt = section.settings.logo.alt | default: shop.name
+-%}
+<div class="site-header-wrap{% if section.settings.sticky %} site-header-wrap--sticky{% endif %}">
+  <header class="site-header">
+    <div class="page-width site-header__inner site-header__inner--logo-left">
+      <div class="site-header__start">
+        <button
+          type="button"
+          class="icon-btn header-menu-toggle"
+          data-open-dialog="MenuDrawer"
+          aria-controls="MenuDrawer"
+          aria-expanded="false"
+        >
+          {%- render 'icon', icon: 'menu' -%}
+          <span class="sr-only">{{ 'general.header.menu' | t }}</span>
+        </button>
+        <a href="{{ routes.root_url }}" class="site-logo">
+          {%- if section.settings.logo != blank -%}
+            {%- assign logo_height = section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | round -%}
+            {{
+              section.settings.logo
+              | image_url: width: 600
+              | image_tag:
+                width: section.settings.logo_width,
+                height: logo_height,
+                widths: '150, 300, 450, 600',
+                sizes: '(min-width: 750px) 200px, 140px',
+                alt: logo_alt,
+                loading: 'eager'
+            }}
+          {%- else -%}
+            {{ shop.name | escape }}
+          {%- endif -%}
+        </a>
+      </div>
+
+      <nav class="site-nav" aria-label="{{ 'general.header.main_menu' | t }}">
+        {%- if menu.links.size > 0 -%}
+          <ul class="site-nav__list" role="list">
+            {%- for link in menu.links -%}
+              <li>
+                {%- if link.links.size > 0 -%}
+                  <details data-nav-details>
+                    <summary {% if link.child_active %}aria-current="true"{% endif %}>
+                      {{- link.title | escape -}}
+                      {%- render 'icon', icon: 'chevron-down', class: 'icon--small' -%}
+                    </summary>
+                    <ul class="site-nav__dropdown" role="list">
+                      {%- for child in link.links -%}
+                        <li>
+                          <a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>
+                            {{- child.title | escape -}}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </details>
+                {%- else -%}
+                  <a href="{{ link.url }}" class="site-nav__link" {% if link.current %}aria-current="page"{% endif %}>
+                    {{- link.title | escape -}}
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </nav>
+
+      <div class="site-header__end">
+        <button
+          type="button"
+          class="icon-btn"
+          data-open-dialog="SearchModal"
+          aria-controls="SearchModal"
+          aria-expanded="false"
+        >
+          {%- render 'icon', icon: 'search' -%}
+          <span class="sr-only">{{ 'general.search.open' | t }}</span>
+        </button>
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="icon-btn">
+            {%- render 'icon', icon: 'account' -%}
+            <span class="sr-only">
+              {%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.log_in' | t }}{%- endif -%}
+            </span>
+          </a>
+        {%- endif -%}
+        <a href="{{ routes.cart_url }}" class="icon-btn cart-link" data-cart-open>
+          {%- render 'icon', icon: 'cart' -%}
+          <span class="sr-only">{{ 'general.cart.title' | t }}</span>
+          <span data-cart-render="cart-icon-bubble">{% render 'cart-bubble' %}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+</div>
+
+<dialog id="MenuDrawer" class="drawer drawer--left" aria-label="{{ 'general.header.menu' | t }}">
+  <div class="drawer__panel">
+    <div class="drawer__header">
+      <span class="site-logo">{{ shop.name | escape }}</span>
+      <button type="button" class="icon-btn" data-close-dialog>
+        {%- render 'icon', icon: 'close' -%}
+        <span class="sr-only">{{ 'general.close' | t }}</span>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <nav class="menu-drawer__nav" aria-label="{{ 'general.header.main_menu' | t }}">
+        <ul role="list">
+          {%- for link in menu.links -%}
+            <li>
+              {%- if link.links.size > 0 -%}
+                <details>
+                  <summary>{{ link.title | escape }}{% render 'icon', icon: 'plus' %}</summary>
+                  <ul class="menu-drawer__sub" role="list">
+                    <li><a href="{{ link.url }}">{{ 'general.header.view_all' | t: title: link.title }}</a></li>
+                    {%- for child in link.links -%}
+                      <li><a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </details>
+              {%- else -%}
+                <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="btn btn--secondary btn--full menu-drawer__account">
+          {%- render 'icon', icon: 'account' -%}
+          {%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.log_in' | t }}{%- endif -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</dialog>
+
+<dialog id="SearchModal" class="modal" aria-label="{{ 'general.search.title' | t }}">
+  <predictive-search>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal__form">
+      {%- render 'icon', icon: 'search' -%}
+      <label for="SearchModalInput" class="sr-only">{{ 'general.search.title' | t }}</label>
+      <input
+        type="search"
+        id="SearchModalInput"
+        class="input"
+        name="q"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="button" class="icon-btn" data-close-dialog>
+        {%- render 'icon', icon: 'close' -%}
+        <span class="sr-only">{{ 'general.close' | t }}</span>
+      </button>
+    </form>
+    <div class="search-modal__results" data-predictive-results hidden></div>
+  </predictive-search>
+</dialog>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "Leave empty to show your store name in the heading font."
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 60,
+      "max": 240,
+      "step": 10,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Keep header visible when scrolling",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

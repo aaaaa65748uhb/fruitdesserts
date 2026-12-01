@@ -1,0 +1,368 @@
+{
+  "sections": {
+    "advent": {
+      "type": "advent-hero",
+      "blocks": {
+        "door_24": {
+          "type": "door",
+          "settings": {
+            "number": "24",
+            "caption": "The grand finale",
+            "size": "big",
+            "tone": "auto"
+          }
+        },
+        "door_7": {
+          "type": "door",
+          "settings": {
+            "number": "7",
+            "caption": "Chase figure!",
+            "size": "big",
+            "tone": "auto"
+          }
+        },
+        "door_18": {
+          "type": "door",
+          "settings": {
+            "number": "18",
+            "caption": "Ultra rare",
+            "size": "wide",
+            "tone": "auto"
+          }
+        },
+        "door_12": {
+          "type": "door",
+          "settings": {
+            "number": "12",
+            "caption": "Space crew",
+            "size": "wide",
+            "tone": "auto"
+          }
+        },
+        "door_3": {
+          "type": "door",
+          "settings": {
+            "number": "3",
+            "caption": "Anime icon",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_15": {
+          "type": "door",
+          "settings": {
+            "number": "15",
+            "caption": "Sitcom classic",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_9": {
+          "type": "door",
+          "settings": {
+            "number": "9",
+            "caption": "Trusty sidekick",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_21": {
+          "type": "door",
+          "settings": {
+            "number": "21",
+            "caption": "Mystery mask",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_1": {
+          "type": "door",
+          "settings": {
+            "number": "1",
+            "caption": "Squishy surprise",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_14": {
+          "type": "door",
+          "settings": {
+            "number": "14",
+            "caption": "Rare variant",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_5": {
+          "type": "door",
+          "settings": {
+            "number": "5",
+            "caption": "Movie villain",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_20": {
+          "type": "door",
+          "settings": {
+            "number": "20",
+            "caption": "Fuzzy squishy",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_11": {
+          "type": "door",
+          "settings": {
+            "number": "11",
+            "caption": "Metallic edition",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_2": {
+          "type": "door",
+          "settings": {
+            "number": "2",
+            "caption": "Superhero squad",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_17": {
+          "type": "door",
+          "settings": {
+            "number": "17",
+            "caption": "Color changing",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_8": {
+          "type": "door",
+          "settings": {
+            "number": "8",
+            "caption": "Retro cartoon",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_23": {
+          "type": "door",
+          "settings": {
+            "number": "23",
+            "caption": "Glitter edition",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_4": {
+          "type": "door",
+          "settings": {
+            "number": "4",
+            "caption": "Glow in the dark",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_13": {
+          "type": "door",
+          "settings": {
+            "number": "13",
+            "caption": "Fantasy creature",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_19": {
+          "type": "door",
+          "settings": {
+            "number": "19",
+            "caption": "Game hero",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_6": {
+          "type": "door",
+          "settings": {
+            "number": "6",
+            "caption": "Mini plush",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_22": {
+          "type": "door",
+          "settings": {
+            "number": "22",
+            "caption": "Holiday special",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_10": {
+          "type": "door",
+          "settings": {
+            "number": "10",
+            "caption": "Trending meme",
+            "size": "standard",
+            "tone": "auto"
+          }
+        },
+        "door_16": {
+          "type": "door",
+          "settings": {
+            "number": "16",
+            "caption": "Pocket pet",
+            "size": "standard",
+            "tone": "auto"
+          }
+        }
+      },
+      "block_order": [
+        "door_24",
+        "door_7",
+        "door_18",
+        "door_12",
+        "door_3",
+        "door_15",
+        "door_9",
+        "door_21",
+        "door_1",
+        "door_14",
+        "door_5",
+        "door_20",
+        "door_11",
+        "door_2",
+        "door_17",
+        "door_8",
+        "door_23",
+        "door_4",
+        "door_13",
+        "door_19",
+        "door_6",
+        "door_22",
+        "door_10",
+        "door_16"
+      ],
+      "settings": {
+        "heading": "24 doors. <em>Zero</em> spoilers.",
+        "heading_tag": "h1",
+        "text": "Mystery calendars with 24 collectible figures. Tap a door to peek.",
+        "button_label": "Shop calendars",
+        "button_link": "shopify://collections/all",
+        "intro_tone": "ink",
+        "highlight_today": true,
+        "remember_doors": true,
+        "section_label": "Advent calendar preview"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Pick your calendar",
+        "text": "Every box hides 24 sealed doors. You only know the theme.",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_view_all": true
+      }
+    },
+    "countdown": {
+      "type": "drop-countdown",
+      "settings": {
+        "heading": "The next drop opens in",
+        "text": "<p>Limited runs. When a calendar sells out, it's gone for good.</p>",
+        "drop_date": "2026-12-24",
+        "drop_hour": "18",
+        "drop_minute": "00",
+        "ended_heading": "The drop is live. Go go go!",
+        "button_label": "Preview the drop",
+        "show_product": true,
+        "tone": "ink",
+        "product_tone": "apple"
+      }
+    },
+    "unboxing": {
+      "type": "media-text",
+      "settings": {
+        "media_ratio": "landscape",
+        "media_position": "left",
+        "heading": "Made for unboxing videos",
+        "text": "<p>Hit record, tear a door, react. Every calendar is packed so no two openings look the same, and the rarest figures are hidden in random doors.</p>",
+        "button_label": "Find your calendar",
+        "tone": "light",
+        "media_tone": "mango"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Are the figures random?",
+            "answer": "<p>Yes. Each calendar has a theme, but the figure behind every door is a surprise. Rare and chase figures are hidden in random doors.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I get duplicates?",
+            "answer": "<p>Not inside the same calendar. Every door in one box hides a different figure.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Do I have to wait for December?",
+            "answer": "<p>Nope. It's your calendar. Open one door a day, all 24 at once, or save them for a birthday countdown.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Is it safe for young kids?",
+            "answer": "<p>Figures contain small parts and aren't suitable for children under 3. Check each product page for the recommended age.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order ship?",
+            "answer": "<p>In-stock calendars ship within 1\u20132 business days. Drop-day orders ship in the order they were placed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "heading": "Before you tear the first door",
+        "text": "<p>Still curious? Message us and a real person will answer.</p>"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "First dibs on drop day",
+        "text": "<p>Get the drop date before anyone else, plus restock alerts. Unsubscribe anytime.</p>",
+        "tone": "cherry"
+      }
+    }
+  },
+  "order": [
+    "advent",
+    "featured",
+    "countdown",
+    "unboxing",
+    "faq",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,75 @@
+<section class="page-width section-pad">
+  <div class="account-card">
+    <div id="Recover" hidden>
+      <h1 class="h1">{{ 'customer.recover_password.title' | t }}</h1>
+      <p>{{ 'customer.recover_password.subtext' | t }}</p>
+      {%- form 'recover_customer_password' -%}
+        {%- assign recover_success = form.posted_successfully? -%}
+        {%- if form.errors -%}
+          <div class="form-error" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="field">
+          <label class="field-label" for="RecoverEmail">{{ 'customer.login_page.email' | t }}</label>
+          <input class="input" type="email" id="RecoverEmail" name="email" autocomplete="email" required>
+        </div>
+        <div class="stack">
+          <button type="submit" class="btn btn--full">{{ 'customer.login_page.submit' | t }}</button>
+          <p class="center"><a href="#Login" data-account-toggle="Login">{{ 'customer.login_page.cancel' | t }}</a></p>
+        </div>
+      {%- endform -%}
+    </div>
+
+    <div id="Login">
+      <h1 class="h1">{{ 'customer.login_page.title' | t }}</h1>
+      {%- if recover_success == true -%}
+        <p class="form-message form-message--success" role="status">{{ 'customer.recover_password.success' | t }}</p>
+      {%- endif -%}
+      {%- form 'customer_login', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}
+          <div class="form-error" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="field">
+          <label class="field-label" for="CustomerEmail">{{ 'customer.login_page.email' | t }}</label>
+          <input class="input" type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+        </div>
+        {%- if form.password_needed -%}
+          <div class="field">
+            <label class="field-label" for="CustomerPassword">{{ 'customer.login_page.password' | t }}</label>
+            <input class="input" type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+          </div>
+          <p><a href="#Recover" data-account-toggle="Recover">{{ 'customer.login_page.forgot_password' | t }}</a></p>
+        {%- endif -%}
+        <div class="stack">
+          <button type="submit" class="btn btn--full">{{ 'customer.login_page.sign_in' | t }}</button>
+          <p class="center"><a href="{{ routes.account_register_url }}">{{ 'customer.login_page.create_account' | t }}</a></p>
+        </div>
+      {%- endform -%}
+    </div>
+
+    {%- if shop.checkout.guest_login -%}
+      <div class="stack" style="margin-top: 2rem">
+        <h2 class="h3">{{ 'customer.login_page.guest_title' | t }}</h2>
+        {%- form 'guest_login' -%}
+          <button type="submit" class="btn btn--secondary btn--full">{{ 'customer.login_page.guest_continue' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+<script>
+  (function () {
+    function show(id) {
+      document.getElementById('Login').hidden = id !== 'Login';
+      document.getElementById('Recover').hidden = id !== 'Recover';
+      var heading = document.querySelector('#' + id + ' h1');
+      if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus(); }
+    }
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('[data-account-toggle]');
+      if (!link) return;
+      event.preventDefault();
+      show(link.getAttribute('data-account-toggle'));
+    });
+    if (window.location.hash === '#recover') show('Recover');
+  })();
+</script>

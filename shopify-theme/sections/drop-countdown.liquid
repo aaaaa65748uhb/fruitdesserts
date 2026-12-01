@@ -1,0 +1,273 @@
+{%- comment -%}
+  Live countdown to the next drop. The date and time are read in the store's
+  time zone (Settings > General), so merchants never deal with UTC offsets.
+{%- endcomment -%}
+{%- liquid
+  assign tz = 'now' | date: '%z'
+  assign tz_head = tz | slice: 0, 3
+  assign tz_tail = tz | slice: 3, 2
+  assign drop_date = section.settings.drop_date | strip
+  assign end_iso = drop_date | append: 'T' | append: section.settings.drop_hour | append: ':' | append: section.settings.drop_minute | append: ':00' | append: tz_head | append: ':' | append: tz_tail
+  assign end_ts = 0
+  if drop_date != blank
+    assign end_ts = end_iso | date: '%s' | plus: 0
+  endif
+  assign now_ts = 'now' | date: '%s' | plus: 0
+  assign remaining = end_ts | minus: now_ts
+  assign has_date = false
+  if end_ts > 0
+    assign has_date = true
+  endif
+  assign is_live = false
+  if has_date and remaining > 0
+    assign is_live = true
+  endif
+
+  assign days = 0
+  assign hours = 0
+  assign minutes = 0
+  assign seconds = 0
+  if is_live
+    assign days = remaining | divided_by: 86400
+    assign hours = remaining | modulo: 86400 | divided_by: 3600
+    assign minutes = remaining | modulo: 3600 | divided_by: 60
+    assign seconds = remaining | modulo: 60
+  endif
+
+  assign drop_label = end_iso | date: format: 'date_at_time'
+  assign featured = section.settings.product
+  assign heading_id = 'CountdownHeading-' | append: section.id
+-%}
+<section class="countdown tone-{{ section.settings.tone }} section-pad" aria-labelledby="{{ heading_id }}">
+  <div class="page-width countdown__inner">
+    <div class="countdown__copy">
+      <h2 class="h1" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="countdown__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if has_date -%}
+        <drop-countdown data-end="{{ end_iso }}">
+          <div data-countdown-live {% unless is_live %}hidden{% endunless %}>
+            <p class="sr-only">
+              {{ 'sections.countdown.drop_date' | t: date: drop_label }}
+            </p>
+            <div class="countdown__timer" role="timer" aria-label="{{ 'sections.countdown.timer_label' | t }}">
+              <div class="countdown__unit tone-cherry">
+                <span class="countdown__num" data-unit="days">{% if days < 10 %}0{% endif %}{{ days }}</span>
+                <span class="countdown__label">{{ 'sections.countdown.days' | t }}</span>
+              </div>
+              <div class="countdown__unit tone-mango">
+                <span class="countdown__num" data-unit="hours">{{ hours | prepend: '0' | slice: -2, 2 }}</span>
+                <span class="countdown__label">{{ 'sections.countdown.hours' | t }}</span>
+              </div>
+              <div class="countdown__unit tone-apple">
+                <span class="countdown__num" data-unit="minutes">{{ minutes | prepend: '0' | slice: -2, 2 }}</span>
+                <span class="countdown__label">{{ 'sections.countdown.minutes' | t }}</span>
+              </div>
+              <div class="countdown__unit tone-razz">
+                <span class="countdown__num" data-unit="seconds">{{ seconds | prepend: '0' | slice: -2, 2 }}</span>
+                <span class="countdown__label">{{ 'sections.countdown.seconds' | t }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="countdown__ended" data-countdown-ended {% if is_live %}hidden{% endif %}>
+            <p class="h2">{{ section.settings.ended_heading | escape }}</p>
+          </div>
+        </drop-countdown>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a
+          href="{{ section.settings.button_link | default: featured.url | default: routes.all_products_collection_url }}"
+          class="btn {% if section.settings.tone == 'ink' or section.settings.tone == 'razz' %}btn--on-dark{% else %}btn--on-tone{% endif %}"
+        >
+          {{- section.settings.button_label | escape -}}
+          {%- render 'icon', icon: 'arrow-right', class: 'icon--small' -%}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_product -%}
+      <a
+        class="countdown__product tone-{{ section.settings.product_tone }}"
+        href="{{ featured.url | default: routes.all_products_collection_url }}"
+      >
+        <div class="countdown__product-media ratio ratio--square">
+          {%- if featured.featured_media -%}
+            {{
+              featured.featured_media
+              | image_url: width: 1000
+              | image_tag:
+                loading: 'lazy',
+                widths: '400, 600, 800, 1000',
+                sizes: '(min-width: 990px) 38vw, 100vw',
+                alt: featured.featured_media.alt
+            }}
+          {%- else -%}
+            {{ 'product-2' | placeholder_svg_tag: 'placeholder' }}
+          {%- endif -%}
+        </div>
+        <div class="countdown__product-info">
+          <span class="h4">
+            {%- if featured != blank -%}
+              {{ featured.title | escape }}
+            {%- else -%}
+              {{ 'products.product.placeholder_title' | t }}
+            {%- endif -%}
+          </span>
+          {%- if featured != blank -%}
+            {% render 'price', product: featured %}
+          {%- endif -%}
+        </div>
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Drop countdown",
+  "class": "countdown-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The next drop opens in"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Limited runs. When a calendar sells out, it's gone for good.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Drop date and time",
+      "info": "Uses your store's time zone from Settings > General."
+    },
+    {
+      "type": "text",
+      "id": "drop_date",
+      "label": "Date",
+      "info": "Format: YYYY-MM-DD, for example 2026-12-24",
+      "placeholder": "2026-12-24",
+      "default": "2026-12-24"
+    },
+    {
+      "type": "select",
+      "id": "drop_hour",
+      "label": "Hour",
+      "options": [
+        { "value": "00", "label": "12 AM" },
+        { "value": "01", "label": "1 AM" },
+        { "value": "02", "label": "2 AM" },
+        { "value": "03", "label": "3 AM" },
+        { "value": "04", "label": "4 AM" },
+        { "value": "05", "label": "5 AM" },
+        { "value": "06", "label": "6 AM" },
+        { "value": "07", "label": "7 AM" },
+        { "value": "08", "label": "8 AM" },
+        { "value": "09", "label": "9 AM" },
+        { "value": "10", "label": "10 AM" },
+        { "value": "11", "label": "11 AM" },
+        { "value": "12", "label": "12 PM" },
+        { "value": "13", "label": "1 PM" },
+        { "value": "14", "label": "2 PM" },
+        { "value": "15", "label": "3 PM" },
+        { "value": "16", "label": "4 PM" },
+        { "value": "17", "label": "5 PM" },
+        { "value": "18", "label": "6 PM" },
+        { "value": "19", "label": "7 PM" },
+        { "value": "20", "label": "8 PM" },
+        { "value": "21", "label": "9 PM" },
+        { "value": "22", "label": "10 PM" },
+        { "value": "23", "label": "11 PM" }
+      ],
+      "default": "18"
+    },
+    {
+      "type": "select",
+      "id": "drop_minute",
+      "label": "Minute",
+      "options": [
+        { "value": "00", "label": ":00" },
+        { "value": "15", "label": ":15" },
+        { "value": "30", "label": ":30" },
+        { "value": "45", "label": ":45" }
+      ],
+      "default": "00"
+    },
+    {
+      "type": "text",
+      "id": "ended_heading",
+      "label": "Message after the countdown ends",
+      "default": "The drop is live. Go go go!"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Label",
+      "default": "Preview the drop"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link",
+      "info": "Leave empty to link to the featured product."
+    },
+    {
+      "type": "header",
+      "content": "Featured product"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product",
+      "label": "Show featured product",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Section color",
+      "options": [
+        { "value": "ink", "label": "Ink" },
+        { "value": "light", "label": "Page background" },
+        { "value": "razz", "label": "Blue raspberry" }
+      ],
+      "default": "ink"
+    },
+    {
+      "type": "select",
+      "id": "product_tone",
+      "label": "Product card color",
+      "options": [
+        { "value": "cherry", "label": "Cherry" },
+        { "value": "razz", "label": "Blue raspberry" },
+        { "value": "apple", "label": "Sour apple" },
+        { "value": "mango", "label": "Mango" }
+      ],
+      "default": "apple"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Drop countdown"
+    }
+  ]
+}
+{% endschema %}

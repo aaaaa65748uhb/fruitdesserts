@@ -1,0 +1,266 @@
+{%- comment -%}
+  Advent Grid hero: the headline tile sits inside a calendar of doors.
+  Visitors click doors to flip them open and peek at a figure.
+{%- endcomment -%}
+{%- liquid
+  assign tones = 'cherry,razz,apple,mango' | split: ','
+  assign heading_tag = section.settings.heading_tag | default: 'h1'
+  assign progress_template = 'sections.advent.progress' | t
+-%}
+<section class="advent" aria-label="{{ section.settings.section_label | escape }}">
+  <advent-grid
+    class="page-width page-width--wide"
+    data-section-id="{{ section.id }}"
+    data-remember="{{ section.settings.remember_doors }}"
+    data-today="{{ section.settings.highlight_today }}"
+  >
+    <div class="advent__grid">
+      <div class="advent__intro tone-{{ section.settings.intro_tone }}">
+        <div class="advent__intro-copy">
+          {%- if section.settings.heading != blank -%}
+            <{{ heading_tag }} class="advent__heading">{{ section.settings.heading }}</{{ heading_tag }}>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <p class="advent__text">{{ section.settings.text }}</p>
+          {%- endif -%}
+        </div>
+        <div class="advent__actions">
+          {%- if section.settings.button_label != blank -%}
+            <a
+              href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+              class="btn {% if section.settings.intro_tone == 'ink' or section.settings.intro_tone == 'razz' %}btn--on-dark{% else %}btn--on-tone{% endif %}"
+            >
+              {{- section.settings.button_label | escape -}}
+              {%- render 'icon', icon: 'arrow-right', class: 'icon--small' -%}
+            </a>
+          {%- endif -%}
+          <span class="advent__progress" data-doors-progress data-template="{{ progress_template | escape }}" hidden></span>
+          <button type="button" class="link-btn" data-doors-reset hidden>{{ 'sections.advent.close_all' | t }}</button>
+        </div>
+      </div>
+
+      <ol class="advent__doors" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign number = block.settings.number | strip | default: forloop.index
+            if block.settings.tone == 'auto'
+              assign tone_index = forloop.index0 | modulo: 4
+              assign tone = tones[tone_index]
+            else
+              assign tone = block.settings.tone
+            endif
+            assign figure_image = block.settings.image
+            if figure_image == blank and block.settings.product != blank
+              assign figure_image = block.settings.product.featured_image
+            endif
+            assign caption = block.settings.caption
+            assign door_label = 'sections.advent.door_label_html' | t: number: number
+            if caption != blank
+              assign door_reveal = 'sections.advent.door_reveal_html' | t: number: number, caption: caption
+            else
+              assign door_reveal = 'sections.advent.door_opened_html' | t: number: number
+            endif
+            if block.settings.size == 'big'
+              assign image_sizes = '(min-width: 1100px) 260px, 45vw'
+            else
+              assign image_sizes = '(min-width: 1100px) 140px, 25vw'
+            endif
+          -%}
+          <li class="door door--{{ block.settings.size }} tone-{{ tone }}" {{ block.shopify_attributes }}>
+            <button
+              type="button"
+              class="door__btn"
+              data-door="{{ number | escape }}"
+              aria-expanded="false"
+              aria-label="{{ door_label | escape }}"
+              data-reveal="{{ door_reveal | escape }}"
+            >
+              <span class="door__inside">
+                {%- if figure_image != blank -%}
+                  {{
+                    figure_image
+                    | image_url: width: 600
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '160, 240, 320, 480, 600',
+                      sizes: image_sizes,
+                      alt: '',
+                      class: 'door__img'
+                  }}
+                {%- else -%}
+                  <span class="door__mystery" aria-hidden="true">?</span>
+                {%- endif -%}
+                {%- if caption != blank -%}
+                  <span class="door__caption">{{ caption | escape }}</span>
+                {%- endif -%}
+              </span>
+              <span class="door__flap" aria-hidden="true">
+                <span class="door__number">{{ number | escape }}</span>
+              </span>
+            </button>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </advent-grid>
+</section>
+
+{% schema %}
+{
+  "name": "Advent grid hero",
+  "class": "advent-section",
+  "max_blocks": 30,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Headline tile"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Use italic to color a word in the accent color.",
+      "default": "24 doors. <em>Zero</em> spoilers."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "info": "Keep H1 when this is the first section on the page.",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Mystery calendars with 24 collectible figures. Tap a door to peek."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop calendars"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "intro_tone",
+      "label": "Tile color",
+      "options": [
+        { "value": "ink", "label": "Ink" },
+        { "value": "cherry", "label": "Cherry" },
+        { "value": "razz", "label": "Blue raspberry" },
+        { "value": "apple", "label": "Sour apple" },
+        { "value": "mango", "label": "Mango" }
+      ],
+      "default": "ink"
+    },
+    {
+      "type": "header",
+      "content": "Doors"
+    },
+    {
+      "type": "checkbox",
+      "id": "highlight_today",
+      "label": "Highlight today's door from December 1 to 24",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "remember_doors",
+      "label": "Remember opened doors for returning visitors",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "section_label",
+      "label": "Section name for screen readers",
+      "default": "Advent calendar preview"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "door",
+      "name": "Door",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Door number",
+          "info": "Leave empty to number doors in order."
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "What's behind the door",
+          "default": "Surprise figure"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Figure image",
+          "info": "PNG with a transparent or white background works best."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Or use a product's image"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            { "value": "standard", "label": "Standard" },
+            { "value": "wide", "label": "Wide" },
+            { "value": "tall", "label": "Tall" },
+            { "value": "big", "label": "Big" }
+          ],
+          "default": "standard"
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Color",
+          "options": [
+            { "value": "auto", "label": "Automatic" },
+            { "value": "cherry", "label": "Cherry" },
+            { "value": "razz", "label": "Blue raspberry" },
+            { "value": "apple", "label": "Sour apple" },
+            { "value": "mango", "label": "Mango" },
+            { "value": "ink", "label": "Ink" }
+          ],
+          "default": "auto"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Advent grid hero",
+      "blocks": [
+        { "type": "door", "settings": { "number": "1", "size": "big" } },
+        { "type": "door", "settings": { "number": "2" } },
+        { "type": "door", "settings": { "number": "3" } },
+        { "type": "door", "settings": { "number": "4", "size": "wide" } },
+        { "type": "door", "settings": { "number": "5" } },
+        { "type": "door", "settings": { "number": "6" } },
+        { "type": "door", "settings": { "number": "7" } },
+        { "type": "door", "settings": { "number": "8" } },
+        { "type": "door", "settings": { "number": "9" } },
+        { "type": "door", "settings": { "number": "10" } },
+        { "type": "door", "settings": { "number": "11" } },
+        { "type": "door", "settings": { "number": "12" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

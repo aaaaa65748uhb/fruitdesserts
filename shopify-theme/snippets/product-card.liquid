@@ -1,0 +1,101 @@
+{%- comment -%}
+  Product card with candy-tone tile and optional quick add.
+  - product: product object (blank renders a placeholder card)
+  - index: position in the grid, used to cycle candy tones
+  - section_id: owning section id (keeps form ids unique)
+  - sizes: image sizes attribute
+  - heading_tag: h2/h3 (default h3)
+{%- endcomment -%}
+{%- liquid
+  assign tones = 'cherry,razz,apple,mango' | split: ','
+  assign tone_index = index | default: 0 | modulo: 4
+  assign tone = tones[tone_index]
+  assign heading_tag = heading_tag | default: 'h3'
+  assign image_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign show_alt = false
+  if settings.card_show_secondary_image and product.media.size > 1
+    assign show_alt = true
+  endif
+-%}
+<div class="card tone-{{ tone }}{% if settings.card_blend_images %} card--blend{% endif %}">
+  <div class="card__media ratio ratio--{{ settings.card_image_ratio }}">
+    {%- if product.featured_media -%}
+      {%- capture img_class -%}card__img{% if show_alt %} card__img--has-alt{% endif %}{%- endcapture -%}
+      {{
+        product.featured_media
+        | image_url: width: 900
+        | image_tag:
+          loading: 'lazy',
+          widths: '240, 360, 480, 640, 900',
+          sizes: image_sizes,
+          alt: product.featured_media.alt,
+          class: img_class
+      }}
+      {%- if show_alt -%}
+        {{
+          product.media[1]
+          | image_url: width: 900
+          | image_tag:
+            loading: 'lazy',
+            widths: '240, 360, 480, 640, 900',
+            sizes: image_sizes,
+            alt: '',
+            class: 'card__img card__img--alt'
+        }}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign placeholder_number = tone_index | plus: 1 -%}
+      {%- assign placeholder_name = 'product-' | append: placeholder_number -%}
+      {{ placeholder_name | placeholder_svg_tag: 'placeholder' }}
+    {%- endif -%}
+  </div>
+
+  <div class="card__badges">
+    {%- if product != blank and product.available == false -%}
+      <span class="badge badge--sold-out">{{ 'products.product.sold_out' | t }}</span>
+    {%- elsif product.compare_at_price > product.price -%}
+      <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+    {%- endif -%}
+  </div>
+
+  <div class="card__body">
+    <{{ heading_tag }} class="card__title">
+      {%- if product != blank -%}
+        <a href="{{ product.url }}" class="card__link">{{ product.title | escape }}</a>
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}" class="card__link">{{ 'products.product.placeholder_title' | t }}</a>
+      {%- endif -%}
+    </{{ heading_tag }}>
+    {%- if settings.card_show_vendor and product.vendor != blank -%}
+      <p class="card__vendor">{{ product.vendor | escape }}</p>
+    {%- endif -%}
+    {%- if product != blank -%}
+      {% render 'price', product: product %}
+    {%- else -%}
+      <div class="price"><span class="price__current">{{ 2999 | money }}</span></div>
+    {%- endif -%}
+  </div>
+
+  {%- if settings.card_show_quick_add and product != blank and product.available -%}
+    <div class="card__actions">
+      {%- if product.variants.size == 1 -%}
+        {%- assign form_id = 'QuickAdd-' | append: section_id | append: '-' | append: product.id -%}
+        <product-form>
+          {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'quick-add-form' -%}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <div class="form-error" data-form-error role="alert" hidden></div>
+            <button type="submit" name="add" class="btn btn--small btn--full">
+              {{- 'products.product.add_to_cart' | t -}}
+              <span class="sr-only">: {{ product.title | escape }}</span>
+            </button>
+          {%- endform -%}
+        </product-form>
+      {%- else -%}
+        <a href="{{ product.url }}" class="btn btn--small btn--secondary btn--full">
+          {{- 'products.product.choose_options' | t -}}
+          <span class="sr-only">: {{ product.title | escape }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

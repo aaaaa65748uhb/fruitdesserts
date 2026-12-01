@@ -1,0 +1,101 @@
+{%- liquid
+  assign tones = 'cherry,razz,apple,mango' | split: ','
+  assign heading_id = 'CollectionListHeading-' | append: section.id
+-%}
+<section class="section-pad" aria-labelledby="{{ heading_id }}">
+  <div class="page-width">
+    <div class="section-head">
+      <div class="section-head__text">
+        <h2 class="h2" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+      </div>
+    </div>
+    <ul class="grid" role="list" style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: 2">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign collection = block.settings.collection
+          assign tone_index = forloop.index0 | modulo: 4
+          assign tone = tones[tone_index]
+        -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="collection-card tone-{{ tone }}" href="{{ collection.url | default: routes.collections_url }}">
+            <div class="collection-card__media ratio ratio--square">
+              {%- assign collection_image = block.settings.image | default: collection.featured_image -%}
+              {%- if collection_image != blank -%}
+                {{ collection_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 450, 600, 800', sizes: '(min-width: 990px) 25vw, 50vw', alt: '' }}
+              {%- else -%}
+                {%- assign placeholder_number = tone_index | plus: 1 -%}
+                {%- assign placeholder_name = 'collection-' | append: placeholder_number -%}
+                {{ placeholder_name | placeholder_svg_tag: 'placeholder' }}
+              {%- endif -%}
+            </div>
+            <span class="collection-card__title">
+              <span class="h3">
+                {%- if collection != blank -%}
+                  {{ collection.title | escape }}
+                {%- else -%}
+                  {{ 'sections.collection_list.placeholder' | t }}
+                {%- endif -%}
+              </span>
+              {%- render 'icon', icon: 'arrow-right' -%}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by theme",
+  "class": "collection-list-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by theme"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Leave empty to use the collection image."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by theme",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

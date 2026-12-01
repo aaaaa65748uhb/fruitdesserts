@@ -1,0 +1,119 @@
+{%- assign heading_id = 'MediaTextHeading-' | append: section.id -%}
+<section class="section-pad media-text media-text--media-{{ section.settings.media_position }} tone-{{ section.settings.tone }} band" aria-labelledby="{{ heading_id }}">
+  <div class="page-width media-text__inner">
+    <div class="media-text__media tone-{{ section.settings.media_tone }} ratio ratio--{{ section.settings.media_ratio }}">
+      {%- if section.settings.video != blank -%}
+        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: true, image_size: '1200x' }}
+      {%- elsif section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 58vw, 100vw' }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+    </div>
+    <div class="media-text__copy">
+      <h2 class="h1" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="rte lead">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn{% if section.settings.tone == 'ink' %} btn--on-dark{% endif %}">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Media with text",
+  "class": "media-text-section",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Plays muted on loop. Shown instead of the image."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Media shape",
+      "options": [
+        { "value": "landscape", "label": "Landscape" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ],
+      "default": "landscape"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Media position on desktop",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made for unboxing videos"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Hit record, tear a door, react. Every calendar is packed so no two openings look the same, and the rarest figures are hidden in random doors.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Find your calendar"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Section color",
+      "options": [
+        { "value": "light", "label": "Page background" },
+        { "value": "sunken", "label": "Soft gray" },
+        { "value": "ink", "label": "Ink" },
+        { "value": "mango", "label": "Mango" },
+        { "value": "apple", "label": "Sour apple" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "select",
+      "id": "media_tone",
+      "label": "Media background color",
+      "options": [
+        { "value": "cherry", "label": "Cherry" },
+        { "value": "razz", "label": "Blue raspberry" },
+        { "value": "apple", "label": "Sour apple" },
+        { "value": "mango", "label": "Mango" }
+      ],
+      "default": "mango"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Media with text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,139 @@
+{%- comment -%}
+  Slide-out cart. Rendered once in layout/theme.liquid and re-rendered through
+  the Section Rendering API after every cart change.
+{%- endcomment -%}
+<cart-drawer>
+  <dialog id="CartDrawer" class="drawer" aria-labelledby="CartDrawer-Title">
+    <div class="drawer__panel" data-cart-render="cart-drawer">
+      <div class="drawer__header">
+        <h2 id="CartDrawer-Title" class="h3">
+          {{- 'cart.title' | t -}}
+          <span class="count-pill">{{ cart.item_count }}<span class="sr-only"> {{ 'cart.items_label' | t }}</span></span>
+        </h2>
+        <button type="button" class="icon-btn" data-cart-close>
+          {%- render 'icon', icon: 'close' -%}
+          <span class="sr-only">{{ 'general.close' | t }}</span>
+        </button>
+      </div>
+
+      {% render 'free-shipping-bar' %}
+
+      <div class="drawer__body">
+        <div class="form-error" data-cart-status role="alert" hidden></div>
+        {%- if cart.item_count > 0 -%}
+          <ul class="cart-lines" role="list">
+            {%- for item in cart.items -%}
+              {% render 'cart-line', item: item, index: forloop.index, context: 'Drawer' %}
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <div class="cart-empty">
+            <p class="h3">{{ 'cart.empty.title' | t }}</p>
+            <p class="muted">{{ 'cart.empty.text' | t }}</p>
+            <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'cart.empty.button' | t }}</a>
+          </div>
+        {%- endif -%}
+
+        {%- if settings.cart_upsell_enable -%}
+          {%- liquid
+            assign upsell_source = settings.cart_upsell_collection
+            if upsell_source == blank
+              assign upsell_source = collections.all
+            endif
+            assign cart_product_ids = cart.items | map: 'product_id'
+            assign upsell_count = 0
+          -%}
+          {%- capture upsell_items -%}
+            {%- for upsell_product in upsell_source.products limit: 16 -%}
+              {%- if upsell_count >= settings.cart_upsell_limit -%}
+                {%- break -%}
+              {%- endif -%}
+              {%- if upsell_product.available == false or cart_product_ids contains upsell_product.id -%}
+                {%- continue -%}
+              {%- endif -%}
+              {%- assign upsell_count = upsell_count | plus: 1 -%}
+              <li class="upsell">
+                <a href="{{ upsell_product.url }}" class="upsell__media" tabindex="-1" aria-hidden="true">
+                  {%- if upsell_product.featured_media -%}
+                    {{ upsell_product.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '64px', alt: '' }}
+                  {%- endif -%}
+                </a>
+                <div>
+                  <a href="{{ upsell_product.url }}" class="upsell__title">{{ upsell_product.title | escape }}</a>
+                  {% render 'price', product: upsell_product %}
+                </div>
+                {%- if upsell_product.variants.size == 1 -%}
+                  <product-form>
+                    {%- assign upsell_form_id = 'Upsell-' | append: upsell_product.id -%}
+                    {%- form 'product', upsell_product, id: upsell_form_id, novalidate: 'novalidate', data-type: 'upsell-form' -%}
+                      <input type="hidden" name="id" value="{{ upsell_product.selected_or_first_available_variant.id }}">
+                      <button type="submit" class="btn btn--small" name="add">
+                        {{- 'cart.upsell_add' | t -}}
+                        <span class="sr-only">: {{ upsell_product.title | escape }}</span>
+                      </button>
+                      <div class="form-error" data-form-error role="alert" hidden></div>
+                    {%- endform -%}
+                  </product-form>
+                {%- else -%}
+                  <a href="{{ upsell_product.url }}" class="btn btn--small btn--secondary">
+                    {{- 'cart.upsell_view' | t -}}
+                    <span class="sr-only">: {{ upsell_product.title | escape }}</span>
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if upsell_count > 0 -%}
+            <div class="upsells">
+              <h3 class="upsells__title h4">{{ settings.cart_upsell_heading | escape }}</h3>
+              <ul role="list">{{ upsell_items }}</ul>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
+      {%- if cart.item_count > 0 -%}
+        <div class="drawer__footer">
+          {%- if settings.cart_show_note -%}
+            <details>
+              <summary class="link-btn">{{ 'cart.note.label' | t }}</summary>
+              <label for="Drawer-note" class="sr-only">{{ 'cart.note.label' | t }}</label>
+              <textarea id="Drawer-note" class="textarea" name="note" data-cart-note placeholder="{{ 'cart.note.placeholder' | t }}">{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            <ul class="cart-discounts" role="list">
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <li class="cart-summary-row">
+                  <span>{{ discount.title | escape }}</span>
+                  <span>−{{ discount.total_allocated_amount | money }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          <div class="cart-summary-row">
+            <span class="cart-total">{{ 'cart.subtotal' | t }}</span>
+            <span class="cart-total">{{ cart.total_price | money_with_currency }}</span>
+          </div>
+          {% render 'cart-tax-note' %}
+
+          <form action="{{ routes.cart_url }}" method="post" id="CartDrawer-Form">
+            <button type="submit" name="checkout" class="btn btn--large btn--full">
+              {{- 'cart.checkout' | t -}}
+            </button>
+          </form>
+          <p class="center"><a href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a></p>
+        </div>
+      {%- endif -%}
+    </div>
+  </dialog>
+</cart-drawer>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

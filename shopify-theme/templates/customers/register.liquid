@@ -1,0 +1,29 @@
+<section class="page-width section-pad">
+  <div class="account-card">
+    <h1 class="h1">{{ 'customer.register.title' | t }}</h1>
+    {%- form 'create_customer', novalidate: 'novalidate' -%}
+      {%- if form.errors -%}
+        <div class="form-error" role="alert">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+      <div class="field">
+        <label class="field-label" for="RegisterFirstName">{{ 'customer.register.first_name' | t }}</label>
+        <input class="input" type="text" name="customer[first_name]" id="RegisterFirstName" autocomplete="given-name" {% if form.first_name %}value="{{ form.first_name }}"{% endif %}>
+      </div>
+      <div class="field">
+        <label class="field-label" for="RegisterLastName">{{ 'customer.register.last_name' | t }}</label>
+        <input class="input" type="text" name="customer[last_name]" id="RegisterLastName" autocomplete="family-name" {% if form.last_name %}value="{{ form.last_name }}"{% endif %}>
+      </div>
+      <div class="field">
+        <label class="field-label" for="RegisterEmail">{{ 'customer.register.email' | t }}</label>
+        <input class="input" type="email" name="customer[email]" id="RegisterEmail" autocomplete="email" required {% if form.email %}value="{{ form.email }}"{% endif %} {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}>
+      </div>
+      <div class="field">
+        <label class="field-label" for="RegisterPassword">{{ 'customer.register.password' | t }}</label>
+        <input class="input" type="password" name="customer[password]" id="RegisterPassword" autocomplete="new-password" required {% if form.errors contains 'password' %}aria-invalid="true"{% endif %}>
+      </div>
+      <div class="stack">
+        <button type="submit" class="btn btn--full">{{ 'customer.register.submit' | t }}</button>
+      </div>
+    {%- endform -%}
+  </div>
+</section>

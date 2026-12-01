@@ -1,0 +1,47 @@
+{%- assign tones = 'cherry,razz,apple,mango' | split: ',' -%}
+<div class="page-width page-head">
+  <h1 class="display">{{ blog.title | escape }}</h1>
+</div>
+<section class="section-pad--tight">
+  <div class="page-width">
+    {%- paginate blog.articles by 12 -%}
+      <ul class="grid" role="list" style="--cols-desktop: 3; --cols-mobile: 1">
+        {%- for article in blog.articles -%}
+          {%- liquid
+            assign tone_index = forloop.index0 | modulo: 4
+            assign tone = tones[tone_index]
+          -%}
+          <li>
+            <article class="article-card tone-{{ tone }}">
+              <div class="article-card__media ratio ratio--landscape">
+                {%- if article.image -%}
+                  {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 990px) 33vw, 100vw', alt: article.image.alt }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'placeholder' }}
+                {%- endif -%}
+              </div>
+              <p class="muted label">{{ article.published_at | time_tag: format: 'date' }}</p>
+              <h2 class="h3 article-card__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+              {%- if article.excerpt != blank -%}
+                <p>{{ article.excerpt | strip_html | truncatewords: 24 }}</p>
+              {%- else -%}
+                <p>{{ article.content | strip_html | truncatewords: 24 }}</p>
+              {%- endif -%}
+            </article>
+          </li>
+        {%- else -%}
+          <li class="empty-state"><p>{{ 'blogs.empty' | t }}</p></li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "class": "main-blog-section",
+  "settings": []
+}
+{% endschema %}

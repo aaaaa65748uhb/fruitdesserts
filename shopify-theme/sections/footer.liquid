@@ -1,0 +1,216 @@
+<footer class="site-footer">
+  {%- if section.blocks.size > 0 -%}
+    <div class="page-width footer__top">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            <div class="footer__block" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2>{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.menu.links.size > 0 -%}
+                <ul class="footer__links" role="list">
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- when 'text' -%}
+            <div class="footer__block" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2>{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+              <div class="rte">{{ block.settings.text }}</div>
+            </div>
+          {%- when 'newsletter' -%}
+            <div class="footer__block footer__block--newsletter" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2 class="h3">{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="rte">{{ block.settings.text }}</div>
+              {%- endif -%}
+              {%- assign newsletter_form_id = 'FooterNewsletter-' | append: block.id -%}
+              {%- form 'customer', id: newsletter_form_id -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                {%- if form.posted_successfully? -%}
+                  <p class="form-message form-message--success" role="status">{{ 'newsletter.success' | t }}</p>
+                {%- else -%}
+                  {%- if form.errors -%}
+                    <p class="form-error" id="{{ newsletter_form_id }}-error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+                  {%- endif -%}
+                  <div class="inline-form">
+                    <label for="{{ newsletter_form_id }}-email" class="sr-only">{{ 'newsletter.label' | t }}</label>
+                    <input
+                      type="email"
+                      id="{{ newsletter_form_id }}-email"
+                      name="contact[email]"
+                      class="input"
+                      autocomplete="email"
+                      required
+                      placeholder="{{ 'newsletter.placeholder' | t }}"
+                      {% if form.errors %}aria-invalid="true" aria-describedby="{{ newsletter_form_id }}-error"{% endif %}
+                    >
+                    <button type="submit" class="btn">{{ 'newsletter.button' | t }}</button>
+                  </div>
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_wordmark -%}
+    <p class="footer__wordmark" aria-hidden="true">{{ section.settings.wordmark | default: shop.name | escape }}</p>
+  {%- endif -%}
+
+  <div class="page-width footer__bottom">
+    <div class="footer__legal">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}</span>
+      {%- for policy in shop.policies -%}
+        <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+      {%- endfor -%}
+    </div>
+
+    {% render 'social-icons' %}
+
+    {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+      {%- form 'localization', id: 'FooterLocalization', class: 'localization' -%}
+        {%- if localization.available_countries.size > 1 -%}
+          <div>
+            <label for="FooterCountry" class="sr-only">{{ 'general.localization.country' | t }}</label>
+            <select id="FooterCountry" name="country_code" class="select" data-autosubmit>
+              {%- for country in localization.available_countries -%}
+                <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+                  {{- country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endif -%}
+        {%- if localization.available_languages.size > 1 -%}
+          <div>
+            <label for="FooterLanguage" class="sr-only">{{ 'general.localization.language' | t }}</label>
+            <select id="FooterLanguage" name="locale_code" class="select" data-autosubmit>
+              {%- for language in localization.available_languages -%}
+                <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+                  {{- language.endonym_name | capitalize -}}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endif -%}
+        <noscript><button type="submit" class="btn btn--small">{{ 'general.localization.update' | t }}</button></noscript>
+      {%- endform -%}
+    {%- endif -%}
+
+    {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+      <ul class="payment-icons" role="list">
+        <li class="sr-only">{{ 'general.payment_methods' | t }}</li>
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "footer-section",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_wordmark",
+      "label": "Show giant store name",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "wordmark",
+      "label": "Giant text",
+      "info": "Leave empty to use your store name."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "About"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Mystery advent calendars packed with 24 collectible figures from the movies, shows and trends you love.</p>"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Email signup",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Get first dibs on the next drop"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Drop dates, restocks and secret chase reveals. No spam.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        { "type": "newsletter" },
+        { "type": "menu" },
+        { "type": "text" }
+      ]
+    }
+  ]
+}
+{% endschema %}
