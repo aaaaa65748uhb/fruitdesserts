@@ -1,6 +1,13 @@
-{%- assign heading_id = 'MediaTextHeading-' | append: section.id -%}
-<section class="section-pad media-text media-text--media-{{ section.settings.media_position }} tone-{{ section.settings.tone }} band" aria-labelledby="{{ heading_id }}">
+{%- liquid
+  assign heading_id = 'MediaTextHeading-' | append: section.id
+  assign has_media = false
+  if section.settings.video != blank or section.settings.image != blank
+    assign has_media = true
+  endif
+-%}
+<section class="section-pad media-text media-text--media-{{ section.settings.media_position }} tone-{{ section.settings.tone }} band{% unless has_media or request.design_mode %} media-text--text-only{% endunless %}" aria-labelledby="{{ heading_id }}">
   <div class="page-width media-text__inner">
+    {%- if has_media or request.design_mode -%}
     <div class="media-text__media tone-{{ section.settings.media_tone }} ratio ratio--{{ section.settings.media_ratio }}">
       {%- if section.settings.video != blank -%}
         {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: true, image_size: '1200x' }}
@@ -10,6 +17,7 @@
         {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}
       {%- endif -%}
     </div>
+    {%- endif -%}
     <div class="media-text__copy">
       <h2 class="h1" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
       {%- if section.settings.text != blank -%}

@@ -1,7 +1,14 @@
 {%- liquid
   assign tones = 'cherry,razz,apple,mango' | split: ','
   assign heading_id = 'CollectionListHeading-' | append: section.id
+  assign filled_count = 0
+  for block in section.blocks
+    if block.settings.collection != blank
+      assign filled_count = filled_count | plus: 1
+    endif
+  endfor
 -%}
+{%- if filled_count > 0 or request.design_mode -%}
 <section class="section-pad" aria-labelledby="{{ heading_id }}">
   <div class="page-width">
     <div class="section-head">
@@ -11,6 +18,9 @@
     </div>
     <ul class="grid" role="list" style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: 2">
       {%- for block in section.blocks -%}
+        {%- if block.settings.collection == blank and request.design_mode == false -%}
+          {%- continue -%}
+        {%- endif -%}
         {%- liquid
           assign collection = block.settings.collection
           assign tone_index = forloop.index0 | modulo: 4
@@ -44,6 +54,7 @@
     </ul>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {

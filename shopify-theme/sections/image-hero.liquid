@@ -9,7 +9,7 @@
     assign focal_style = 'object-position: ' | append: image.presentation.focal_point
   endif
 -%}
-<section class="hero hero--{{ section.settings.height }} hero--{{ section.settings.content_position }}" aria-labelledby="{{ heading_id }}">
+<section class="hero hero--{{ section.settings.height }} hero--{{ section.settings.content_position }}{% if image == blank %} hero--no-image{% endif %}" aria-labelledby="{{ heading_id }}">
   <div class="hero__media">
     {%- if image != blank -%}
       {{
@@ -23,8 +23,8 @@
           class: 'hero__img',
           style: focal_style
       }}
-    {%- else -%}
-      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder hero__img' }}
+    {%- elsif request.design_mode -%}
+      <p class="editor-hint">Choose a photo in the Image hero section settings (left sidebar). Visitors don't see this message.</p>
     {%- endif -%}
   </div>
   <div class="hero__overlay" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }}" aria-hidden="true"></div>

@@ -2873,3 +2873,49 @@ variant-picker {
 .product__info > .trust-item + .trust-item {
   margin-top: 0.6rem;
 }
+
+/* Graceful empty states: visitors never see Shopify's line-art placeholders */
+.hero--no-image {
+  --hero-height: 60vh;
+  background: linear-gradient(180deg, var(--color-panel) 0%, var(--color-bg) 100%);
+  color: var(--color-ink);
+}
+
+.hero--no-image .hero__overlay {
+  display: none;
+}
+
+.hero--no-image .hero__text {
+  color: var(--muted);
+}
+
+.hero--no-image .hero__secondary {
+  color: var(--color-ink);
+  border-color: var(--rule-strong);
+}
+
+.editor-hint {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.6rem 1rem;
+  translate: -50% 0;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-btn);
+  background: var(--color-bg);
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.media-text--text-only .media-text__inner {
+  grid-template-columns: 1fr;
+}
+
+.media-text--text-only .media-text__copy {
+  max-width: 42rem;
+}

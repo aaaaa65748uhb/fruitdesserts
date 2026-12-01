@@ -2,7 +2,12 @@
   assign collection = section.settings.collection
   assign limit = section.settings.products_to_show
   assign heading_id = 'FeaturedHeading-' | append: section.id
+  assign has_products = false
+  if collection != blank and collection.products_count > 0
+    assign has_products = true
+  endif
 -%}
+{%- if has_products or request.design_mode -%}
 <section class="section-pad featured-collection" aria-labelledby="{{ heading_id }}">
   <div class="page-width">
     <div class="section-head">
@@ -26,7 +31,7 @@
       role="list"
       style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }}"
     >
-      {%- if collection != blank and collection.products_count > 0 -%}
+      {%- if has_products -%}
         {%- for product in collection.products limit: limit -%}
           <li>
             {% render 'product-card', product: product, index: forloop.index0, section_id: section.id %}
@@ -42,6 +47,7 @@
     </ul>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
