@@ -4,7 +4,7 @@
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'menu' -%}
-            <div class="footer__block" {{ block.shopify_attributes }}>
+            <div class="footer__block" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
               {%- if block.settings.heading != blank -%}
                 <h2>{{ block.settings.heading | escape }}</h2>
               {%- endif -%}
@@ -17,14 +17,14 @@
               {%- endif -%}
             </div>
           {%- when 'text' -%}
-            <div class="footer__block" {{ block.shopify_attributes }}>
+            <div class="footer__block" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
               {%- if block.settings.heading != blank -%}
                 <h2>{{ block.settings.heading | escape }}</h2>
               {%- endif -%}
               <div class="rte">{{ block.settings.text }}</div>
             </div>
           {%- when 'newsletter' -%}
-            <div class="footer__block footer__block--newsletter" {{ block.shopify_attributes }}>
+            <div class="footer__block footer__block--newsletter" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
               {%- if block.settings.heading != blank -%}
                 <h2 class="h3">{{ block.settings.heading | escape }}</h2>
               {%- endif -%}

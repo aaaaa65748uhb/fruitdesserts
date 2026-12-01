@@ -11,7 +11,7 @@
 {%- if filled_count > 0 or request.design_mode -%}
 <section class="section-pad" aria-labelledby="{{ heading_id }}">
   <div class="page-width">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div class="section-head__text">
         <h2 class="h2" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
       </div>
@@ -26,7 +26,7 @@
           assign tone_index = forloop.index0 | modulo: 4
           assign tone = tones[tone_index]
         -%}
-        <li {{ block.shopify_attributes }}>
+        <li data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
           <a class="collection-card tone-{{ tone }}" href="{{ collection.url | default: routes.collections_url }}">
             <div class="collection-card__media ratio ratio--square">
               {%- assign collection_image = block.settings.image | default: collection.featured_image -%}

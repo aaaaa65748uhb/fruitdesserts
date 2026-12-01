@@ -771,6 +771,38 @@ quantity-input,
   height: auto;
 }
 
+/* Built-in Ledopia wordmark (snippets/ledopia-logo.liquid) */
+.site-logo--wordmark {
+  line-height: 0;
+}
+
+.ledopia-logo {
+  display: block;
+  width: var(--logo-width, 130px);
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@media screen and (max-width: 749px) {
+  .site-header .ledopia-logo {
+    width: min(var(--logo-width, 130px), 108px);
+  }
+}
+
+.site-logo--drawer .ledopia-logo {
+  width: 104px;
+}
+
+.site-logo--large {
+  display: flex;
+  justify-content: center;
+}
+
+.site-logo--large .ledopia-logo {
+  width: clamp(168px, 40vw, 232px);
+}
+
 .site-nav {
   display: none;
 }
@@ -2630,31 +2662,291 @@ variant-picker {
   text-decoration: underline;
 }
 
-/* Stagger reveal for grids (one-shot, motion-safe only) ------------------ */
+/* ==========================================================================
+   Motion
+   - Runs only when the visitor has not asked for reduced motion, and only
+     for the effects switched on in Theme settings > Animations
+     (.anim-reveal / .anim-hero on <html>).
+   - Content is never hidden by default. Elements on screen at load play a
+     short entrance straight from CSS; theme.js only hides elements that are
+     below the fold (.reveal-pending) and plays them as they scroll in
+     (.reveal-in). If the script fails, everything is simply visible.
+   - Only transform, opacity, filter and clip-path are animated.
+   ========================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-distance: 28px;
+  --reveal-duration: 800ms;
+  --reveal-step: 80ms;
+}
+
+/* The logo ring draws from 12 o'clock. */
+.ledopia-logo__light {
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+/* Hero headline words (split in Liquid). Inline-block masks let each word
+   rise from below its own baseline. */
+.hero__heading .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.hero__heading .word__inner {
+  display: inline-block;
+}
+
+.scroll-progress {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes stagger-item {
+  @keyframes reveal-up {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(var(--reveal-distance));
+    }
+  }
+
+  @keyframes reveal-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes reveal-clip {
+    from {
+      opacity: 0;
+      clip-path: inset(22% 6% 0 6% round var(--radius));
+    }
+
+    40% {
+      opacity: 1;
     }
 
     to {
-      opacity: 1;
-      transform: none;
+      clip-path: inset(0 0 0 0 round var(--radius));
     }
   }
 
-  .stagger > * {
-    animation: stagger-item 400ms var(--ease-ui) both;
+  /* A lamp switching on: dark and slightly zoomed, settling to full light. */
+  @keyframes lights-on {
+    from {
+      transform: scale(1.08);
+      filter: brightness(0.25) saturate(0.5);
+    }
+
+    45% {
+      filter: brightness(0.75) saturate(0.9);
+    }
   }
 
-  .stagger > *:nth-child(2) { animation-delay: 50ms; }
-  .stagger > *:nth-child(3) { animation-delay: 100ms; }
-  .stagger > *:nth-child(4) { animation-delay: 150ms; }
-  .stagger > *:nth-child(5) { animation-delay: 200ms; }
-  .stagger > *:nth-child(6) { animation-delay: 250ms; }
-  .stagger > *:nth-child(7) { animation-delay: 300ms; }
-  .stagger > *:nth-child(n + 8) { animation-delay: 350ms; }
+  @keyframes word-rise {
+    from {
+      transform: translateY(108%);
+    }
+  }
+
+  @keyframes icon-draw {
+    from {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes logo-ring {
+    from {
+      stroke-dasharray: 0 100;
+      opacity: 0.35;
+    }
+
+    to {
+      stroke-dasharray: 100 0;
+      opacity: 1;
+    }
+  }
+
+  @keyframes cart-bump {
+    35% {
+      transform: scale(1.28);
+    }
+
+    70% {
+      transform: scale(0.94);
+    }
+  }
+
+  /* Scroll reveals ------------------------------------------------------- */
+  .anim-reveal [data-reveal] {
+    animation: reveal-up var(--reveal-duration) var(--ease-out) backwards;
+    animation-delay: var(--reveal-delay, calc(min(var(--i, 0), 7) * var(--reveal-step)));
+  }
+
+  .anim-reveal [data-reveal='fade'] {
+    animation-name: reveal-fade;
+  }
+
+  .anim-reveal [data-reveal='clip'] {
+    animation-name: reveal-clip;
+    animation-duration: 1300ms;
+  }
+
+  .anim-reveal [data-reveal].reveal-pending {
+    opacity: 0;
+    animation: none;
+  }
+
+  /* Photos inside revealed cards and media "switch on". The hover photo
+     (.card__img--alt) is left alone so it stays hidden until hover. */
+  .anim-reveal [data-reveal]:not(.reveal-pending) .card__img:not(.card__img--alt),
+  .anim-reveal [data-reveal]:not(.reveal-pending) .collection-card__media img,
+  .anim-reveal [data-reveal]:not(.reveal-pending) .article-card__media img,
+  .anim-reveal [data-reveal='clip']:not(.reveal-pending) > img {
+    animation: lights-on 1500ms var(--ease-out) backwards;
+    animation-delay: calc(var(--reveal-delay, calc(min(var(--i, 0), 7) * var(--reveal-step))) + 120ms);
+  }
+
+  /* Benefit icons draw their outline once they scroll into view
+     (theme.js gives their shapes pathLength="1"). */
+  .anim-reveal .value-prop.reveal-in .value-prop__icon > * {
+    animation: icon-draw 1100ms var(--ease-out) backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 150ms);
+  }
+
+  /* Hero: the photo brightens like a light switching on, the headline rises
+     word by word, then the text and buttons follow. */
+  .anim-hero .hero__img {
+    animation: lights-on 2200ms var(--ease-out) backwards;
+  }
+
+  .anim-hero .hero__heading .word__inner {
+    animation: word-rise 1000ms var(--ease-out) backwards;
+    animation-delay: calc(250ms + min(var(--w, 0), 10) * 70ms);
+  }
+
+  .anim-hero .hero__heading:not(:has(.word)) {
+    animation: reveal-up 900ms var(--ease-out) 250ms backwards;
+  }
+
+  .anim-hero .hero__text {
+    animation: reveal-up 900ms var(--ease-out) 600ms backwards;
+  }
+
+  .anim-hero .hero__actions {
+    animation: reveal-up 900ms var(--ease-out) 750ms backwards;
+  }
+
+  /* Logo: the amber ring draws itself once per visit. */
+  .logo-intro .site-header .ledopia-logo__light {
+    animation: logo-ring 1400ms var(--ease-out) 300ms backwards;
+  }
+
+  /* Cart count pops when something is added. */
+  .cart-link.is-bumping .cart-bubble {
+    animation: cart-bump 520ms var(--ease-out);
+  }
+
+  /* Header slides away while scrolling down and returns on the way up. */
+  .header-section {
+    transition: transform 380ms var(--ease-out);
+  }
+
+  .header-section.is-header-hidden {
+    transform: translateY(-100%);
+  }
+
+  /* Smooth accordion opening where the browser supports it. */
+  @supports (interpolate-size: allow-keywords) {
+    .accordion {
+      interpolate-size: allow-keywords;
+    }
+
+    .accordion::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 380ms var(--ease-out), content-visibility 380ms allow-discrete;
+    }
+
+    .accordion[open]::details-content {
+      height: auto;
+    }
+  }
+
+  /* Scroll-linked effects (Chrome, Edge, Safari 26+). Other browsers skip
+     them and keep everything static. */
+  @supports (animation-timeline: scroll()) {
+    @keyframes hero-parallax {
+      to {
+        transform: translateY(16%);
+      }
+    }
+
+    @keyframes progress-fill {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .anim-hero .hero__media {
+      animation: hero-parallax linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
+
+    .scroll-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 30;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      pointer-events: none;
+      animation: progress-fill linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* Page-to-page transitions (switched on in <head> when enabled). The header
+     stays put while the page underneath cross-fades. */
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-old(root) {
+    animation: 200ms var(--ease-out) both vt-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 420ms var(--ease-out) both vt-fade-in;
+  }
+
+  @keyframes vt-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes vt-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
 }
 
 /* Reduced motion: no animation, ever ------------------------------------ */

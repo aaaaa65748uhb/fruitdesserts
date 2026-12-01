@@ -10,6 +10,7 @@
 <section class="product section-pad--tight" data-product-section>
   <div class="page-width product__grid">
     <media-gallery
+      data-reveal="fade"
       class="product__gallery tone-{{ section.settings.media_tone }}{% if section.settings.blend_images %} gallery--blend{% endif %}"
       aria-label="{{ 'products.product.gallery' | t }}"
     >
@@ -94,7 +95,7 @@
       {%- endif -%}
     </media-gallery>
 
-    <div class="product__info">
+    <div class="product__info" data-reveal style="--i: 1">
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when '@app' -%}

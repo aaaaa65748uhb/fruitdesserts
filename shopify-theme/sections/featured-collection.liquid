@@ -10,7 +10,7 @@
 {%- if has_products or request.design_mode -%}
 <section class="section-pad featured-collection" aria-labelledby="{{ heading_id }}">
   <div class="page-width">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <div class="section-head__text">
         <h2 class="h2" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
         {%- if section.settings.text != blank -%}
@@ -27,19 +27,19 @@
     </div>
 
     <ul
-      class="grid stagger"
+      class="grid"
       role="list"
       style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }}"
     >
       {%- if has_products -%}
         {%- for product in collection.products limit: limit -%}
-          <li>
+          <li data-reveal style="--i: {{ forloop.index0 }}">
             {% render 'product-card', product: product, index: forloop.index0, section_id: section.id %}
           </li>
         {%- endfor -%}
       {%- else -%}
         {%- for i in (1..limit) -%}
-          <li>
+          <li data-reveal style="--i: {{ forloop.index0 }}">
             {% render 'product-card', product: blank, index: forloop.index0, section_id: section.id %}
           </li>
         {%- endfor -%}

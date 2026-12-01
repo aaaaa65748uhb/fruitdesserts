@@ -156,6 +156,42 @@
     ]
   },
   {
+    "name": "Animations",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Visitors who turn on \"Reduce motion\" on their phone or computer always see the store without animation."
+      },
+      {
+        "type": "checkbox",
+        "id": "animations_reveal",
+        "label": "Reveal sections while scrolling",
+        "info": "Sections fade up as they come into view and product photos brighten like a lamp switching on.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "animations_hero",
+        "label": "Animate the logo and image hero on page load",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "animations_page_transitions",
+        "label": "Smooth transitions between pages",
+        "info": "Works in Chrome, Edge and Safari. Other browsers change pages normally.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "animations_scroll_progress",
+        "label": "Show scroll progress line",
+        "info": "A thin accent-colored line at the top of the page that fills as visitors scroll.",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "Product cards",
     "settings": [
       {

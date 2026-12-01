@@ -27,7 +27,11 @@
     "cart_upsell_enable": true,
     "cart_upsell_heading": "You might also like",
     "cart_upsell_limit": 3,
-    "color_panel": "#18181B"
+    "color_panel": "#18181B",
+    "animations_reveal": true,
+    "animations_hero": true,
+    "animations_page_transitions": true,
+    "animations_scroll_progress": true
   },
   "presets": {
     "Afterglow": {
@@ -58,7 +62,11 @@
       "cart_upsell_enable": true,
       "cart_upsell_heading": "You might also like",
       "cart_upsell_limit": 3,
-      "color_panel": "#18181B"
+      "color_panel": "#18181B",
+      "animations_reveal": true,
+      "animations_hero": true,
+      "animations_page_transitions": true,
+      "animations_scroll_progress": true
     }
   }
 }

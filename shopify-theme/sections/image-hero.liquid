@@ -32,7 +32,16 @@
   <div class="page-width hero__content">
     <div class="hero__copy">
       {%- if section.settings.heading != blank -%}
-        <{{ heading_tag }} class="display hero__heading" id="{{ heading_id }}">{{ section.settings.heading }}</{{ heading_tag }}>
+        <{{ heading_tag }} class="display hero__heading" id="{{ heading_id }}">
+          {%- if section.settings.heading contains '<' -%}
+            {{ section.settings.heading }}
+          {%- else -%}
+            {%- assign heading_words = section.settings.heading | split: ' ' -%}
+            {%- for word in heading_words -%}
+              <span class="word"><span class="word__inner" style="--w: {{ forloop.index0 }}">{{ word }}</span></span>{% unless forloop.last %} {% endunless %}
+            {%- endfor -%}
+          {%- endif -%}
+        </{{ heading_tag }}>
       {%- endif -%}
       {%- if section.settings.text != blank -%}
         <p class="lead hero__text">{{ section.settings.text }}</p>

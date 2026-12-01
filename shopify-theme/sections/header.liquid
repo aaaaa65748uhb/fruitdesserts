@@ -2,7 +2,7 @@
   assign menu = section.settings.menu
   assign logo_alt = section.settings.logo.alt | default: shop.name
 -%}
-<div class="site-header-wrap{% if section.settings.sticky %} site-header-wrap--sticky{% endif %}">
+<div class="site-header-wrap{% if section.settings.sticky %} site-header-wrap--sticky{% endif %}"{% if section.settings.sticky and section.settings.hide_on_scroll %} data-hide-on-scroll{% endif %}>
   <header class="site-header">
     <div class="page-width site-header__inner site-header__inner--logo-left">
       <div class="site-header__start">
@@ -16,8 +16,14 @@
           {%- render 'icon', icon: 'menu' -%}
           <span class="sr-only">{{ 'general.header.menu' | t }}</span>
         </button>
-        <a href="{{ routes.root_url }}" class="site-logo">
-          {%- if section.settings.logo != blank -%}
+        <a
+          href="{{ routes.root_url }}"
+          class="site-logo{% if section.settings.logo_type == 'wordmark' %} site-logo--wordmark{% endif %}"
+          style="--logo-width: {{ section.settings.logo_width }}px"
+        >
+          {%- if section.settings.logo_type == 'wordmark' -%}
+            {%- render 'ledopia-logo', label: shop.name -%}
+          {%- elsif section.settings.logo_type == 'image' and section.settings.logo != blank -%}
             {%- assign logo_height = section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | round -%}
             {{
               section.settings.logo
@@ -100,7 +106,11 @@
 <dialog id="MenuDrawer" class="drawer drawer--left" aria-label="{{ 'general.header.menu' | t }}">
   <div class="drawer__panel">
     <div class="drawer__header">
-      <span class="site-logo">{{ shop.name | escape }}</span>
+      {%- if section.settings.logo_type == 'wordmark' -%}
+        <span class="site-logo site-logo--wordmark site-logo--drawer">{%- render 'ledopia-logo', label: shop.name -%}</span>
+      {%- else -%}
+        <span class="site-logo">{{ shop.name | escape }}</span>
+      {%- endif -%}
       <button type="button" class="icon-btn" data-close-dialog>
         {%- render 'icon', icon: 'close' -%}
         <span class="sr-only">{{ 'general.close' | t }}</span>
@@ -173,10 +183,21 @@
   },
   "settings": [
     {
+      "type": "select",
+      "id": "logo_type",
+      "label": "Logo style",
+      "options": [
+        { "value": "wordmark", "label": "Ledopia logo (built in)" },
+        { "value": "image", "label": "Uploaded image" },
+        { "value": "text", "label": "Store name as text" }
+      ],
+      "default": "wordmark"
+    },
+    {
       "type": "image_picker",
       "id": "logo",
-      "label": "Logo",
-      "info": "Leave empty to show your store name in the heading font."
+      "label": "Logo image",
+      "info": "Used when Logo style is \"Uploaded image\"."
     },
     {
       "type": "range",
@@ -186,7 +207,7 @@
       "max": 240,
       "step": 10,
       "unit": "px",
-      "default": 120
+      "default": 130
     },
     {
       "type": "link_list",
@@ -198,6 +219,13 @@
       "type": "checkbox",
       "id": "sticky",
       "label": "Keep header visible when scrolling",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_scroll",
+      "label": "Slide header away while scrolling down",
+      "info": "It comes back as soon as visitors scroll up. Needs \"Keep header visible when scrolling\".",
       "default": true
     }
   ]

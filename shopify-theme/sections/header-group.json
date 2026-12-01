@@ -12,9 +12,11 @@
     "header": {
       "type": "header",
       "settings": {
-        "logo_width": 120,
+        "logo_width": 130,
         "menu": "main-menu",
-        "sticky": true
+        "sticky": true,
+        "logo_type": "wordmark",
+        "hide_on_scroll": true
       }
     }
   },

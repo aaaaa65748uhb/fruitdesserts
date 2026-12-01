@@ -1,5 +1,14 @@
 <!doctype html>
-<html class="no-js" lang="{{ request.locale.iso_code }}">
+{%- liquid
+  assign motion_classes = ''
+  if settings.animations_reveal
+    assign motion_classes = motion_classes | append: ' anim-reveal'
+  endif
+  if settings.animations_hero
+    assign motion_classes = motion_classes | append: ' anim-hero'
+  endif
+-%}
+<html class="no-js{{ motion_classes }}" lang="{{ request.locale.iso_code }}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -13,6 +22,11 @@
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'ledopia-icon.svg' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="32x32" href="{{ 'ledopia-icon-32.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'ledopia-icon-180.png' | asset_url }}">
     {%- endif -%}
 
     {%- if current_tags -%}{%- assign meta_tags = current_tags | join: ', ' -%}{%- endif -%}
@@ -37,10 +51,28 @@
 
     <script>
       document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      {%- if settings.animations_hero %}
+        try {
+          if (!sessionStorage.getItem('logo-intro')) {
+            document.documentElement.classList.add('logo-intro');
+            sessionStorage.setItem('logo-intro', '1');
+          }
+        } catch (error) {}
+      {%- endif %}
     </script>
+    {%- if settings.animations_page_transitions %}
+      <style>
+        @media (prefers-reduced-motion: no-preference) {
+          @view-transition { navigation: auto; }
+        }
+      </style>
+    {%- endif %}
   </head>
 
   <body class="template-{{ template.name | handle }}">
+    {%- if settings.animations_scroll_progress -%}
+      <div class="scroll-progress" aria-hidden="true"></div>
+    {%- endif -%}
     <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
     {% sections 'header-group' %}

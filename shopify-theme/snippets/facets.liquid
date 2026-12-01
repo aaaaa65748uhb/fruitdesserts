@@ -182,7 +182,7 @@
         {%- if products.size > 0 -%}
           <ul class="grid results__grid" role="list" style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }}">
             {%- for item in products -%}
-              <li>
+              <li data-reveal style="--i: {{ forloop.index0 }}">
                 {%- if item.object_type == 'product' -%}
                   {% render 'product-card', product: item, index: forloop.index0, section_id: section.id, sizes: '(min-width: 990px) 22vw, 50vw' %}
                 {%- else -%}

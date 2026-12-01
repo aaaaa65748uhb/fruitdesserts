@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Door 24 — theme scripts
+   Afterglow — theme scripts
    Small, dependency-free custom elements. Every visitor-facing string comes
    from window.theme.strings (translated in Liquid).
    ========================================================================== */
@@ -34,6 +34,103 @@
       const el = document.getElementById(id);
       if (el) el.focus({ preventScroll: true });
       else if (fallback && document.contains(fallback)) fallback.focus({ preventScroll: true });
+    });
+  }
+
+  /* Motion ----------------------------------------------------------------
+     Elements marked [data-reveal] play a CSS entrance on load. Here we hide
+     only the ones that start below the fold and replay the entrance as they
+     scroll into view, in small staggered batches. Nothing runs for visitors
+     who prefer reduced motion, in the theme editor, or when the setting is off.
+     ---------------------------------------------------------------------- */
+  const motion = (() => {
+    const root = document.documentElement;
+    let observer = null;
+    let batch = [];
+    let frame = 0;
+
+    const enabled = () =>
+      root.classList.contains('anim-reveal') &&
+      !reducedMotion() &&
+      'IntersectionObserver' in window &&
+      !(window.Shopify && window.Shopify.designMode);
+
+    function flush() {
+      frame = 0;
+      batch
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+        .forEach((el, index) => {
+          el.style.setProperty('--reveal-delay', `${Math.min(index, 7) * 90}ms`);
+          el.classList.remove('reveal-pending');
+          el.classList.add('reveal-in');
+        });
+      batch = [];
+    }
+
+    function onIntersect(entries) {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        batch.push(entry.target);
+      });
+      if (batch.length && !frame) frame = requestAnimationFrame(flush);
+    }
+
+    function scan(scope = document) {
+      if (!enabled()) return;
+      if (!observer) observer = new IntersectionObserver(onIntersect, { rootMargin: '0px 0px -8% 0px' });
+      const fold = window.innerHeight;
+      scope.querySelectorAll('[data-reveal]:not(.reveal-pending):not(.reveal-in)').forEach((el) => {
+        if (el.getBoundingClientRect().top < fold) return; // on screen: the CSS entrance is already playing
+        el.classList.add('reveal-pending');
+        el.querySelectorAll('.value-prop__icon > *').forEach((shape) => shape.setAttribute('pathLength', '1'));
+        observer.observe(el);
+      });
+    }
+
+    function headerOnScroll() {
+      const wrap = document.querySelector('.site-header-wrap--sticky[data-hide-on-scroll]');
+      const section = wrap && wrap.closest('.shopify-section');
+      if (!section || reducedMotion()) return;
+      let lastY = window.scrollY;
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const y = window.scrollY;
+        const delta = y - lastY;
+        const busy = section.querySelector('details[open]') || document.querySelector('dialog[open]');
+        if (busy || y < section.offsetHeight * 2 || delta < -6) section.classList.remove('is-header-hidden');
+        else if (delta > 6) section.classList.add('is-header-hidden');
+        if (Math.abs(delta) > 6 || y < 10) lastY = y;
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(update);
+        },
+        { passive: true }
+      );
+      section.addEventListener('focusin', () => section.classList.remove('is-header-hidden'));
+    }
+
+    function init() {
+      scan();
+      headerOnScroll();
+      document.addEventListener('shopify:section:load', (event) => scan(event.target));
+    }
+
+    return { init, scan };
+  })();
+
+  function bumpCart() {
+    if (reducedMotion()) return;
+    document.querySelectorAll('.cart-link').forEach((link) => {
+      link.classList.remove('is-bumping');
+      void link.offsetWidth; // restart the animation if it is already running
+      link.classList.add('is-bumping');
+      link.addEventListener('animationend', () => link.classList.remove('is-bumping'), { once: true });
     });
   }
 
@@ -283,6 +380,7 @@
           return;
         }
         renderCartSections(data.sections);
+        bumpCart();
         announce(theme.strings.addedToCart);
         if (drawer.dialog && drawer.dialog.open) {
           // Added from inside the drawer (upsell): that button was re-rendered.
@@ -461,8 +559,12 @@
           const response = await fetch(this.dataset.url);
           const doc = parser.parseFromString(await response.text(), 'text/html');
           const fresh = doc.querySelector('product-recommendations');
-          if (fresh && fresh.innerHTML.trim().length) this.innerHTML = fresh.innerHTML;
-          else this.closest('.shopify-section')?.setAttribute('hidden', '');
+          if (fresh && fresh.innerHTML.trim().length) {
+            this.innerHTML = fresh.innerHTML;
+            motion.scan(this);
+          } else {
+            this.closest('.shopify-section')?.setAttribute('hidden', '');
+          }
         } catch (error) {
           /* keep section empty */
         }
@@ -634,6 +736,7 @@
         const fresh = doc.querySelector('facets-form');
         if (!fresh) return;
         this.innerHTML = fresh.innerHTML;
+        motion.scan(this);
         openDetails.forEach((id) => document.getElementById(id)?.setAttribute('open', ''));
         if (panelOpen) {
           this.querySelector('[data-facets-panel]')?.classList.add('is-open');
@@ -649,4 +752,6 @@
     }
   }
   customElements.define('facets-form', FacetsForm);
+
+  motion.init();
 })();

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 7.5 440.00 121" role="img" aria-label="Ledopia"><title>Ledopia</title><g fill="none" stroke-width="12" stroke-linecap="butt">
+  <line x1="6.00" y1="8.00" x2="6.00" y2="100.00" stroke="#0F0F11"/>
+  <path d="M27.01 68.00H87.40A27.20 27.20 0 1 0 80.41 86.20" stroke="#0F0F11"/>
+  <circle cx="139.60" cy="68.00" r="27.20" stroke="#0F0F11"/>
+  <line x1="166.80" y1="8.00" x2="166.80" y2="100.00" stroke="#0F0F11"/>
+  <circle cx="219.00" cy="68.00" r="27.20" stroke="#F5A524"/>
+  <circle cx="298.40" cy="68.00" r="27.20" stroke="#0F0F11"/>
+  <line x1="271.20" y1="36.00" x2="271.20" y2="128.00" stroke="#0F0F11"/>
+  <line x1="352.60" y1="36.00" x2="352.60" y2="100.00" stroke="#0F0F11"/>
+  <circle cx="352.60" cy="15.44" r="7.44" fill="#0F0F11" stroke="none"/>
+  <circle cx="406.80" cy="68.00" r="27.20" stroke="#0F0F11"/>
+  <line x1="434.00" y1="36.00" x2="434.00" y2="100.00" stroke="#0F0F11"/>
+</g></svg>

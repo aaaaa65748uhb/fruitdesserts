@@ -9,7 +9,7 @@
 -%}
 <div class="collection-hero tone-{{ tone }}">
   <div class="page-width collection-hero__inner">
-    <div>
+    <div data-reveal>
       <h1 class="display">{{ collection.title | escape }}</h1>
       {%- if section.settings.show_description and collection.description != blank -%}
         <div class="rte lead">{{ collection.description }}</div>

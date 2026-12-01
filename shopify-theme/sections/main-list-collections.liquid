@@ -11,7 +11,7 @@
             assign tone_index = forloop.index0 | modulo: 4
             assign tone = tones[tone_index]
           -%}
-          <li>
+          <li data-reveal style="--i: {{ forloop.index0 }}">
             <a class="collection-card tone-{{ tone }}" href="{{ collection.url }}">
               <div class="collection-card__media ratio ratio--square">
                 {%- if collection.featured_image -%}

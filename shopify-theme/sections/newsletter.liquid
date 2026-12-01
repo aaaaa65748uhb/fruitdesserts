@@ -3,7 +3,7 @@
   assign form_id = 'Newsletter-' | append: section.id
 -%}
 <section class="section-pad newsletter tone-{{ section.settings.tone }} band" aria-labelledby="{{ heading_id }}">
-  <div class="page-width newsletter__inner">
+  <div class="page-width newsletter__inner" data-reveal>
     <div>
       <h2 class="h1" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
       {%- if section.settings.text != blank -%}

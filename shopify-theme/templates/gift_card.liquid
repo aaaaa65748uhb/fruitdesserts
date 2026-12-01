@@ -17,7 +17,7 @@
   <body>
     <main class="password">
       <div class="password__inner">
-        <p class="site-logo">{{ shop.name | escape }}</p>
+        <p class="site-logo site-logo--wordmark site-logo--large">{%- render 'ledopia-logo', label: shop.name -%}</p>
         <h1 class="display">{{ 'gift_cards.issued.heading' | t }}</h1>
         <p class="h2">
           {{- gift_card.initial_value | money_with_currency -}}

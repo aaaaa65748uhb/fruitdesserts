@@ -66,7 +66,38 @@ One family, weight-driven hierarchy. Sentence case everywhere.
 - Don't use the accent for large areas or body text.
 - Don't write slogans or claims the store can't back up.
 
+## Logo
+- **Wordmark:** lowercase "ledopia" drawn as geometric monoline strokes (`snippets/ledopia-logo.liquid`).
+  The letters use the current text color. The "o" is an amber ring (`--accent`): the light in "-opia".
+- **Icon:** an amber ring with a center dot on a charcoal rounded square (`assets/ledopia-icon.svg`).
+  Used as the favicon when Theme settings → Favicon is empty.
+- **Source files:** `/brand` holds SVG and PNG exports for light and dark backgrounds, the icon at
+  512/1024px, and a brand sheet.
+- **Header:** Header → Logo style → "Ledopia logo (built in)" (default), "Uploaded image" or
+  "Store name as text".
+
 ## Motion philosophy
-Quiet and quick: hovers 150–200ms, image zoom 400ms on `--ease-ui`, drawers 320ms in and
-200ms out on `--ease-drawer`, one short stagger on product grids. Nothing loops. Everything
-is disabled under `prefers-reduced-motion`.
+Calm, purposeful, and on-brand: light switching on. Theme settings → Animations turns each
+effect on or off. Everything is skipped under `prefers-reduced-motion` and in the theme editor.
+Only transform, opacity, filter and clip-path are animated.
+
+| Effect | Where | Timing |
+| --- | --- | --- |
+| Logo ring draws itself | Header, first page of each visit | 1.4s, `--ease-out` |
+| Hero "lights on" | Hero photo brightens from dark and settles from 1.08 scale | 2.2s |
+| Headline word rise | Hero heading, word by word | 1s, 70ms per word |
+| Hero text and buttons | Fade up after the headline | 0.6s / 0.75s delay |
+| Hero parallax | Photo drifts 16% slower than the page (scroll-linked, Chrome/Edge/Safari 26+) | scroll |
+| Scroll reveal | `[data-reveal]`: fade up 28px. `fade` and `clip` variants | 0.8s, batches staggered 90ms (max 8) |
+| Photos switch on | Card, collection, article and media photos brighten as they reveal | 1.5s |
+| Icon draw | Benefit icons trace their outline when revealed | 1.1s |
+| Header on scroll | Slides away scrolling down, returns scrolling up or on focus | 380ms |
+| Scroll progress | 2px amber line fills with page scroll (scroll-linked) | scroll |
+| Page transitions | Cross-document View Transitions; header stays, page fades | 200ms out / 420ms in |
+| Cart bump | Cart count pops after add to cart | 520ms |
+| Accordions | Smooth height on open (`interpolate-size`) | 380ms |
+
+Content is never hidden by default. Elements on screen at load play their entrance from CSS.
+`theme.js` hides only elements that start below the fold (`.reveal-pending`) and replays them
+as they scroll in (`.reveal-in`). If the script fails, everything is simply visible. Hovers stay
+150–200ms and drawers 320ms in / 200ms out on `--ease-drawer`.

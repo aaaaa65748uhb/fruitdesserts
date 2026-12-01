@@ -1,7 +1,7 @@
 {%- assign heading_id = 'FaqHeading-' | append: section.id -%}
 <section class="section-pad faq" aria-labelledby="{{ heading_id }}">
   <div class="page-width faq__inner">
-    <div class="faq__head">
+    <div class="faq__head" data-reveal>
       <h2 class="h1" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
       {%- if section.settings.text != blank -%}
         <div class="rte lead muted">{{ section.settings.text }}</div>
@@ -9,7 +9,7 @@
     </div>
     <div class="faq__list">
       {%- for block in section.blocks -%}
-        <details class="accordion" {{ block.shopify_attributes }}>
+        <details class="accordion" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
           <summary>
             <span>{{ block.settings.question | escape }}</span>
             {%- render 'icon', icon: 'plus' -%}
