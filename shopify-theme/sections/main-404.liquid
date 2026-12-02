@@ -4,7 +4,13 @@
     <div class="stack" style="--stack: 1.25rem">
       <h1 class="h1">{{ 'templates.404.title' | t }}</h1>
       <p class="lead muted">{{ 'templates.404.subtext' | t }}</p>
-      <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'templates.404.button' | t }}</a>
+      <a href="{{ routes.all_products_collection_url }}" class="btn">
+        {%- if settings.store_mode == 'prelaunch' -%}
+          {{- 'prelaunch.cart_link' | t -}}
+        {%- else -%}
+          {{- 'templates.404.button' | t -}}
+        {%- endif -%}
+      </a>
     </div>
   </div>
 </section>
