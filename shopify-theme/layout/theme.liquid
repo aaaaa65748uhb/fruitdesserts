@@ -45,6 +45,9 @@
     {%- if page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
     {%- endif -%}
+    {%- if template.suffix == 'links' -%}
+      <meta name="robots" content="noindex, nofollow">
+    {%- endif -%}
 
     {% render 'meta-tags' %}
     {% render 'theme-styles' %}

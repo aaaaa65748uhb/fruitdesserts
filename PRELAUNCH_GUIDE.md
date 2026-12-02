@@ -61,7 +61,7 @@ You can change the tag name and the wording in **Theme settings → AI labels**.
 On TikTok, also turn on TikTok's own **AI-generated content** label when you post AI videos.
 
 ## Analytics (privacy-friendly)
-The theme sends four events. It never sends names, emails, IP-based IDs or cookies of its own.
+The theme sends five events. It never sends names, emails, IP-based IDs or cookies of its own.
 
 | Event | When | Extra info |
 |---|---|---|
@@ -69,6 +69,7 @@ The theme sends four events. It never sends names, emails, IP-based IDs or cooki
 | `product_view` | A product page opens | `product` (the product's URL name) |
 | `coming_soon_tap` | Someone taps "Coming soon" (they tried to buy) | `product` |
 | `interest` | Someone taps "I'm interested" (once per product per device) | `product` |
+| `not_found` | Someone opens an address that doesn't exist | `path` (the broken address) |
 
 Visitors are not counted at all when:
 - they have Do Not Track or Global Privacy Control turned on;
@@ -83,15 +84,22 @@ Visitors are not counted at all when:
 Plausible works the same way: choose Plausible and enter your domain. Shopify's own **Analytics** page also shows visits and traffic sources.
 
 ### Links for TikTok
-Add tags to every link, so you can see which video brought each visit:
+Open this hidden page on your store:
 
-| Where | Link |
-|---|---|
-| TikTok bio | `https://yourstore.com/?utm_source=tiktok&utm_medium=social&utm_campaign=prelaunch&utm_content=bio` |
-| Video 1 pointing to a product | `https://yourstore.com/products/PRODUCT-ADDRESS?utm_source=tiktok&utm_medium=social&utm_campaign=prelaunch&utm_content=video-01` |
+```
+https://yourstore.com/collections/all?view=links
+```
 
-- **PRODUCT-ADDRESS:** open the product on your website and copy everything after `/products/` from the address bar. Don't type it from memory: a wrong address opens the "Page not found" (404) page.
-- **Each video:** change only `utm_content` (`video-02`, `video-03` …).
+It lists a ready link for the bio, for all products, and for every product, with the tracking tags already added. The addresses come straight from the store, so they always work.
+
+1. Type the **video number** (1, 2, 3 …). Every link updates.
+2. Tap **Copy** next to the product you show in that video, and paste it into TikTok.
+
+The page isn't in the menu, search engines don't list it, and your visits to it aren't counted.
+
+**If someone opens a wrong or old link anyway:**
+- The "Page not found" page suggests the closest product, keeps the TikTok tracking tags, and shows a few more lights.
+- In your analytics, the `not_found` event lists the broken address so you can fix it.
 
 ### Reading the results after 30 days
 - **Traffic:** visits where source is `tiktok` or `tiktok-app`, broken down by `content` (which video).

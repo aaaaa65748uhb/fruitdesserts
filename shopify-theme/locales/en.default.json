@@ -213,7 +213,9 @@
     "404": {
       "title": "Page not found",
       "subtext": "The page you're looking for doesn't exist or has moved.",
-      "button": "Continue shopping"
+      "button": "Continue shopping",
+      "suggest": "Were you looking for this?",
+      "view_product": "View product"
     }
   },
   "password": {

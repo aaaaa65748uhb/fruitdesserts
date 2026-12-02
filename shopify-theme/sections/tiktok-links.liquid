@@ -1,0 +1,102 @@
+{%- comment -%}
+  Owner tool: ready-made TikTok links for every product, with tracking tags.
+  Open yourstore.com/collections/all?view=links (template collection.links).
+  The addresses come straight from the store, so they always work. The page is
+  hidden from search engines and not counted in analytics.
+{%- endcomment -%}
+{%- liquid
+  assign tags_base = 'utm_source=tiktok&utm_medium=social&utm_campaign=' | append: section.settings.campaign
+  assign bio_link = request.origin | append: routes.root_url | append: '?' | append: tags_base | append: '&utm_content=bio'
+  assign all_link = request.origin | append: routes.all_products_collection_url | append: '?' | append: tags_base | append: '&utm_content=video-01'
+-%}
+<section class="section-pad tiktok-links" data-analytics-skip>
+  <div class="page-width">
+    <div class="tiktok-links__head">
+      <p class="hero__eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ section.settings.eyebrow | escape }}</p>
+      <h1 class="h1">{{ section.settings.heading | escape }}</h1>
+      <p class="lead muted">{{ section.settings.text | escape }}</p>
+    </div>
+
+    <tiktok-links class="tiktok-links__body" data-tags="{{ tags_base | escape }}">
+      <div class="tiktok-links__controls">
+        <label class="field-label" for="TikTokVideo-{{ section.id }}">Video number</label>
+        <input id="TikTokVideo-{{ section.id }}" class="input" type="number" inputmode="numeric" min="1" max="999" value="1" data-video-number>
+        <p class="muted">Each video gets its own number, so you can see which video brought each visit.</p>
+      </div>
+
+      <ul class="tiktok-links__list" role="list">
+        <li class="tiktok-link">
+          <span class="tiktok-link__media tiktok-link__media--icon" aria-hidden="true">{%- render 'icon', icon: 'tiktok' -%}</span>
+          <span class="tiktok-link__info">
+            <span class="tiktok-link__title">Bio link (home page)</span>
+            <code class="tiktok-link__url">{{ bio_link }}</code>
+          </span>
+          <button type="button" class="btn btn--small btn--secondary" data-copy="{{ bio_link | escape }}">Copy</button>
+        </li>
+        <li class="tiktok-link">
+          <span class="tiktok-link__media tiktok-link__media--icon" aria-hidden="true">{%- render 'icon', icon: 'bulb' -%}</span>
+          <span class="tiktok-link__info">
+            <span class="tiktok-link__title">All products</span>
+            <code class="tiktok-link__url" data-link data-base="{{ request.origin }}{{ routes.all_products_collection_url }}">{{ all_link }}</code>
+          </span>
+          <button type="button" class="btn btn--small btn--secondary" data-copy="{{ all_link | escape }}">Copy</button>
+        </li>
+        {%- paginate collection.products by 100 -%}
+          {%- for product in collection.products -%}
+            {%- assign product_link = request.origin | append: product.url | append: '?' | append: tags_base | append: '&utm_content=video-01' -%}
+            <li class="tiktok-link">
+              <span class="tiktok-link__media">
+                {%- if product.featured_media -%}
+                  {{ product.featured_media | image_url: width: 120, height: 120, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}
+                {%- endif -%}
+              </span>
+              <span class="tiktok-link__info">
+                <span class="tiktok-link__title">{{ product.title | escape }}</span>
+                <code class="tiktok-link__url" data-link data-base="{{ request.origin }}{{ product.url }}">{{ product_link }}</code>
+              </span>
+              <button type="button" class="btn btn--small btn--secondary" data-copy="{{ product_link | escape }}">Copy</button>
+            </li>
+          {%- endfor -%}
+        {%- endpaginate -%}
+      </ul>
+      <p class="sr-only" role="status" data-copy-status></p>
+    </tiktok-links>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TikTok links",
+  "class": "tiktok-links-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Owner page at /collections/all?view=links. Hidden from search engines and not counted in analytics."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Label",
+      "default": "Owner tool · Not shown in the menu"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "TikTok links"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Every link already has tracking tags. Set the video number, then copy the link of the product you show in that video."
+    },
+    {
+      "type": "text",
+      "id": "campaign",
+      "label": "Campaign name in the links",
+      "default": "prelaunch"
+    }
+  ]
+}
+{% endschema %}

@@ -819,6 +819,7 @@
 
     function blocked() {
       if (window.Shopify && window.Shopify.designMode) return true;
+      if (document.querySelector('[data-analytics-skip]')) return true; // owner-only pages
       if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return true;
       return read('localStorage', OFF_KEY) === '1';
     }
@@ -902,6 +903,8 @@
       landing();
       const product = document.querySelector('[data-product-handle]');
       if (product) track('product_view', { product: product.dataset.productHandle });
+      // Broken links show up in analytics, so you can fix them.
+      if (theme.template === '404') track('not_found', { path: window.location.pathname });
     }
 
     return { init, track };
@@ -1006,6 +1009,108 @@
     }
   }
   customElements.define('product-interest', ProductInterest);
+
+  // Page not found: offer the product whose name best matches the broken
+  // address (e.g. a mistyped TikTok link), keeping its tracking tags.
+  class NotFoundSuggest extends HTMLElement {
+    async connectedCallback() {
+      const match = window.location.pathname.match(/\/(?:products|collections)\/([^/?#]+)/);
+      if (!match || !theme.routes.predictiveSearch) return;
+      const skip = new Set(['with', 'for', 'and', 'the', 'from', 'new', 'pcs']);
+      const words = decodeURIComponent(match[1])
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter((word) => word.length > 2 && !skip.has(word))
+        .slice(0, 4);
+      for (let count = words.length; count > 0; count -= 1) {
+        const product = await this.search(words.slice(0, count).join(' '));
+        if (product) {
+          this.show(product);
+          return;
+        }
+      }
+    }
+
+    async search(query) {
+      try {
+        const params = new URLSearchParams({ q: query, 'resources[type]': 'product', 'resources[limit]': '1' });
+        const response = await fetch(`${theme.routes.predictiveSearch}.json?${params}`);
+        if (!response.ok) return null;
+        const data = await response.json();
+        return data?.resources?.results?.products?.[0] || null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    show(product) {
+      const link = this.querySelector('[data-not-found-link]');
+      const title = this.querySelector('[data-not-found-title]');
+      const image = this.querySelector('[data-not-found-img]');
+      if (!link || !title || !product.url) return;
+      link.href = `${product.url.split('?')[0]}${window.location.search}`;
+      title.textContent = product.title;
+      const src = product.featured_image?.url || product.image;
+      if (image && src) {
+        image.src = `${src}${src.includes('?') ? '&' : '?'}width=320`;
+        image.hidden = false;
+      }
+      this.hidden = false;
+    }
+  }
+  customElements.define('not-found-suggest', NotFoundSuggest);
+
+  // Owner tool (/collections/all?view=links): links with the video number
+  // filled in, plus copy buttons.
+  class TikTokLinks extends HTMLElement {
+    connectedCallback() {
+      this.tags = this.dataset.tags || '';
+      this.input = this.querySelector('[data-video-number]');
+      this.status = this.querySelector('[data-copy-status]');
+      this.input?.addEventListener('input', () => this.update());
+      this.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-copy]');
+        if (button) this.copy(button);
+      });
+      this.update();
+    }
+
+    update() {
+      const number = Math.max(1, Math.min(999, parseInt(this.input?.value, 10) || 1));
+      const content = `video-${String(number).padStart(2, '0')}`;
+      this.querySelectorAll('[data-link]').forEach((code) => {
+        const url = `${code.dataset.base}?${this.tags}&utm_content=${content}`;
+        code.textContent = url;
+        const button = code.closest('.tiktok-link')?.querySelector('[data-copy]');
+        if (button) button.dataset.copy = url;
+      });
+    }
+
+    async copy(button) {
+      const text = button.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (error) {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.append(field);
+        field.select();
+        document.execCommand('copy');
+        field.remove();
+      }
+      const label = button.textContent;
+      button.textContent = 'Copied';
+      if (this.status) this.status.textContent = 'Link copied';
+      setTimeout(() => {
+        button.textContent = label;
+      }, 1600);
+    }
+  }
+  customElements.define('tiktok-links', TikTokLinks);
+
 
   motion.init();
   analytics.init();
