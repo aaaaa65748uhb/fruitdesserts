@@ -24,6 +24,7 @@
               <div class="rte">{{ block.settings.text }}</div>
             </div>
           {%- when 'newsletter' -%}
+            {%- if settings.store_mode == 'prelaunch' and settings.prelaunch_waitlist == false -%}{%- continue -%}{%- endif -%}
             <div class="footer__block footer__block--newsletter" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
               {%- if block.settings.heading != blank -%}
                 <h2 class="h3">{{ block.settings.heading | escape }}</h2>
@@ -66,10 +67,16 @@
     <p class="footer__wordmark" aria-hidden="true">{{ section.settings.wordmark | default: shop.name | escape }}</p>
   {%- endif -%}
 
+  {%- if settings.store_mode == 'prelaunch' -%}
+    <p class="page-width footer__prelaunch"><span class="status-dot" aria-hidden="true"></span>{{ 'prelaunch.footer_note' | t }}</p>
+  {%- endif -%}
   <div class="page-width footer__bottom">
     <div class="footer__legal">
       <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}</span>
       {%- for policy in shop.policies -%}
+        {%- if settings.store_mode == 'prelaunch' -%}
+          {%- if policy.url contains 'refund' or policy.url contains 'shipping' -%}{%- continue -%}{%- endif -%}
+        {%- endif -%}
         <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
       {%- endfor -%}
     </div>
@@ -106,7 +113,7 @@
       {%- endform -%}
     {%- endif -%}
 
-    {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+    {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 and settings.store_mode != 'prelaunch' -%}
       <ul class="payment-icons" role="list">
         <li class="sr-only">{{ 'general.payment_methods' | t }}</li>
         {%- for type in shop.enabled_payment_types -%}

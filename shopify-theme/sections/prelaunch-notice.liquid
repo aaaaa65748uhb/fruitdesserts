@@ -1,0 +1,91 @@
+{%- comment -%}
+  Explains the pre-launch preview in plain words. Renders only while
+  Theme settings → Pre-launch mode → Store mode is "Pre-launch preview",
+  so it can stay on the home page and simply disappears at launch.
+  The announcement bar and the hero's second button link to #prelaunch.
+{%- endcomment -%}
+{%- assign heading_id = 'PrelaunchHeading-' | append: section.id -%}
+{%- if settings.store_mode == 'prelaunch' -%}
+  <section id="prelaunch" class="section-pad prelaunch-notice" aria-labelledby="{{ heading_id }}">
+    <div class="page-width prelaunch-notice__inner">
+      <div class="prelaunch-notice__head" data-reveal>
+        <p class="hero__eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ 'prelaunch.preview_title' | t }}</p>
+        <h2 class="h1" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="rte lead muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+      <ol class="prelaunch-notice__list" role="list">
+        {%- for block in section.blocks -%}
+          <li class="prelaunch-step" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <span class="prelaunch-step__num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+            <h3 class="prelaunch-step__title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.text != blank -%}
+              <p class="prelaunch-step__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </section>
+{%- elsif request.design_mode -%}
+  <div class="page-width section-pad--tight">
+    <p class="editor-hint">Pre-launch notice: shows only while Theme settings → Pre-launch mode → Store mode is "Pre-launch preview". Visitors don't see this message.</p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pre-launch notice",
+  "class": "prelaunch-notice-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows only during pre-launch. Links that point to #prelaunch jump here."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How the pre-launch preview works"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Ledopia isn't open yet. Before launching, we're showing these lights to find out which ones people actually want.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Browse everything"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Every product page, photo and detail is open to look at."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pre-launch notice",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Browse everything", "text": "Every product page, photo and detail is open to look at." } },
+        { "type": "step", "settings": { "title": "Nothing is for sale yet", "text": "There's no cart, checkout or payment, and no delivery dates are promised." } },
+        { "type": "step", "settings": { "title": "Tell us what you like", "text": "Tap \"I'm interested\" on any product. It's an anonymous count: no email, no account." } },
+        { "type": "step", "settings": { "title": "Honest visuals", "text": "Images and videos made with AI are labeled \"AI-generated visuals\". The real product may look different." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

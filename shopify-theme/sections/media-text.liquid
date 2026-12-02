@@ -23,9 +23,15 @@
       {%- if section.settings.text != blank -%}
         <div class="rte lead" data-reveal style="--i: 2">{{ section.settings.text }}</div>
       {%- endif -%}
-      {%- if section.settings.button_label != blank -%}
+      {%- liquid
+        assign media_button_label = section.settings.button_label
+        if settings.store_mode == 'prelaunch' and section.settings.prelaunch_button_label != blank
+          assign media_button_label = section.settings.prelaunch_button_label
+        endif
+      -%}
+      {%- if media_button_label != blank -%}
         <a data-reveal style="--i: 3" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn{% if section.settings.tone == 'ink' %} btn--on-dark{% endif %}">
-          {{- section.settings.button_label | escape -}}
+          {{- media_button_label | escape -}}
         </a>
       {%- endif -%}
     </div>
@@ -91,6 +97,12 @@
       "type": "url",
       "id": "button_link",
       "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "prelaunch_button_label",
+      "label": "Button label during pre-launch",
+      "default": "Explore projectors"
     },
     {
       "type": "select",

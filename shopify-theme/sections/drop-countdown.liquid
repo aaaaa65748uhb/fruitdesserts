@@ -1,3 +1,5 @@
+{%- comment -%} Hidden during pre-launch: no countdowns or artificial urgency. {%- endcomment -%}
+{%- unless settings.store_mode == 'prelaunch' -%}
 {%- comment -%}
   Live countdown to the next drop. The date and time are read in the store's
   time zone (Settings > General), so merchants never deal with UTC offsets.
@@ -124,6 +126,7 @@
     {%- endif -%}
   </div>
 </section>
+{%- endunless -%}
 
 {% schema %}
 {

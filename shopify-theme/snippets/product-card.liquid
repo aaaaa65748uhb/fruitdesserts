@@ -51,11 +51,16 @@
   </div>
 
   <div class="card__badges">
-    {%- if product != blank and product.available == false -%}
+    {%- if settings.store_mode == 'prelaunch' -%}
+      {%- if product != blank -%}
+        <span class="badge badge--soon"><span class="status-dot" aria-hidden="true"></span>{{ settings.prelaunch_badge | escape }}</span>
+      {%- endif -%}
+    {%- elsif product != blank and product.available == false -%}
       <span class="badge badge--sold-out">{{ 'products.product.sold_out' | t }}</span>
     {%- elsif product.compare_at_price > product.price -%}
       <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
     {%- endif -%}
+    {%- render 'ai-label', product: product, context: 'card' -%}
   </div>
 
   <div class="card__body">
@@ -72,11 +77,13 @@
     {%- if product != blank -%}
       {% render 'price', product: product %}
     {%- else -%}
-      <div class="price"><span class="price__current">{{ 2999 | money }}</span></div>
+      {%- unless settings.store_mode == 'prelaunch' -%}
+        <div class="price"><span class="price__current">{{ 2999 | money }}</span></div>
+      {%- endunless -%}
     {%- endif -%}
   </div>
 
-  {%- if settings.card_show_quick_add and product != blank and product.available -%}
+  {%- if settings.card_show_quick_add and product != blank and product.available and settings.store_mode != 'prelaunch' -%}
     <div class="card__actions">
       {%- if product.variants.size == 1 -%}
         {%- assign form_id = 'QuickAdd-' | append: section_id | append: '-' | append: product.id -%}

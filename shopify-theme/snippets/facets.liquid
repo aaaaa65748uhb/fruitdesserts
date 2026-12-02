@@ -11,6 +11,25 @@
   assign has_filters = false
   if section.settings.enable_filtering and results.filters.size > 0
     assign has_filters = true
+    comment
+      Pre-launch hides the stock filter (and the price filter while prices are
+      hidden). Drop the filter column when nothing else is left to show.
+    endcomment
+    if settings.store_mode == 'prelaunch'
+      assign visible_filters = 0
+      for filter in results.filters
+        if filter.param_name contains 'availability'
+          continue
+        endif
+        if filter.type == 'price_range' and settings.prelaunch_prices != 'estimated'
+          continue
+        endif
+        assign visible_filters = visible_filters | plus: 1
+      endfor
+      if visible_filters == 0
+        assign has_filters = false
+      endif
+    endif
   endif
   assign active_count = 0
   for filter in results.filters
@@ -49,6 +68,7 @@
           <label for="SortBy-{{ section.id }}" class="sr-only">{{ 'collections.sort.label' | t }}</label>
           <select id="SortBy-{{ section.id }}" name="sort_by" class="select">
             {%- for option in results.sort_options -%}
+              {%- if settings.store_mode == 'prelaunch' and settings.prelaunch_prices != 'estimated' and option.value contains 'price' -%}{%- continue -%}{%- endif -%}
               <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>
                 {{- option.name | escape -}}
               </option>
@@ -63,6 +83,11 @@
         <div class="facets__panel" id="FacetsPanel-{{ section.id }}" data-facets-panel>
           <h2 class="sr-only">{{ 'collections.filters.title' | t }}</h2>
           {%- for filter in results.filters -%}
+            {%- comment -%} Pre-launch: no stock filter, and no price filter while prices are hidden. {%- endcomment -%}
+            {%- if settings.store_mode == 'prelaunch' -%}
+              {%- if filter.param_name contains 'availability' -%}{%- continue -%}{%- endif -%}
+              {%- if filter.type == 'price_range' and settings.prelaunch_prices != 'estimated' -%}{%- continue -%}{%- endif -%}
+            {%- endif -%}
             {%- assign filter_id = 'Facet-' | append: section.id | append: '-' | append: forloop.index -%}
             {%- case filter.type -%}
               {%- when 'boolean', 'list' -%}

@@ -47,7 +47,8 @@
           "type": "collapsible_tab",
           "settings": {
             "heading": "Shipping",
-            "content": "<p>You'll see the estimated delivery date at checkout. We email a tracking link as soon as your order ships.</p>"
+            "content": "<p>You'll see the estimated delivery date at checkout. We email a tracking link as soon as your order ships.</p>",
+            "mode_visibility": "live"
           }
         },
         "tab_safety": {
@@ -61,21 +62,24 @@
           "type": "trust_item",
           "settings": {
             "icon": "truck",
-            "text": "Free shipping on orders over ₪199"
+            "text": "Free shipping on orders over ₪199",
+            "mode_visibility": "live"
           }
         },
         "trust_tracking": {
           "type": "trust_item",
           "settings": {
             "icon": "shield",
-            "text": "Tracked delivery to your door"
+            "text": "Tracked delivery to your door",
+            "mode_visibility": "live"
           }
         },
         "trust_checkout": {
           "type": "trust_item",
           "settings": {
             "icon": "lock",
-            "text": "Secure checkout"
+            "text": "Secure checkout",
+            "mode_visibility": "live"
           }
         }
       },

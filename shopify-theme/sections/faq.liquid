@@ -9,6 +9,14 @@
     </div>
     <div class="faq__list">
       {%- for block in section.blocks -%}
+        {%- liquid
+          if block.settings.mode_visibility == 'live' and settings.store_mode == 'prelaunch'
+            continue
+          endif
+          if block.settings.mode_visibility == 'prelaunch' and settings.store_mode != 'prelaunch'
+            continue
+          endif
+        -%}
         <details class="accordion" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
           <summary>
             <span>{{ block.settings.question | escape }}</span>
@@ -45,6 +53,17 @@
       "type": "question",
       "name": "Question",
       "settings": [
+        {
+          "type": "select",
+          "id": "mode_visibility",
+          "label": "Show",
+          "options": [
+            { "value": "both", "label": "Always" },
+            { "value": "live", "label": "Only when the store is live" },
+            { "value": "prelaunch", "label": "Only during pre-launch" }
+          ],
+          "default": "both"
+        },
         {
           "type": "text",
           "id": "question",

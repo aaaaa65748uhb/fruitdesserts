@@ -1,11 +1,24 @@
-{%- if section.settings.text != blank -%}
+{%- liquid
+  assign announcement_text = section.settings.text
+  assign announcement_link = section.settings.link
+  comment
+    During pre-launch the normal text (which may mention shipping) never shows.
+    The pre-launch text replaces it, or the bar is hidden when that is empty.
+  endcomment
+  if settings.store_mode == 'prelaunch'
+    assign announcement_text = settings.prelaunch_announcement | escape
+    assign announcement_link = routes.root_url | append: '#prelaunch'
+  endif
+-%}
+{%- if announcement_text != blank -%}
   <div class="announcement tone-{{ section.settings.tone }}">
     <div class="page-width announcement__inner">
       <p>
-        {%- if section.settings.link != blank -%}
-          <a href="{{ section.settings.link }}">{{ section.settings.text }}</a>
+        {%- if settings.store_mode == 'prelaunch' -%}<span class="status-dot" aria-hidden="true"></span>{%- endif -%}
+        {%- if announcement_link != blank -%}
+          <a href="{{ announcement_link }}">{{ announcement_text }}</a>
         {%- else -%}
-          {{ section.settings.text }}
+          {{ announcement_text }}
         {%- endif -%}
       </p>
     </div>

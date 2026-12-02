@@ -7,6 +7,11 @@
   if settings.animations_hero
     assign motion_classes = motion_classes | append: ' anim-hero'
   endif
+  assign is_prelaunch = false
+  if settings.store_mode == 'prelaunch'
+    assign is_prelaunch = true
+    assign motion_classes = motion_classes | append: ' prelaunch'
+  endif
 -%}
 <html class="no-js{{ motion_classes }}" lang="{{ request.locale.iso_code }}">
   <head>
@@ -69,7 +74,7 @@
     {%- endif %}
   </head>
 
-  <body class="template-{{ template.name | handle }}">
+  <body class="template-{{ template.name | handle }}{% if is_prelaunch %} is-prelaunch{% endif %}">
     {%- if settings.animations_scroll_progress -%}
       <div class="scroll-progress" aria-hidden="true"></div>
     {%- endif -%}
@@ -83,13 +88,23 @@
 
     {% sections 'footer-group' %}
 
-    {% section 'cart-drawer' %}
+    {%- unless is_prelaunch -%}
+      {% section 'cart-drawer' %}
+    {%- endunless -%}
 
     <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
     <script>
       window.theme = {
         cartType: {{ settings.cart_type | json }},
+        prelaunch: {{ is_prelaunch }},
+        analytics: {
+          provider: {{ settings.analytics_provider | json }},
+          umamiId: {{ settings.analytics_umami_id | strip | json }},
+          umamiSrc: {{ settings.analytics_umami_src | strip | json }},
+          plausibleDomain: {{ settings.analytics_plausible_domain | strip | json }},
+          plausibleSrc: {{ settings.analytics_plausible_src | strip | json }}
+        },
         template: {{ template.name | json }},
         routes: {
           root: {{ routes.root_url | json }},
@@ -107,7 +122,10 @@
           soldOut: {{ 'products.product.sold_out' | t | json }},
           unavailable: {{ 'products.product.unavailable' | t | json }},
           variantUpdated: {{ 'accessibility.variant_updated' | t | json }},
-          resultsUpdated: {{ 'accessibility.results_updated' | t | json }}
+          resultsUpdated: {{ 'accessibility.results_updated' | t | json }},
+          interestDone: {{ settings.prelaunch_interest_done | json }},
+          analyticsOff: {{ 'prelaunch.analytics_off' | t | json }},
+          analyticsOn: {{ 'prelaunch.analytics_on' | t | json }}
         }
       };
     </script>

@@ -101,3 +101,28 @@ Content is never hidden by default. Elements on screen at load play their entran
 `theme.js` hides only elements that start below the fold (`.reveal-pending`) and replays them
 as they scroll in (`.reveal-in`). If the script fails, everything is simply visible. Hovers stay
 150–200ms and drawers 320ms in / 200ms out on `--ease-drawer`.
+
+## Pre-launch mode
+Theme settings → Pre-launch mode → Store mode switches the whole store between "Pre-launch preview"
+and "Live store". Nothing is deleted. Every pre-launch change is a Liquid condition on
+`settings.store_mode`, or a block-level **Show** setting (`mode_visibility`: Always / Only when live /
+Only during pre-launch) used by benefits, FAQ questions and product page blocks.
+
+- Purchasing off:
+  - `snippets/prelaunch-buy` replaces the buy form.
+  - No cart drawer, cart icon, quick add, express checkout or installment messages.
+  - The cart page shows a closed notice.
+  - A capture-phase submit guard blocks `/cart` and `/checkout` posts.
+- No pressure or promises:
+  - No prices (optional "estimated launch price"), compare-at prices or sale badges.
+  - No stock messages, stock filter or countdowns.
+  - No shipping or checkout claims, refund or shipping policy links, or payment icons.
+  - Product JSON-LD carries no offer.
+- Look: status label with an amber `status-dot`. "Coming soon" is an outline button, "I'm interested"
+  is the primary button and turns amber once counted. A Panel-colored note explains the preview. On
+  phones, a sticky bottom bar (`.interest-bar`) appears while the main button is off screen.
+- AI labels: products tagged with Theme settings → AI labels → Product tag (default `ai-generated`) show
+  a sparkle badge on cards and a badge plus note on the product page, in both modes.
+- Analytics: `theme.js` → `analytics` sends `landing`, `product_view`, `coming_soon_tap` and `interest`
+  to Umami or Plausible, dispatches `ledopia:track` and calls `Shopify.analytics.publish`. It is off for
+  Do Not Track / Global Privacy Control, the theme editor, and devices opened with `?analytics=off`.

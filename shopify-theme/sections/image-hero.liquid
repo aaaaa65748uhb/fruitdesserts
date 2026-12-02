@@ -5,6 +5,19 @@
   assign image = section.settings.image
   assign heading_id = 'HeroHeading-' | append: section.id
   assign heading_tag = section.settings.heading_tag | default: 'h1'
+  assign primary_label = section.settings.button_label
+  assign primary_link = section.settings.button_link | default: routes.all_products_collection_url
+  assign secondary_label = section.settings.secondary_label
+  assign secondary_link = section.settings.secondary_link | default: routes.collections_url
+  if settings.store_mode == 'prelaunch'
+    if section.settings.prelaunch_button_label != blank
+      assign primary_label = section.settings.prelaunch_button_label
+    endif
+    if section.settings.prelaunch_secondary_label != blank
+      assign secondary_label = section.settings.prelaunch_secondary_label
+      assign secondary_link = section.settings.prelaunch_secondary_link | default: '#prelaunch'
+    endif
+  endif
   if image != blank
     assign focal_style = 'object-position: ' | append: image.presentation.focal_point
   endif
@@ -31,6 +44,9 @@
 
   <div class="page-width hero__content">
     <div class="hero__copy">
+      {%- if settings.store_mode == 'prelaunch' and section.settings.prelaunch_eyebrow != blank -%}
+        <p class="hero__eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ section.settings.prelaunch_eyebrow | escape }}</p>
+      {%- endif -%}
       {%- if section.settings.heading != blank -%}
         <{{ heading_tag }} class="display hero__heading" id="{{ heading_id }}">
           {%- if section.settings.heading contains '<' -%}
@@ -46,16 +62,16 @@
       {%- if section.settings.text != blank -%}
         <p class="lead hero__text">{{ section.settings.text }}</p>
       {%- endif -%}
-      {%- if section.settings.button_label != blank or section.settings.secondary_label != blank -%}
+      {%- if primary_label != blank or secondary_label != blank -%}
         <div class="hero__actions">
-          {%- if section.settings.button_label != blank -%}
-            <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--large">
-              {{- section.settings.button_label | escape -}}
+          {%- if primary_label != blank -%}
+            <a href="{{ primary_link }}" class="btn btn--large">
+              {{- primary_label | escape -}}
             </a>
           {%- endif -%}
-          {%- if section.settings.secondary_label != blank -%}
-            <a href="{{ section.settings.secondary_link | default: routes.collections_url }}" class="btn btn--large btn--secondary hero__secondary">
-              {{- section.settings.secondary_label | escape -}}
+          {%- if secondary_label != blank -%}
+            <a href="{{ secondary_link }}" class="btn btn--large btn--secondary hero__secondary">
+              {{- secondary_label | escape -}}
             </a>
           {%- endif -%}
         </div>
@@ -151,6 +167,35 @@
       "type": "url",
       "id": "secondary_link",
       "label": "Second button link"
+    },
+    {
+      "type": "header",
+      "content": "During pre-launch"
+    },
+    {
+      "type": "text",
+      "id": "prelaunch_eyebrow",
+      "label": "Label above the heading",
+      "default": "Pre-launch preview · Not for sale yet"
+    },
+    {
+      "type": "text",
+      "id": "prelaunch_button_label",
+      "label": "Button label",
+      "default": "Explore the lights"
+    },
+    {
+      "type": "text",
+      "id": "prelaunch_secondary_label",
+      "label": "Second button label",
+      "default": "How the preview works"
+    },
+    {
+      "type": "text",
+      "id": "prelaunch_secondary_link",
+      "label": "Second button link",
+      "info": "Leave empty to jump to the pre-launch notice on the home page.",
+      "default": "#prelaunch"
     }
   ],
   "presets": [

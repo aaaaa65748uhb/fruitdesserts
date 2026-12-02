@@ -1,3 +1,13 @@
+{%- if settings.store_mode == 'prelaunch' -%}
+<section class="cart-page cart-page--closed section-pad">
+  <div class="page-width prelaunch-closed">
+    <p class="hero__eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ 'prelaunch.preview_title' | t }}</p>
+    <h1 class="display">{{ 'prelaunch.cart_title' | t }}</h1>
+    <p class="lead muted">{{ 'prelaunch.cart_text' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn btn--large">{{ 'prelaunch.cart_link' | t }}</a>
+  </div>
+</section>
+{%- else -%}
 <section class="cart-page section-pad--tight" data-cart-section="{{ section.id }}">
   <div class="page-width" data-cart-render="{{ section.id }}">
     <div class="page-head">
@@ -64,6 +74,7 @@
     {%- endif -%}
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {

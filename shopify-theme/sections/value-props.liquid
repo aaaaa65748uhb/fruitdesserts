@@ -5,6 +5,14 @@
   <div class="page-width">
   <ul class="value-props__list" role="list">
     {%- for block in section.blocks -%}
+        {%- liquid
+          if block.settings.mode_visibility == 'live' and settings.store_mode == 'prelaunch'
+            continue
+          endif
+          if block.settings.mode_visibility == 'prelaunch' and settings.store_mode != 'prelaunch'
+            continue
+          endif
+        -%}
       <li class="value-prop" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
         {%- render 'icon', icon: block.settings.icon, class: 'value-prop__icon' -%}
         <div>
@@ -49,7 +57,11 @@
             { "value": "shield", "label": "Shield" },
             { "value": "return", "label": "Return arrow" },
             { "value": "chat", "label": "Chat bubble" },
-            { "value": "bulb", "label": "Light bulb" }
+            { "value": "bulb", "label": "Light bulb" },
+            { "value": "eye", "label": "Eye" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "sparkle", "label": "Sparkle (AI)" },
+            { "value": "cart-off", "label": "Cart turned off" }
           ],
           "default": "truck"
         },
@@ -64,6 +76,17 @@
           "id": "text",
           "label": "Text",
           "default": "Applied automatically at checkout."
+        },
+        {
+          "type": "select",
+          "id": "mode_visibility",
+          "label": "Show",
+          "options": [
+            { "value": "both", "label": "Always" },
+            { "value": "live", "label": "Only when the store is live" },
+            { "value": "prelaunch", "label": "Only during pre-launch" }
+          ],
+          "default": "both"
         }
       ]
     }

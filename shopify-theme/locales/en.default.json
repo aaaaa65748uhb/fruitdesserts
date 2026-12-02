@@ -334,5 +334,14 @@
       "password_confirm": "Confirm password",
       "submit": "Reset password"
     }
+  },
+  "prelaunch": {
+    "preview_title": "Pre-launch preview",
+    "cart_title": "The cart is closed during the preview",
+    "cart_text": "Ledopia is in a pre-launch preview. Nothing can be bought on this site yet, so there's no cart, checkout or payment.",
+    "cart_link": "Explore the lights",
+    "footer_note": "Pre-launch preview. Nothing is sold on this site yet, no payments are taken and no delivery dates are promised.",
+    "analytics_off": "Analytics are off on this device. Your visits won't be counted.",
+    "analytics_on": "Analytics are on again for this device."
   }
 }

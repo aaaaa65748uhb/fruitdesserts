@@ -1,3 +1,5 @@
+{%- comment -%} During pre-launch this only shows when Theme settings → Pre-launch mode → Show email sign-up forms is on. {%- endcomment -%}
+{%- if settings.store_mode != 'prelaunch' or settings.prelaunch_waitlist -%}
 {%- liquid
   assign heading_id = 'NewsletterHeading-' | append: section.id
   assign form_id = 'Newsletter-' | append: section.id
@@ -36,6 +38,7 @@
     {%- endform -%}
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {

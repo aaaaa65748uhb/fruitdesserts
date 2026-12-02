@@ -23,6 +23,15 @@
     assign on_sale = true
   endif
 -%}
+{%- if settings.store_mode == 'prelaunch' -%}
+  {%- comment -%} Pre-launch: no sale prices, no "compare at" prices. {%- endcomment -%}
+  {%- if settings.prelaunch_prices == 'estimated' -%}
+    <div class="price price--estimate">
+      <span class="price__label">{{ settings.prelaunch_estimate_label | escape }}</span>
+      <span class="price__current">{{ money_price }}</span>
+    </div>
+  {%- endif -%}
+{%- else -%}
 <div class="price{% if on_sale %} price--on-sale{% endif %}">
   {%- if on_sale -%}
     <span class="sr-only">{{ 'products.product.price.sale_price' | t }}</span>
@@ -44,3 +53,4 @@
     </small>
   {%- endif -%}
 </div>
+{%- endif -%}

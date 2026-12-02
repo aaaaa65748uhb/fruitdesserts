@@ -8,6 +8,104 @@
     "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
   },
   {
+    "name": "Pre-launch mode",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Pre-launch mode keeps the whole store visible but turns off the cart, checkout, payments and express checkout. Product pages show \"Coming soon\" and an anonymous \"I'm interested\" button. Switch to Live store when the business is registered and ready to sell. Nothing is deleted either way."
+      },
+      {
+        "type": "select",
+        "id": "store_mode",
+        "label": "Store mode",
+        "options": [
+          {
+            "value": "prelaunch",
+            "label": "Pre-launch preview (nothing can be bought)"
+          },
+          {
+            "value": "live",
+            "label": "Live store (selling)"
+          }
+        ],
+        "default": "live"
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_badge",
+        "label": "Status label",
+        "default": "Coming soon"
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_announcement",
+        "label": "Announcement bar text",
+        "info": "Replaces the announcement bar text during pre-launch.",
+        "default": "Pre-launch preview: nothing on this site is for sale yet."
+      },
+      {
+        "type": "richtext",
+        "id": "prelaunch_product_note",
+        "label": "Product page note",
+        "default": "<p>This product isn't available to buy yet. Ledopia is in a pre-launch preview: there's no checkout, no payment and no delivery date. We're finding out which lights people want before we launch.</p>"
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_coming_soon_hint",
+        "label": "Message when visitors tap \"Coming soon\"",
+        "default": "Not for sale yet. Tap \"I'm interested\" so we know you'd want it."
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_interest_label",
+        "label": "Interest button label",
+        "default": "I'm interested"
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_interest_done",
+        "label": "Interest button after tapping",
+        "default": "Interest counted. Thank you!"
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_interest_help",
+        "label": "Text under the interest button",
+        "default": "Anonymous. No email or account needed."
+      },
+      {
+        "type": "select",
+        "id": "prelaunch_prices",
+        "label": "Prices during pre-launch",
+        "options": [
+          {
+            "value": "hidden",
+            "label": "Hide prices"
+          },
+          {
+            "value": "estimated",
+            "label": "Show as an estimated launch price"
+          }
+        ],
+        "default": "hidden",
+        "info": "Sale prices and \"compare at\" prices are never shown during pre-launch."
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_estimate_label",
+        "label": "Estimated price label",
+        "default": "Estimated launch price"
+      },
+      {
+        "type": "checkbox",
+        "id": "prelaunch_waitlist",
+        "label": "Show email sign-up forms",
+        "info": "Off by default, so the preview collects no personal details. Before turning this on, add it to your privacy policy.",
+        "default": false
+      }
+    ]
+  },
+  {
     "name": "Colors",
     "settings": [
       {
@@ -192,6 +290,59 @@
     ]
   },
   {
+    "name": "Privacy-friendly analytics",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Counts visits, traffic sources, product views, \"Coming soon\" taps and \"I'm interested\" taps without cookies and without names or emails. Works with Umami or Plausible. Visitors with Do Not Track or Global Privacy Control turned on are not counted. To stop counting your own visits on a device, open your store once with ?analytics=off at the end of the address (?analytics=on undoes it)."
+      },
+      {
+        "type": "select",
+        "id": "analytics_provider",
+        "label": "Analytics service",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "umami",
+            "label": "Umami"
+          },
+          {
+            "value": "plausible",
+            "label": "Plausible"
+          }
+        ],
+        "default": "none"
+      },
+      {
+        "type": "text",
+        "id": "analytics_umami_id",
+        "label": "Umami website ID",
+        "info": "Umami → Settings → Websites → Edit → Website ID."
+      },
+      {
+        "type": "text",
+        "id": "analytics_umami_src",
+        "label": "Umami script address",
+        "default": "https://cloud.umami.is/script.js"
+      },
+      {
+        "type": "text",
+        "id": "analytics_plausible_domain",
+        "label": "Plausible site domain",
+        "info": "The domain you added in Plausible, for example ledopia.com."
+      },
+      {
+        "type": "text",
+        "id": "analytics_plausible_src",
+        "label": "Plausible script address",
+        "default": "https://plausible.io/js/script.js"
+      }
+    ]
+  },
+  {
     "name": "Product cards",
     "settings": [
       {
@@ -238,6 +389,39 @@
         "id": "card_show_vendor",
         "label": "Show vendor",
         "default": false
+      }
+    ]
+  },
+  {
+    "name": "AI labels",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Products with this tag show an \"AI-generated visuals\" label on their card and product page. Add the tag in Shopify admin: Products → choose a product → Tags."
+      },
+      {
+        "type": "text",
+        "id": "ai_tag",
+        "label": "Product tag",
+        "default": "ai-generated"
+      },
+      {
+        "type": "text",
+        "id": "ai_badge",
+        "label": "Label on the product page",
+        "default": "AI-generated visuals"
+      },
+      {
+        "type": "text",
+        "id": "ai_badge_short",
+        "label": "Short label on product cards",
+        "default": "AI visuals"
+      },
+      {
+        "type": "richtext",
+        "id": "ai_note",
+        "label": "Note on the product page",
+        "default": "<p>Some images or videos of this product were made with AI to show the idea. The real product may look different.</p>"
       }
     ]
   },

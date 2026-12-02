@@ -11,7 +11,11 @@
         "text": "Projectors, lamps and LED strips for bedrooms, gaming setups and living rooms.",
         "button_label": "Shop all lighting",
         "button_link": "shopify://collections/all",
-        "secondary_label": "Shop by category"
+        "secondary_label": "Shop by category",
+        "prelaunch_eyebrow": "Pre-launch preview · Not for sale yet",
+        "prelaunch_button_label": "Explore the lights",
+        "prelaunch_secondary_label": "How the preview works",
+        "prelaunch_secondary_link": "#prelaunch"
       }
     },
     "benefits": {
@@ -22,7 +26,8 @@
           "settings": {
             "icon": "truck",
             "title": "Free shipping over ₪199",
-            "text": "Applied automatically at checkout."
+            "text": "Applied automatically at checkout.",
+            "mode_visibility": "live"
           }
         },
         "b2": {
@@ -30,7 +35,8 @@
           "settings": {
             "icon": "shield",
             "title": "Tracked delivery",
-            "text": "We email your tracking link when your order ships."
+            "text": "We email your tracking link when your order ships.",
+            "mode_visibility": "live"
           }
         },
         "b3": {
@@ -38,7 +44,8 @@
           "settings": {
             "icon": "lock",
             "title": "Secure checkout",
-            "text": "Encrypted payments powered by Shopify."
+            "text": "Encrypted payments powered by Shopify.",
+            "mode_visibility": "live"
           }
         },
         "b4": {
@@ -46,11 +53,52 @@
           "settings": {
             "icon": "chat",
             "title": "Here to help",
-            "text": "Questions about an order? Message us anytime."
+            "text": "Questions about an order? Message us anytime.",
+            "mode_visibility": "live"
+          }
+        },
+        "p1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "eye",
+            "title": "Pre-launch preview",
+            "text": "Browse every light. Nothing is for sale yet.",
+            "mode_visibility": "prelaunch"
+          }
+        },
+        "p2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "cart-off",
+            "title": "No cart, no payment",
+            "text": "Checkout is switched off during the preview.",
+            "mode_visibility": "prelaunch"
+          }
+        },
+        "p3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Tap \"I'm interested\"",
+            "text": "An anonymous count that shapes the launch.",
+            "mode_visibility": "prelaunch"
+          }
+        },
+        "p4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "title": "AI visuals are labeled",
+            "text": "Images and videos made with AI are marked.",
+            "mode_visibility": "prelaunch"
           }
         }
       },
       "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
         "b1",
         "b2",
         "b3",
@@ -88,7 +136,8 @@
       ],
       "settings": {
         "heading": "Shop by category",
-        "columns_desktop": 4
+        "columns_desktop": 4,
+        "prelaunch_heading": "Browse by category"
       }
     },
     "featured": {
@@ -112,7 +161,8 @@
         "text": "<p>Projectors and lamps look their best after sunset. Place one on a shelf or desk, point it at a light wall or ceiling, and choose a color or effect with the remote.</p>",
         "button_label": "Shop projectors",
         "tone": "sunken",
-        "media_tone": "razz"
+        "media_tone": "razz",
+        "prelaunch_button_label": "Explore projectors"
       }
     },
     "faq": {
@@ -122,7 +172,8 @@
           "type": "question",
           "settings": {
             "question": "How long does shipping take?",
-            "answer": "<p>You'll see the estimated delivery date at checkout, and we email you a tracking link as soon as your order ships.</p>"
+            "answer": "<p>You'll see the estimated delivery date at checkout, and we email you a tracking link as soon as your order ships.</p>",
+            "mode_visibility": "live"
           }
         },
         "q2": {
@@ -150,11 +201,57 @@
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged?",
-            "answer": "<p>Message us with a photo and your order number and we'll make it right.</p>"
+            "answer": "<p>Message us with a photo and your order number and we'll make it right.</p>",
+            "mode_visibility": "live"
+          }
+        },
+        "pq1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I buy these lights now?",
+            "answer": "<p>Not yet. Ledopia is in a pre-launch preview, so there's no cart, checkout or payment. Nothing on this site can place an order or charge you.</p>",
+            "mode_visibility": "prelaunch"
+          }
+        },
+        "pq2": {
+          "type": "question",
+          "settings": {
+            "question": "When will Ledopia launch?",
+            "answer": "<p>There's no launch date yet, and we're not promising one. First we're finding out which lights people are interested in.</p>",
+            "mode_visibility": "prelaunch"
+          }
+        },
+        "pq3": {
+          "type": "question",
+          "settings": {
+            "question": "What does \"I'm interested\" do?",
+            "answer": "<p>It adds one anonymous count for that product so we can see which lights people want most. It doesn't ask for your name, email or an account.</p>",
+            "mode_visibility": "prelaunch"
+          }
+        },
+        "pq4": {
+          "type": "question",
+          "settings": {
+            "question": "Are the product images real?",
+            "answer": "<p>Product photos come from the product makers. Images or videos made with AI are labeled \"AI-generated visuals\", and the real product may look different from them.</p>",
+            "mode_visibility": "prelaunch"
+          }
+        },
+        "pq5": {
+          "type": "question",
+          "settings": {
+            "question": "What do you measure?",
+            "answer": "<p>We count visits, where visits come from (for example TikTok), which products are viewed and how many people tap \"I'm interested\". Our visit counter doesn't use cookies and doesn't know who you are.</p>",
+            "mode_visibility": "prelaunch"
           }
         }
       },
       "block_order": [
+        "pq1",
+        "pq2",
+        "pq3",
+        "pq4",
+        "pq5",
         "q1",
         "q2",
         "q3",
@@ -173,6 +270,49 @@
         "text": "<p>Hear about new products and offers first. Unsubscribe anytime.</p>",
         "tone": "ink"
       }
+    },
+    "prelaunch": {
+      "type": "prelaunch-notice",
+      "settings": {
+        "heading": "How the pre-launch preview works",
+        "text": "<p>Ledopia isn't open yet. Before launching, we're showing these lights to find out which ones people actually want.</p>"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Browse everything",
+            "text": "Every product page, photo and detail is open to look at."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Nothing is for sale yet",
+            "text": "There's no cart, checkout or payment, and no delivery dates are promised."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Tell us what you like",
+            "text": "Tap \"I'm interested\" on any product. It's an anonymous count: no email, no account."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Honest visuals",
+            "text": "Images and videos made with AI are labeled \"AI-generated visuals\". The real product may look different."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
     }
   },
   "order": [
@@ -181,6 +321,7 @@
     "categories",
     "featured",
     "story",
+    "prelaunch",
     "faq",
     "newsletter"
   ]

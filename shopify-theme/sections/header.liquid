@@ -85,7 +85,7 @@
           {%- render 'icon', icon: 'search' -%}
           <span class="sr-only">{{ 'general.search.open' | t }}</span>
         </button>
-        {%- if shop.customer_accounts_enabled -%}
+        {%- if shop.customer_accounts_enabled and settings.store_mode != 'prelaunch' -%}
           <a href="{{ routes.account_url }}" class="icon-btn">
             {%- render 'icon', icon: 'account' -%}
             <span class="sr-only">
@@ -93,11 +93,13 @@
             </span>
           </a>
         {%- endif -%}
-        <a href="{{ routes.cart_url }}" class="icon-btn cart-link" data-cart-open>
-          {%- render 'icon', icon: 'cart' -%}
-          <span class="sr-only">{{ 'general.cart.title' | t }}</span>
-          <span data-cart-render="cart-icon-bubble">{% render 'cart-bubble' %}</span>
-        </a>
+        {%- unless settings.store_mode == 'prelaunch' -%}
+          <a href="{{ routes.cart_url }}" class="icon-btn cart-link" data-cart-open>
+            {%- render 'icon', icon: 'cart' -%}
+            <span class="sr-only">{{ 'general.cart.title' | t }}</span>
+            <span data-cart-render="cart-icon-bubble">{% render 'cart-bubble' %}</span>
+          </a>
+        {%- endunless -%}
       </div>
     </div>
   </header>
@@ -138,7 +140,7 @@
           {%- endfor -%}
         </ul>
       </nav>
-      {%- if shop.customer_accounts_enabled -%}
+      {%- if shop.customer_accounts_enabled and settings.store_mode != 'prelaunch' -%}
         <a href="{{ routes.account_url }}" class="btn btn--secondary btn--full menu-drawer__account">
           {%- render 'icon', icon: 'account' -%}
           {%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.log_in' | t }}{%- endif -%}

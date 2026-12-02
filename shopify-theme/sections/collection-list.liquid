@@ -13,7 +13,13 @@
   <div class="page-width">
     <div class="section-head" data-reveal>
       <div class="section-head__text">
-        <h2 class="h2" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+        {%- liquid
+          assign list_heading = section.settings.heading
+          if settings.store_mode == 'prelaunch' and section.settings.prelaunch_heading != blank
+            assign list_heading = section.settings.prelaunch_heading
+          endif
+        -%}
+        <h2 class="h2" id="{{ heading_id }}">{{ list_heading }}</h2>
       </div>
     </div>
     <ul class="grid" role="list" style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: 2">
@@ -67,6 +73,12 @@
       "id": "heading",
       "label": "Heading",
       "default": "Shop by category"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "prelaunch_heading",
+      "label": "Heading during pre-launch",
+      "default": "Browse by category"
     },
     {
       "type": "range",

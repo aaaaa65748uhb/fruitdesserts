@@ -31,7 +31,25 @@
     "animations_reveal": true,
     "animations_hero": true,
     "animations_page_transitions": true,
-    "animations_scroll_progress": true
+    "animations_scroll_progress": true,
+    "store_mode": "prelaunch",
+    "prelaunch_prices": "hidden",
+    "prelaunch_waitlist": false,
+    "analytics_provider": "none",
+    "prelaunch_badge": "Coming soon",
+    "prelaunch_announcement": "Pre-launch preview: nothing on this site is for sale yet.",
+    "prelaunch_product_note": "<p>This product isn't available to buy yet. Ledopia is in a pre-launch preview: there's no checkout, no payment and no delivery date. We're finding out which lights people want before we launch.</p>",
+    "prelaunch_coming_soon_hint": "Not for sale yet. Tap \"I'm interested\" so we know you'd want it.",
+    "prelaunch_interest_label": "I'm interested",
+    "prelaunch_interest_done": "Interest counted. Thank you!",
+    "prelaunch_interest_help": "Anonymous. No email or account needed.",
+    "prelaunch_estimate_label": "Estimated launch price",
+    "analytics_umami_src": "https://cloud.umami.is/script.js",
+    "analytics_plausible_src": "https://plausible.io/js/script.js",
+    "ai_tag": "ai-generated",
+    "ai_badge": "AI-generated visuals",
+    "ai_note": "<p>Some images or videos of this product were made with AI to show the idea. The real product may look different.</p>",
+    "ai_badge_short": "AI visuals"
   },
   "presets": {
     "Afterglow": {

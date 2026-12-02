@@ -753,5 +753,260 @@
   }
   customElements.define('facets-form', FacetsForm);
 
+  /* ======================================================================
+     Privacy-friendly analytics
+     - Sends only event names plus a product handle or traffic source.
+       No names, emails, account IDs or cookies of our own.
+     - Skipped in the theme editor, for Do Not Track / Global Privacy
+       Control, and on devices where the owner opened ?analytics=off.
+     - Every event is also dispatched as a "ledopia:track" DOM event and
+       published to Shopify customer events (Shopify.analytics.publish).
+     ====================================================================== */
+  const analytics = (() => {
+    const cfg = theme.analytics || {};
+    const OFF_KEY = 'ledopia-analytics-off';
+    const queue = [];
+    const ua = navigator.userAgent || '';
+    const inApp = /musical_ly|bytedance|tiktok/i.test(ua)
+      ? 'tiktok'
+      : /instagram/i.test(ua)
+        ? 'instagram'
+        : /fban|fbav/i.test(ua)
+          ? 'facebook'
+          : '';
+
+    function read(area, key) {
+      try {
+        return window[area].getItem(key);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function write(area, key, value) {
+      try {
+        if (value === null) window[area].removeItem(key);
+        else window[area].setItem(key, value);
+      } catch (error) {
+        /* storage blocked: nothing to remember */
+      }
+    }
+
+    function toast(message) {
+      if (!message) return;
+      const el = document.createElement('p');
+      el.className = 'analytics-toast';
+      el.setAttribute('role', 'status');
+      el.textContent = message;
+      document.body.append(el);
+      setTimeout(() => el.remove(), 4500);
+    }
+
+    // Owner switch: yourstore.com/?analytics=off stops counting this device.
+    function ownerSwitch() {
+      const params = new URLSearchParams(window.location.search);
+      const value = params.get('analytics');
+      if (value !== 'off' && value !== 'on') return;
+      const off = value === 'off';
+      write('localStorage', OFF_KEY, off ? '1' : null);
+      write('localStorage', 'umami.disabled', off ? '1' : null);
+      write('localStorage', 'plausible_ignore', off ? 'true' : null);
+      params.delete('analytics');
+      const query = params.toString();
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
+      toast(off ? theme.strings.analyticsOff : theme.strings.analyticsOn);
+    }
+
+    function blocked() {
+      if (window.Shopify && window.Shopify.designMode) return true;
+      if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return true;
+      return read('localStorage', OFF_KEY) === '1';
+    }
+
+    function deliver(name, props) {
+      if (cfg.provider === 'umami' && window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(name, props);
+      } else if (cfg.provider === 'plausible' && typeof window.plausible === 'function') {
+        window.plausible(name, { props });
+      }
+    }
+
+    function flush() {
+      queue.splice(0).forEach(([name, props]) => deliver(name, props));
+    }
+
+    function loadProvider() {
+      const script = document.createElement('script');
+      script.defer = true;
+      if (cfg.provider === 'umami' && cfg.umamiId && cfg.umamiSrc) {
+        script.src = cfg.umamiSrc;
+        script.dataset.websiteId = cfg.umamiId;
+        script.dataset.doNotTrack = 'true';
+        script.dataset.excludeHash = 'true';
+        script.addEventListener('load', flush);
+      } else if (cfg.provider === 'plausible' && cfg.plausibleDomain && cfg.plausibleSrc) {
+        window.plausible =
+          window.plausible ||
+          function plausibleQueue() {
+            (window.plausible.q = window.plausible.q || []).push(arguments);
+          };
+        script.src = cfg.plausibleSrc;
+        script.dataset.domain = cfg.plausibleDomain;
+      } else {
+        return;
+      }
+      document.head.append(script);
+    }
+
+    function track(name, props = {}) {
+      if (blocked()) return;
+      const clean = {};
+      Object.entries(props).forEach(([key, value]) => {
+        if (value !== undefined && value !== null && value !== '') clean[key] = String(value).slice(0, 80);
+      });
+      document.dispatchEvent(new CustomEvent('ledopia:track', { detail: { name, props: clean } }));
+      try {
+        window.Shopify?.analytics?.publish?.(`ledopia_${name}`, clean);
+      } catch (error) {
+        /* customer events not available */
+      }
+      if (cfg.provider === 'umami' && !(window.umami && window.umami.track)) queue.push([name, clean]);
+      else deliver(name, clean);
+    }
+
+    // One "landing" per visit, so TikTok's in-app browser (which often sends
+    // no referrer) still shows up as a traffic source.
+    function landing() {
+      if (read('sessionStorage', 'ledopia-landed')) return;
+      write('sessionStorage', 'ledopia-landed', '1');
+      const params = new URLSearchParams(window.location.search);
+      let referrer = '';
+      try {
+        referrer = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+      } catch (error) {
+        referrer = '';
+      }
+      if (referrer === window.location.hostname.replace(/^www\./, '')) referrer = '';
+      track('landing', {
+        source: params.get('utm_source') || (inApp ? `${inApp}-app` : '') || referrer || 'direct',
+        campaign: params.get('utm_campaign'),
+        content: params.get('utm_content'),
+        page: theme.template,
+      });
+    }
+
+    function init() {
+      if (inApp) document.documentElement.classList.add('in-app', `in-app-${inApp}`);
+      ownerSwitch();
+      if (!blocked()) loadProvider();
+      landing();
+      const product = document.querySelector('[data-product-handle]');
+      if (product) track('product_view', { product: product.dataset.productHandle });
+    }
+
+    return { init, track };
+  })();
+
+  /* ======================================================================
+     Pre-launch mode
+     ====================================================================== */
+  if (theme.prelaunch) {
+    // Belt and braces: even if a cart form slipped in (an app block, an old
+    // link), nothing posts to the cart or checkout while in pre-launch.
+    document.addEventListener(
+      'submit',
+      (event) => {
+        const action = (event.target.getAttribute('action') || '').toLowerCase();
+        if (action.includes('/cart') || action.includes('/checkout')) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      },
+      true
+    );
+  }
+
+  // "Coming soon" + "I'm interested" on product pages (snippets/prelaunch-buy).
+  class ProductInterest extends HTMLElement {
+    static KEY = 'ledopia-interest';
+
+    connectedCallback() {
+      this.handle = this.dataset.product;
+      this.hint = this.querySelector('[data-coming-soon-hint]');
+      this.status = this.querySelector('[data-interest-status]');
+      this.bar = this.querySelector('[data-interest-bar]');
+      this.buttons = [...this.querySelectorAll('[data-interest]')];
+      this.buttons.forEach((button) => button.addEventListener('click', () => this.markInterest(button)));
+      this.querySelector('[data-coming-soon]')?.addEventListener('click', () => this.showHint());
+      if (this.stored().includes(this.handle)) this.render();
+      this.setupBar();
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      if (this.bar && !this.contains(this.bar)) this.bar.remove();
+    }
+
+    stored() {
+      try {
+        return JSON.parse(localStorage.getItem(ProductInterest.KEY) || '[]');
+      } catch (error) {
+        return [];
+      }
+    }
+
+    markInterest(button) {
+      if (this.done) return;
+      try {
+        const list = this.stored().filter((handle) => handle !== this.handle);
+        list.push(this.handle);
+        localStorage.setItem(ProductInterest.KEY, JSON.stringify(list.slice(-200)));
+      } catch (error) {
+        /* storage blocked: still counted once for this page view */
+      }
+      analytics.track('interest', { product: this.handle });
+      this.render();
+      if (this.status) this.status.textContent = theme.strings.interestDone;
+      if (!reducedMotion()) {
+        button.classList.add('is-popping');
+        button.addEventListener('animationend', () => button.classList.remove('is-popping'), { once: true });
+      }
+    }
+
+    render() {
+      this.done = true;
+      this.buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', 'true');
+        button.setAttribute('aria-disabled', 'true');
+        const label = button.querySelector('[data-interest-label]');
+        if (label) label.textContent = theme.strings.interestDone;
+      });
+    }
+
+    showHint() {
+      if (this.hint) this.hint.hidden = false;
+      if (this.hintTracked) return;
+      this.hintTracked = true;
+      analytics.track('coming_soon_tap', { product: this.handle });
+    }
+
+    // Mobile: keep the interest button reachable while the main one is off screen.
+    setupBar() {
+      const main = this.querySelector('.prelaunch-buy__interest');
+      if (!this.bar || !main || !('IntersectionObserver' in window)) return;
+      document.body.append(this.bar);
+      this.bar.hidden = false;
+      this.bar.setAttribute('inert', '');
+      this.observer = new IntersectionObserver(([entry]) => {
+        const show = !entry.isIntersecting;
+        this.bar.classList.toggle('is-visible', show);
+        this.bar.toggleAttribute('inert', !show);
+      });
+      this.observer.observe(main);
+    }
+  }
+  customElements.define('product-interest', ProductInterest);
+
   motion.init();
+  analytics.init();
 })();
