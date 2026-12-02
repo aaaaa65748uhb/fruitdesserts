@@ -88,9 +88,10 @@ Add tags to every link, so you can see which video brought each visit:
 | Where | Link |
 |---|---|
 | TikTok bio | `https://yourstore.com/?utm_source=tiktok&utm_medium=social&utm_campaign=prelaunch&utm_content=bio` |
-| Video 1 pointing to a product | `https://yourstore.com/products/moon-lamp-with-stand?utm_source=tiktok&utm_medium=social&utm_campaign=prelaunch&utm_content=video-01` |
+| Video 1 pointing to a product | `https://yourstore.com/products/PRODUCT-ADDRESS?utm_source=tiktok&utm_medium=social&utm_campaign=prelaunch&utm_content=video-01` |
 
-Change only `utm_content` for each video (`video-02`, `video-03` …).
+- **PRODUCT-ADDRESS:** open the product on your website and copy everything after `/products/` from the address bar. Don't type it from memory: a wrong address opens the "Page not found" (404) page.
+- **Each video:** change only `utm_content` (`video-02`, `video-03` …).
 
 ### Reading the results after 30 days
 - **Traffic:** visits where source is `tiktok` or `tiktok-app`, broken down by `content` (which video).
