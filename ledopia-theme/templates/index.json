@@ -18,7 +18,8 @@
         "scroll_label": "Scroll",
         "scroll_target": "mood-room",
         "prelaunch_eyebrow": "Pre-launch preview · Not for sale yet",
-        "prelaunch_button_label": "Explore the lights"
+        "prelaunch_button_label": "Explore the lights",
+        "image": "shopify://shop_images/hero-image-sunset_fe120eb3-6c94-40fd-98d0-59e3e00c4f13.png"
       }
     },
     "marquee": {
