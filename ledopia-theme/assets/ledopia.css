@@ -2371,3 +2371,18 @@ dialog.lx-menu::backdrop {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* AI label on before/after photos: never blocks dragging the divider. */
+.lx-compare__ai {
+  pointer-events: none;
+}
+
+/* Phones: the two before/after labels each keep to their own half. */
+@media screen and (max-width: 749px) {
+  .lx-compare__tag {
+    max-width: calc(50% - 1.5rem);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+  }
+}

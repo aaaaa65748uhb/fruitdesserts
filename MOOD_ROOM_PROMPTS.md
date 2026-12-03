@@ -50,3 +50,10 @@ Keep this exact bedroom unchanged: same camera angle, framing, furniture, colors
 ## שקיפות
 - **באתר:** על התמונות בחדר מופיעה אוטומטית התווית **AI-generated images**. אפשר לשנות את הנוסח ב-Mood room ← Label on your photos.
 - **בטיקטוק:** בסרטונים שעשויים מהתמונות האלה, הפעל את התווית **AI-generated content**.
+
+## סטטוס: התמונות כבר באתר (3 בדצמבר 2026)
+- 7 התמונות הועלו לחנות (Content ← Files), עם טקסט חלופי (alt) שאומר שהן נוצרו ב-AI.
+- **דף הבית ← Mood room:** כל מצב מחובר לתמונה שלו, וגם **דף מוצר ← See it in a room**.
+- **Before / after:** תמונה 7 (מנורת תקרה) מול Sunset.
+- גם ב-Before / after מופיעה עכשיו התווית **AI-generated images** (אפשר לשנות אותה ב-Label on your photos).
+- עותק של התמונות שמור בתיקייה `brand/mood-room/`.

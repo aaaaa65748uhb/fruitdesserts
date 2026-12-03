@@ -97,7 +97,8 @@
             "title": "Sunset",
             "text": "A warm circle of golden-hour light on the wall, any time of night.",
             "search_term": "sunset",
-            "link_label": "Explore sunset lights"
+            "link_label": "Explore sunset lights",
+            "image": "shopify://shop_images/ledopia-room-1-sunset.webp"
           }
         },
         "mood2": {
@@ -107,7 +108,8 @@
             "title": "Aurora",
             "text": "Slow green and blue waves drifting across the ceiling.",
             "search_term": "aurora",
-            "link_label": "Explore aurora projectors"
+            "link_label": "Explore aurora projectors",
+            "image": "shopify://shop_images/ledopia-room-2-aurora.webp"
           }
         },
         "mood3": {
@@ -117,7 +119,8 @@
             "title": "Galaxy",
             "text": "Stars and soft nebula colors over the whole room.",
             "search_term": "galaxy",
-            "link_label": "Explore galaxy projectors"
+            "link_label": "Explore galaxy projectors",
+            "image": "shopify://shop_images/ledopia-room-3-galaxy.webp"
           }
         },
         "mood4": {
@@ -127,7 +130,8 @@
             "title": "Moonlight",
             "text": "One soft, warm glow on the desk. Calm enough to fall asleep to.",
             "search_term": "moon",
-            "link_label": "Explore moon lamps"
+            "link_label": "Explore moon lamps",
+            "image": "shopify://shop_images/ledopia-room-4-moonlight.webp"
           }
         },
         "mood5": {
@@ -137,7 +141,8 @@
             "title": "Neon",
             "text": "Color-shifting LED light under the bed and behind the screen.",
             "search_term": "strip",
-            "link_label": "Explore LED strips"
+            "link_label": "Explore LED strips",
+            "image": "shopify://shop_images/ledopia-room-5-neon.webp"
           }
         },
         "mood6": {
@@ -145,7 +150,8 @@
           "settings": {
             "mood": "off",
             "title": "Lights off",
-            "text": "The same room, before Ledopia."
+            "text": "The same room, before Ledopia.",
+            "image": "shopify://shop_images/ledopia-room-0-lights-off.webp"
           }
         }
       },
@@ -199,7 +205,10 @@
         "after_mood": "sunset",
         "before_label": "Before · Ceiling light",
         "after_label": "After · Sunset lamp",
-        "slider_label": "Compare the room before and after"
+        "slider_label": "Compare the room before and after",
+        "before_image": "shopify://shop_images/ledopia-room-6-before-ceiling-light.webp",
+        "after_image": "shopify://shop_images/ledopia-room-1-sunset.webp",
+        "photo_note": "AI-generated images"
       }
     },
     "categories": {

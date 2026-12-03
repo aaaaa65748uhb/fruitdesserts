@@ -31,6 +31,11 @@
           {%- render 'room-scene', mood: section.settings.after_mood -%}
         {%- endif -%}
       </div>
+      {%- if section.settings.before_image != blank or section.settings.after_image != blank -%}
+        {%- if section.settings.photo_note != blank -%}
+          <p class="room__ai lx-compare__ai">{%- render 'icon', icon: 'sparkle', class: 'icon--tiny' -%}{{ section.settings.photo_note | escape }}</p>
+        {%- endif -%}
+      {%- endif -%}
       <span class="lx-compare__tag lx-compare__tag--before">{{ section.settings.before_label | escape }}</span>
       <span class="lx-compare__tag lx-compare__tag--after">{{ section.settings.after_label | escape }}</span>
       <input
@@ -73,7 +78,8 @@
     { "type": "text", "id": "slider_label", "label": "Slider name for screen readers", "default": "Compare the room before and after" },
     { "type": "header", "content": "Use your own photos (optional)" },
     { "type": "image_picker", "id": "before_image", "label": "Before photo" },
-    { "type": "image_picker", "id": "after_image", "label": "After photo", "info": "Take both photos from the same spot." }
+    { "type": "image_picker", "id": "after_image", "label": "After photo", "info": "Take both photos from the same spot." },
+    { "type": "text", "id": "photo_note", "label": "Label on your photos", "default": "AI-generated images", "info": "Shown on the photos. Keep it if they are made with AI." }
   ],
   "presets": [{ "name": "Before / after" }]
 }
