@@ -1,0 +1,62 @@
+{%- comment -%}
+  Pre-launch replacement for the buy buttons. Shown instead of the add to cart
+  form, Shop Pay installments and express checkout while Theme settings →
+  Pre-launch mode → Store mode is "Pre-launch preview".
+
+  Nothing here can add to cart, check out or take payment:
+  - "Coming soon" explains that the product isn't for sale yet.
+  - "I'm interested" sends one anonymous count (see theme.js → product-interest).
+  - The bar at the end is the mobile sticky version of the same button.
+
+  Accepts:
+  - product {Object}
+  - section_id {String}
+  - block {Object}
+{%- endcomment -%}
+{%- liquid
+  assign hint_id = 'ComingSoonHint-' | append: section_id
+  capture buy_dn
+    render 'display-name', product: product
+  endcapture
+  assign buy_name = buy_dn | split: '|' | first | strip
+-%}
+<product-interest class="prelaunch-buy" data-product="{{ product.handle | escape }}" {{ block.shopify_attributes }}>
+  <button type="button" class="btn btn--large btn--full btn--status" data-coming-soon aria-describedby="{{ hint_id }}">
+    <span class="status-dot" aria-hidden="true"></span>
+    {{- settings.prelaunch_badge | escape -}}
+  </button>
+  <p class="prelaunch-buy__hint" id="{{ hint_id }}" data-coming-soon-hint hidden>
+    {{- settings.prelaunch_coming_soon_hint | escape -}}
+  </p>
+
+  <button type="button" class="btn btn--large btn--full prelaunch-buy__interest" data-interest aria-pressed="false">
+    {%- render 'icon', icon: 'heart' -%}
+    <span data-interest-label>{{ settings.prelaunch_interest_label | escape }}</span>
+  </button>
+  <p class="prelaunch-buy__help">{{ settings.prelaunch_interest_help | escape }}</p>
+  <p class="sr-only" role="status" data-interest-status></p>
+
+  {%- if settings.prelaunch_product_note != blank -%}
+    <div class="prelaunch-note">
+      <p class="prelaunch-note__title">
+        {%- render 'icon', icon: 'eye', class: 'icon--small' -%}
+        <span>{{ 'prelaunch.preview_title' | t }}</span>
+      </p>
+      <div class="prelaunch-note__body rte">{{ settings.prelaunch_product_note }}</div>
+    </div>
+  {%- endif -%}
+
+  <div class="interest-bar" data-interest-bar hidden>
+    <div class="interest-bar__text">
+      <span class="interest-bar__title">{{ buy_name | escape }}</span>
+      <span class="interest-bar__status">
+        <span class="status-dot" aria-hidden="true"></span>
+        {{- settings.prelaunch_badge | escape -}}
+      </span>
+    </div>
+    <button type="button" class="btn btn--small" data-interest aria-pressed="false">
+      {%- render 'icon', icon: 'heart', class: 'icon--small' -%}
+      <span data-interest-label>{{ settings.prelaunch_interest_label | escape }}</span>
+    </button>
+  </div>
+</product-interest>

@@ -1,0 +1,41 @@
+{%- comment -%}
+  Labels products whose images or videos were made with AI.
+  A product gets the label when it has the tag set in
+  Theme settings → AI labels → Product tag (default "ai-generated").
+  Works in both pre-launch and live mode.
+
+  Accepts:
+  - product {Object}
+  - context {String}: 'card' (small badge) or 'product' (badge and note)
+{%- endcomment -%}
+{%- liquid
+  assign ai_tag = settings.ai_tag | strip | downcase
+  assign is_ai = false
+  if ai_tag != blank and product != blank
+    for tag in product.tags
+      assign tag_name = tag | strip | downcase
+      if tag_name == ai_tag
+        assign is_ai = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if is_ai -%}
+  {%- if context == 'card' -%}
+    <span class="badge badge--ai">
+      {%- render 'icon', icon: 'sparkle', class: 'icon--tiny' -%}
+      {{- settings.ai_badge_short | default: settings.ai_badge | escape -}}
+    </span>
+  {%- else -%}
+    <div class="ai-label">
+      <p class="ai-label__badge">
+        {%- render 'icon', icon: 'sparkle', class: 'icon--small' -%}
+        <span>{{ settings.ai_badge | escape }}</span>
+      </p>
+      {%- if settings.ai_note != blank -%}
+        <div class="ai-label__note rte">{{ settings.ai_note }}</div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}

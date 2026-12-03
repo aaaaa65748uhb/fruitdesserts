@@ -1,0 +1,197 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": {
+            "threshold": 10,
+            "show_in_stock": true
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "quantity": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "tab_inside": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "What's in the box",
+            "content": "<p>Everything included is listed in the product description.</p>"
+          }
+        },
+        "tab_shipping": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping",
+            "content": "<p>You'll see the estimated delivery date at checkout. We email a tracking link as soon as your order ships.</p>",
+            "mode_visibility": "live"
+          }
+        },
+        "tab_safety": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Care and safety",
+            "content": "<p>Don't look straight into the light source. Keep away from water unless the product says it's waterproof. Unplug when not in use for long periods.</p>"
+          }
+        },
+        "trust_shipping": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "truck",
+            "text": "Free shipping on orders over ₪199",
+            "mode_visibility": "live"
+          }
+        },
+        "trust_tracking": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "shield",
+            "text": "Tracked delivery to your door",
+            "mode_visibility": "live"
+          }
+        },
+        "trust_checkout": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout",
+            "mode_visibility": "live"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "inventory",
+        "variant_picker",
+        "quantity",
+        "buy_buttons",
+        "trust_shipping",
+        "trust_tracking",
+        "trust_checkout",
+        "description",
+        "tab_inside",
+        "tab_shipping",
+        "tab_safety"
+      ],
+      "settings": {
+        "media_tone": "sunken",
+        "blend_images": false
+      }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "products_to_show": 4
+      }
+    },
+    "room": {
+      "type": "mood-room",
+      "settings": {
+        "anchor": "in-the-room",
+        "label": "In the room",
+        "heading": "See it in a <em>room</em>",
+        "text": "This light's mood is on. Try the others to compare.",
+        "match_product": true
+      },
+      "blocks": {
+        "mood1": {
+          "type": "mood",
+          "settings": {
+            "mood": "sunset",
+            "title": "Sunset",
+            "text": "A warm circle of golden-hour light on the wall, any time of night.",
+            "search_term": "sunset",
+            "link_label": "Explore sunset lights"
+          }
+        },
+        "mood2": {
+          "type": "mood",
+          "settings": {
+            "mood": "aurora",
+            "title": "Aurora",
+            "text": "Slow green and blue waves drifting across the ceiling.",
+            "search_term": "aurora",
+            "link_label": "Explore aurora projectors"
+          }
+        },
+        "mood3": {
+          "type": "mood",
+          "settings": {
+            "mood": "galaxy",
+            "title": "Galaxy",
+            "text": "Stars and soft nebula colors over the whole room.",
+            "search_term": "galaxy",
+            "link_label": "Explore galaxy projectors"
+          }
+        },
+        "mood4": {
+          "type": "mood",
+          "settings": {
+            "mood": "moon",
+            "title": "Moonlight",
+            "text": "One soft, warm glow on the desk. Calm enough to fall asleep to.",
+            "search_term": "moon",
+            "link_label": "Explore moon lamps"
+          }
+        },
+        "mood5": {
+          "type": "mood",
+          "settings": {
+            "mood": "neon",
+            "title": "Neon",
+            "text": "Color-shifting LED light under the bed and behind the screen.",
+            "search_term": "strip",
+            "link_label": "Explore LED strips"
+          }
+        },
+        "mood6": {
+          "type": "mood",
+          "settings": {
+            "mood": "off",
+            "title": "Lights off",
+            "text": "The same room, before Ledopia."
+          }
+        }
+      },
+      "block_order": [
+        "mood1",
+        "mood2",
+        "mood3",
+        "mood4",
+        "mood5",
+        "mood6"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "room",
+    "related"
+  ]
+}

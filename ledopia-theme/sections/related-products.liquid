@@ -1,0 +1,50 @@
+{%- assign heading_id = 'RelatedHeading-' | append: section.id -%}
+<section class="section-pad" aria-labelledby="{{ heading_id }}">
+  <div class="page-width">
+    <product-recommendations
+      data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}&intent=related"
+    >
+      {%- if recommendations.performed and recommendations.products_count > 0 -%}
+        <div class="section-head" data-reveal>
+          <h2 class="h2" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+        </div>
+        <ul class="grid" role="list" style="--cols-desktop: {{ section.settings.products_to_show | at_most: 4 }}; --cols-mobile: 2">
+          {%- for recommendation in recommendations.products -%}
+            <li data-reveal style="--i: {{ forloop.index0 }}">
+              {% render 'product-card', product: recommendation, index: forloop.index0, section_id: section.id %}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </product-recommendations>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Related products",
+  "class": "related-products-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Related products"
+    }
+  ]
+}
+{% endschema %}

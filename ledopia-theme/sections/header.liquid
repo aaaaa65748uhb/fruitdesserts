@@ -1,0 +1,241 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign logo_alt = section.settings.logo.alt | default: shop.name
+-%}
+<div class="site-header-wrap{% if section.settings.sticky %} site-header-wrap--sticky{% endif %}"{% if section.settings.sticky and section.settings.hide_on_scroll %} data-hide-on-scroll{% endif %}>
+  <header class="site-header lx-header">
+    <div class="lx-header__inner">
+      <div class="lx-header__brand">
+        <a
+          href="{{ routes.root_url }}"
+          class="site-logo{% if section.settings.logo_type == 'wordmark' %} site-logo--wordmark{% endif %}"
+          style="--logo-width: {{ section.settings.logo_width }}px"
+        >
+          {%- if section.settings.logo_type == 'wordmark' -%}
+            {%- render 'ledopia-logo', label: shop.name -%}
+          {%- elsif section.settings.logo_type == 'image' and section.settings.logo != blank -%}
+            {%- assign logo_height = section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | round -%}
+            {{
+              section.settings.logo
+              | image_url: width: 600
+              | image_tag:
+                width: section.settings.logo_width,
+                height: logo_height,
+                widths: '150, 300, 450, 600',
+                sizes: '(min-width: 750px) 200px, 140px',
+                alt: logo_alt,
+                loading: 'eager'
+            }}
+          {%- else -%}
+            {{ shop.name | escape }}
+          {%- endif -%}
+        </a>
+        {%- if settings.store_mode == 'prelaunch' -%}
+          <span class="lx-header__status"><span class="status-dot" aria-hidden="true"></span>{{ 'prelaunch.preview_title' | t }}</span>
+        {%- endif -%}
+      </div>
+
+      <nav class="lx-header__nav" aria-label="{{ 'general.header.main_menu' | t }}">
+        {%- if menu.links.size > 0 -%}
+          <ul role="list">
+            {%- for link in menu.links limit: 5 -%}
+              <li>
+                <a href="{{ link.url }}" {% if link.current or link.child_active %}aria-current="page"{% endif %}>{{- link.title | escape -}}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </nav>
+
+      <div class="lx-header__actions">
+        <button
+          type="button"
+          class="icon-btn"
+          data-open-dialog="SearchModal"
+          aria-controls="SearchModal"
+          aria-expanded="false"
+        >
+          {%- render 'icon', icon: 'search' -%}
+          <span class="sr-only">{{ 'general.search.open' | t }}</span>
+        </button>
+        {%- if shop.customer_accounts_enabled and settings.store_mode != 'prelaunch' -%}
+          <a href="{{ routes.account_url }}" class="icon-btn">
+            {%- render 'icon', icon: 'account' -%}
+            <span class="sr-only">
+              {%- if customer -%}{{ 'customer.account.title' | t }}{%- else -%}{{ 'customer.log_in' | t }}{%- endif -%}
+            </span>
+          </a>
+        {%- endif -%}
+        {%- unless settings.store_mode == 'prelaunch' -%}
+          <a href="{{ routes.cart_url }}" class="icon-btn cart-link" data-cart-open>
+            {%- render 'icon', icon: 'cart' -%}
+            <span class="sr-only">{{ 'general.cart.title' | t }}</span>
+            <span data-cart-render="cart-icon-bubble">{% render 'cart-bubble' %}</span>
+          </a>
+        {%- endunless -%}
+        <button
+          type="button"
+          class="lx-menu-btn header-menu-toggle"
+          data-open-dialog="MenuDrawer"
+          aria-controls="MenuDrawer"
+          aria-expanded="false"
+        >
+          <span class="lx-menu-btn__label">{{ 'general.header.menu' | t }}</span>
+          <span class="lx-menu-btn__lines" aria-hidden="true"><i></i><i></i></span>
+          <span class="sr-only">{{ 'general.header.menu' | t }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<dialog id="MenuDrawer" class="lx-menu" aria-label="{{ 'general.header.menu' | t }}">
+  <div class="lx-menu__inner">
+    <div class="lx-menu__glow" aria-hidden="true"></div>
+    <div class="lx-menu__top">
+      <a href="{{ routes.root_url }}" class="site-logo site-logo--wordmark site-logo--drawer">
+        {%- render 'ledopia-logo', label: shop.name -%}
+      </a>
+      <button type="button" class="lx-menu__close" data-close-dialog>
+        <span>{{ 'general.close' | t }}</span>
+        <span aria-hidden="true">{%- render 'icon', icon: 'close', class: 'icon--small' -%}</span>
+      </button>
+    </div>
+
+    <nav class="lx-menu__nav" aria-label="{{ 'general.header.main_menu' | t }}">
+      <ol class="lx-menu__list" role="list">
+        {%- assign menu_index = 0 -%}
+        {%- for link in menu.links -%}
+          {%- assign menu_index = menu_index | plus: 1 -%}
+          <li style="--i: {{ forloop.index0 }}">
+            <a href="{{ link.url }}" class="lx-menu__link" {% if link.current %}aria-current="page"{% endif %}>
+              <span class="lx-menu__num">{{ menu_index | prepend: '0' }}</span>
+              <span class="lx-menu__text">{{ link.title | escape }}</span>
+            </a>
+            {%- if link.links.size > 0 -%}
+              <ul class="lx-menu__sub" role="list">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- if section.settings.show_mood_link -%}
+          {%- assign menu_index = menu_index | plus: 1 -%}
+          <li style="--i: {{ menu_index | minus: 1 }}">
+            <a href="{{ routes.root_url }}#mood-room" class="lx-menu__link">
+              <span class="lx-menu__num">{{ menu_index | prepend: '0' }}</span>
+              <span class="lx-menu__text">{{ section.settings.mood_link_label | escape }}</span>
+            </a>
+          </li>
+        {%- endif -%}
+      </ol>
+    </nav>
+
+    <div class="lx-menu__foot">
+      {%- if settings.store_mode == 'prelaunch' -%}
+        <p><span class="status-dot" aria-hidden="true"></span>{{ 'prelaunch.footer_note' | t }}</p>
+      {%- else -%}
+        <p>{{ shop.name | escape }}</p>
+      {%- endif -%}
+      {% render 'social-icons' %}
+    </div>
+  </div>
+</dialog>
+
+<dialog id="SearchModal" class="modal" aria-label="{{ 'general.search.title' | t }}">
+  <predictive-search>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal__form">
+      {%- render 'icon', icon: 'search' -%}
+      <label for="SearchModalInput" class="sr-only">{{ 'general.search.title' | t }}</label>
+      <input
+        type="search"
+        id="SearchModalInput"
+        class="input"
+        name="q"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="button" class="icon-btn" data-close-dialog>
+        {%- render 'icon', icon: 'close' -%}
+        <span class="sr-only">{{ 'general.close' | t }}</span>
+      </button>
+    </form>
+    <div class="search-modal__results" data-predictive-results hidden></div>
+  </predictive-search>
+</dialog>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "logo_type",
+      "label": "Logo style",
+      "options": [
+        { "value": "wordmark", "label": "Ledopia logo (built in)" },
+        { "value": "image", "label": "Uploaded image" },
+        { "value": "text", "label": "Store name as text" }
+      ],
+      "default": "wordmark"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image",
+      "info": "Used when Logo style is \"Uploaded image\"."
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 60,
+      "max": 240,
+      "step": 10,
+      "unit": "px",
+      "default": 130
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mood_link",
+      "label": "Add \"Mood room\" to the full-screen menu",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "mood_link_label",
+      "label": "Mood room link label",
+      "default": "Mood room"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Keep header visible when scrolling",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_scroll",
+      "label": "Slide header away while scrolling down",
+      "info": "It comes back as soon as visitors scroll up. Needs \"Keep header visible when scrolling\".",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

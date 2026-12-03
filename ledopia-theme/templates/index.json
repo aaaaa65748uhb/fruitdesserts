@@ -1,0 +1,399 @@
+{
+  "sections": {
+    "hero": {
+      "type": "cinema-hero",
+      "settings": {
+        "overlay": 55,
+        "show_light": true,
+        "light_x": 72,
+        "light_y": 42,
+        "corner_text": "Ledopia — Room lighting",
+        "heading_1": "Light that sets",
+        "heading_2": "the mood.",
+        "text": "Projectors, lamps and LED light for bedrooms, desks and gaming rooms. Designed to change how a room feels after dark.",
+        "button_label": "Shop the lights",
+        "button_link": "shopify://collections/all",
+        "secondary_label": "Enter the mood room",
+        "secondary_link": "#mood-room",
+        "scroll_label": "Scroll",
+        "scroll_target": "mood-room",
+        "prelaunch_eyebrow": "Pre-launch preview · Not for sale yet",
+        "prelaunch_button_label": "Explore the lights"
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {
+        "label": "Browse by type",
+        "ambient": "sunset"
+      },
+      "blocks": {
+        "m1": {
+          "type": "word",
+          "settings": {
+            "text": "Projectors",
+            "link": "shopify://collections/all"
+          }
+        },
+        "m2": {
+          "type": "word",
+          "settings": {
+            "text": "Moon lamps",
+            "link": "shopify://collections/all"
+          }
+        },
+        "m3": {
+          "type": "word",
+          "settings": {
+            "text": "LED strips",
+            "link": "shopify://collections/all"
+          }
+        },
+        "m4": {
+          "type": "word",
+          "settings": {
+            "text": "String lights",
+            "link": "shopify://collections/all"
+          }
+        },
+        "m5": {
+          "type": "word",
+          "settings": {
+            "text": "Aurora",
+            "link": "shopify://collections/all"
+          }
+        },
+        "m6": {
+          "type": "word",
+          "settings": {
+            "text": "Galaxy",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6"
+      ]
+    },
+    "moods": {
+      "type": "mood-room",
+      "settings": {
+        "anchor": "mood-room",
+        "label": "01 — Mood room",
+        "heading": "One room. <em>Five moods.</em>",
+        "text": "Switch the light and watch the same bedroom change. Every mood comes from a real Ledopia light.",
+        "match_product": false
+      },
+      "blocks": {
+        "mood1": {
+          "type": "mood",
+          "settings": {
+            "mood": "sunset",
+            "title": "Sunset",
+            "text": "A warm circle of golden-hour light on the wall, any time of night.",
+            "search_term": "sunset",
+            "link_label": "Explore sunset lights"
+          }
+        },
+        "mood2": {
+          "type": "mood",
+          "settings": {
+            "mood": "aurora",
+            "title": "Aurora",
+            "text": "Slow green and blue waves drifting across the ceiling.",
+            "search_term": "aurora",
+            "link_label": "Explore aurora projectors"
+          }
+        },
+        "mood3": {
+          "type": "mood",
+          "settings": {
+            "mood": "galaxy",
+            "title": "Galaxy",
+            "text": "Stars and soft nebula colors over the whole room.",
+            "search_term": "galaxy",
+            "link_label": "Explore galaxy projectors"
+          }
+        },
+        "mood4": {
+          "type": "mood",
+          "settings": {
+            "mood": "moon",
+            "title": "Moonlight",
+            "text": "One soft, warm glow on the desk. Calm enough to fall asleep to.",
+            "search_term": "moon",
+            "link_label": "Explore moon lamps"
+          }
+        },
+        "mood5": {
+          "type": "mood",
+          "settings": {
+            "mood": "neon",
+            "title": "Neon",
+            "text": "Color-shifting LED light under the bed and behind the screen.",
+            "search_term": "strip",
+            "link_label": "Explore LED strips"
+          }
+        },
+        "mood6": {
+          "type": "mood",
+          "settings": {
+            "mood": "off",
+            "title": "Lights off",
+            "text": "The same room, before Ledopia."
+          }
+        }
+      },
+      "block_order": [
+        "mood1",
+        "mood2",
+        "mood3",
+        "mood4",
+        "mood5",
+        "mood6"
+      ]
+    },
+    "story": {
+      "type": "scroll-story",
+      "settings": {
+        "label": "02 — Why light changes everything",
+        "text": "Most rooms are lit like offices: one bright light, straight down, the same every night. Ledopia is light you *compose.* A sunset on the wall, an aurora across the ceiling, a moon on the desk. Same room. A completely different *feeling.*",
+        "ambient": "aurora",
+        "show_tiles": true,
+        "tile_1": "Sunset",
+        "tile_1_note": "Warm",
+        "tile_2": "Aurora",
+        "tile_2_note": "Moving",
+        "tile_3": "Nebula",
+        "tile_3_note": "Deep"
+      }
+    },
+    "showcase": {
+      "type": "product-showcase",
+      "settings": {
+        "label": "03 — The collection",
+        "heading": "Lights for <em>every</em> room",
+        "text": "Projectors, lamps and LED light, each chosen for the mood it creates.",
+        "collection": "all",
+        "products_to_show": 8,
+        "view_all_label": "View all lights",
+        "ambient": "galaxy",
+        "feature": "tile",
+        "tile_label": "Shop by mood",
+        "tile_heading": "Find the light for <em>your</em> room",
+        "tile_cta": "Open the mood room",
+        "tile_link": "#mood-room"
+      }
+    },
+    "compare": {
+      "type": "before-after",
+      "settings": {
+        "label": "04 — Before / after",
+        "heading": "Same room. <em>Different night.</em>",
+        "text": "Drag the line. On the left, the usual ceiling light. On the right, the same bedroom lit by Ledopia.",
+        "after_mood": "sunset",
+        "before_label": "Before · Ceiling light",
+        "after_label": "After · Sunset lamp",
+        "slider_label": "Compare the room before and after"
+      }
+    },
+    "categories": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "Shop by category",
+        "columns_desktop": 4,
+        "prelaunch_heading": "Browse by category"
+      }
+    },
+    "prelaunch": {
+      "type": "prelaunch-notice",
+      "settings": {
+        "heading": "How the pre-launch preview works",
+        "text": "<p>Ledopia isn't open yet. Before launching, we're showing these lights to find out which ones people actually want.</p>"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Browse everything",
+            "text": "Every product page, photo and detail is open to look at."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Nothing is for sale yet",
+            "text": "There's no cart, checkout or payment, and no delivery dates are promised."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Tell us what you like",
+            "text": "Tap \"I'm interested\" on any product. It's an anonymous count: no email, no account."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Honest visuals",
+            "text": "Images and videos made with AI are labeled \"AI-generated visuals\". The real product may look different."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>You'll see the estimated delivery date at checkout, and we email you a tracking link as soon as your order ships.</p>",
+            "mode_visibility": "live"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How are the lights powered?",
+            "answer": "<p>Each product page lists its power source: USB, plug-in adapter or battery.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change the colors?",
+            "answer": "<p>Many of our lights come with a remote or an app. Check the product details to see which controls are included.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Where do projectors work best?",
+            "answer": "<p>In a dark room, on a light, flat ceiling or wall. The darker the room, the clearer the effect.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged?",
+            "answer": "<p>Message us with a photo and your order number and we'll make it right.</p>",
+            "mode_visibility": "live"
+          }
+        },
+        "pq1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I buy these lights now?",
+            "answer": "<p>Not yet. Ledopia is in a pre-launch preview, so there's no cart, checkout or payment. Nothing on this site can place an order or charge you.</p>",
+            "mode_visibility": "prelaunch"
+          }
+        },
+        "pq2": {
+          "type": "question",
+          "settings": {
+            "question": "When will Ledopia launch?",
+            "answer": "<p>There's no launch date yet, and we're not promising one. First we're finding out which lights people are interested in.</p>",
+            "mode_visibility": "prelaunch"
+          }
+        },
+        "pq3": {
+          "type": "question",
+          "settings": {
+            "question": "What does \"I'm interested\" do?",
+            "answer": "<p>It adds one anonymous count for that product so we can see which lights people want most. It doesn't ask for your name, email or an account.</p>",
+            "mode_visibility": "prelaunch"
+          }
+        },
+        "pq4": {
+          "type": "question",
+          "settings": {
+            "question": "Are the product images real?",
+            "answer": "<p>Product photos come from the product makers. Images or videos made with AI are labeled \"AI-generated visuals\", and the real product may look different from them.</p>",
+            "mode_visibility": "prelaunch"
+          }
+        },
+        "pq5": {
+          "type": "question",
+          "settings": {
+            "question": "What do you measure?",
+            "answer": "<p>We count visits, where visits come from (for example TikTok), which products are viewed and how many people tap \"I'm interested\". Our visit counter doesn't use cookies and doesn't know who you are.</p>",
+            "mode_visibility": "prelaunch"
+          }
+        }
+      },
+      "block_order": [
+        "pq1",
+        "pq2",
+        "pq3",
+        "pq4",
+        "pq5",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "heading": "Frequently asked questions",
+        "text": "<p>Can't find what you're looking for? Contact us and we'll get back to you.</p>"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join our newsletter",
+        "text": "<p>Hear about new products and offers first. Unsubscribe anytime.</p>",
+        "tone": "ink"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "moods",
+    "story",
+    "showcase",
+    "compare",
+    "categories",
+    "prelaunch",
+    "faq",
+    "newsletter"
+  ]
+}

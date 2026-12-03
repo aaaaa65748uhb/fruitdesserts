@@ -1,0 +1,578 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Ledopia",
+    "theme_version": "4.0.0",
+    "theme_author": "Custom build",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Pre-launch mode",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Pre-launch mode keeps the whole store visible but turns off the cart, checkout, payments and express checkout. Product pages show \"Coming soon\" and an anonymous \"I'm interested\" button. Switch to Live store when the business is registered and ready to sell. Nothing is deleted either way."
+      },
+      {
+        "type": "select",
+        "id": "store_mode",
+        "label": "Store mode",
+        "options": [
+          {
+            "value": "prelaunch",
+            "label": "Pre-launch preview (nothing can be bought)"
+          },
+          {
+            "value": "live",
+            "label": "Live store (selling)"
+          }
+        ],
+        "default": "live"
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_badge",
+        "label": "Status label",
+        "default": "Coming soon"
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_announcement",
+        "label": "Announcement bar text",
+        "info": "Replaces the announcement bar text during pre-launch.",
+        "default": "Pre-launch preview: nothing on this site is for sale yet."
+      },
+      {
+        "type": "richtext",
+        "id": "prelaunch_product_note",
+        "label": "Product page note",
+        "default": "<p>This product isn't available to buy yet. Ledopia is in a pre-launch preview: there's no checkout, no payment and no delivery date. We're finding out which lights people want before we launch.</p>"
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_coming_soon_hint",
+        "label": "Message when visitors tap \"Coming soon\"",
+        "default": "Not for sale yet. Tap \"I'm interested\" so we know you'd want it."
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_interest_label",
+        "label": "Interest button label",
+        "default": "I'm interested"
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_interest_done",
+        "label": "Interest button after tapping",
+        "default": "Interest counted. Thank you!"
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_interest_help",
+        "label": "Text under the interest button",
+        "default": "Anonymous. No email or account needed."
+      },
+      {
+        "type": "select",
+        "id": "prelaunch_prices",
+        "label": "Prices during pre-launch",
+        "options": [
+          {
+            "value": "hidden",
+            "label": "Hide prices"
+          },
+          {
+            "value": "estimated",
+            "label": "Show as an estimated launch price"
+          }
+        ],
+        "default": "hidden",
+        "info": "Sale prices and \"compare at\" prices are never shown during pre-launch."
+      },
+      {
+        "type": "text",
+        "id": "prelaunch_estimate_label",
+        "label": "Estimated price label",
+        "default": "Estimated launch price"
+      },
+      {
+        "type": "checkbox",
+        "id": "prelaunch_waitlist",
+        "label": "Show email sign-up forms",
+        "info": "Off by default, so the preview collects no personal details. Before turning this on, add it to your privacy policy.",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Base"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background",
+        "default": "#0F0F11"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Text",
+        "info": "Main text color. Keep it high-contrast against the page background.",
+        "default": "#F4F4F5"
+      },
+      {
+        "type": "color",
+        "id": "color_panel",
+        "label": "Panels",
+        "info": "Cards, footer, drawers and raised surfaces.",
+        "default": "#18181B"
+      },
+      {
+        "type": "header",
+        "content": "Accents",
+        "info": "Used sparingly: sale prices, highlights and progress bars. Text on top switches between light and dark automatically for contrast."
+      },
+      {
+        "type": "color",
+        "id": "color_cherry",
+        "label": "Sale",
+        "default": "#F26B6B"
+      },
+      {
+        "type": "color",
+        "id": "color_razz",
+        "label": "Secondary surface",
+        "default": "#232328"
+      },
+      {
+        "type": "color",
+        "id": "color_apple",
+        "label": "Accent",
+        "default": "#F5A524"
+      },
+      {
+        "type": "color",
+        "id": "color_mango",
+        "label": "Highlight",
+        "default": "#E4E4E7"
+      },
+      {
+        "type": "header",
+        "content": "Buttons"
+      },
+      {
+        "type": "color",
+        "id": "color_button",
+        "label": "Button background",
+        "default": "#F4F4F5"
+      },
+      {
+        "type": "color",
+        "id": "color_button_text",
+        "label": "Button text",
+        "default": "#0F0F11"
+      },
+      {
+        "type": "color",
+        "id": "color_button_hover",
+        "label": "Button hover background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_button_hover_text",
+        "label": "Button hover text",
+        "default": "#0F0F11"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "label": "Heading font",
+        "default": "host_grotesk_n6"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading size",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Body font",
+        "default": "host_grotesk_n4"
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "label": "Body text size",
+        "min": 90,
+        "max": 120,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Page width",
+        "min": 1000,
+        "max": 1800,
+        "step": 20,
+        "unit": "px",
+        "default": 1440
+      },
+      {
+        "type": "range",
+        "id": "corner_radius",
+        "label": "Corner roundness",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 10
+      }
+    ]
+  },
+  {
+    "name": "Animations",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Visitors who turn on \"Reduce motion\" on their phone or computer always see the store without animation."
+      },
+      {
+        "type": "checkbox",
+        "id": "animations_reveal",
+        "label": "Reveal sections while scrolling",
+        "info": "Sections fade up as they come into view and product photos brighten like a lamp switching on.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "animations_hero",
+        "label": "Animate the logo and image hero on page load",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "animations_page_transitions",
+        "label": "Smooth transitions between pages",
+        "info": "Works in Chrome, Edge and Safari. Other browsers change pages normally.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "animations_scroll_progress",
+        "label": "Show scroll progress line",
+        "info": "A thin accent-colored line at the top of the page that fills as visitors scroll.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "ambient_light",
+        "label": "Ambient light",
+        "info": "Soft colored light behind the page that changes with each section.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "cursor_light",
+        "label": "Light that follows the mouse",
+        "info": "Computers only. Never shown on phones.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Privacy-friendly analytics",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Counts visits, traffic sources, product views, \"Coming soon\" taps and \"I'm interested\" taps without cookies and without names or emails. Works with Umami or Plausible. Visitors with Do Not Track or Global Privacy Control turned on are not counted. To stop counting your own visits on a device, open your store once with ?analytics=off at the end of the address (?analytics=on undoes it)."
+      },
+      {
+        "type": "select",
+        "id": "analytics_provider",
+        "label": "Analytics service",
+        "options": [
+          {
+            "value": "none",
+            "label": "None"
+          },
+          {
+            "value": "umami",
+            "label": "Umami"
+          },
+          {
+            "value": "plausible",
+            "label": "Plausible"
+          }
+        ],
+        "default": "none"
+      },
+      {
+        "type": "text",
+        "id": "analytics_umami_id",
+        "label": "Umami website ID",
+        "info": "Umami → Settings → Websites → Edit → Website ID."
+      },
+      {
+        "type": "text",
+        "id": "analytics_umami_src",
+        "label": "Umami script address",
+        "default": "https://cloud.umami.is/script.js"
+      },
+      {
+        "type": "text",
+        "id": "analytics_plausible_domain",
+        "label": "Plausible site domain",
+        "info": "The domain you added in Plausible, for example ledopia.com."
+      },
+      {
+        "type": "text",
+        "id": "analytics_plausible_src",
+        "label": "Plausible script address",
+        "default": "https://plausible.io/js/script.js"
+      }
+    ]
+  },
+  {
+    "name": "Product names",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Supplier titles are long. Cards and product pages show a short, clean name instead. One product per line: a word or phrase from the product title, then = and the name to show, then | a short label | a light mood (sunset, aurora, galaxy, moon or neon). A product metafield custom.display_name, if set, always wins."
+      },
+      {
+        "type": "textarea",
+        "id": "product_names",
+        "label": "Clean names",
+        "default": "monitor light bar = Monitor Light Bar | Desk & gaming | neon\nsnowflake = Snowflake Projector | Projector | galaxy\nstrip lights = RGB Light Strip | LED strip | neon\nmoon lamp = Moon Lamp | Lamp | moon\nstar fairy = Star Fairy Lights | String lights | moon\ngalaxy star ocean = Galaxy Wave Projector | Projector | galaxy\nocean wave aurora = Ocean Aurora Projector | Projector | aurora\nsunset = Sunset Lamp | Lamp | sunset\nnorthern lights = Northern Lights Projector | Projector | aurora\nastronaut = Astronaut Projector | Projector | galaxy\nhexagon = Hexagon Wall Light | Wall light | neon\ncorner floor lamp = Corner Floor Lamp | Floor lamp | neon\njellyfish = Jellyfish Lamp | Lamp | aurora\ncrystal = Crystal Rose Lamp | Lamp | moon\nthunder cloud = Thunder Cloud Light | Ceiling light | neon\ncurtain = Curtain Fairy Lights | String lights | moon\nhalloween = Halloween Projector | Projector | sunset"
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Image shape",
+        "options": [
+          {
+            "value": "square",
+            "label": "Square"
+          },
+          {
+            "value": "portrait",
+            "label": "Portrait"
+          },
+          {
+            "value": "landscape",
+            "label": "Landscape"
+          }
+        ],
+        "default": "square"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_blend_images",
+        "label": "Blend white photo backgrounds into the tile",
+        "info": "Only for light page backgrounds. Leave off for dark designs.",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_secondary_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_quick_add",
+        "label": "Show quick add button",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Show vendor",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "AI labels",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Products with this tag show an \"AI-generated visuals\" label on their card and product page. Add the tag in Shopify admin: Products → choose a product → Tags."
+      },
+      {
+        "type": "text",
+        "id": "ai_tag",
+        "label": "Product tag",
+        "default": "ai-generated"
+      },
+      {
+        "type": "text",
+        "id": "ai_badge",
+        "label": "Label on the product page",
+        "default": "AI-generated visuals"
+      },
+      {
+        "type": "text",
+        "id": "ai_badge_short",
+        "label": "Short label on product cards",
+        "default": "AI visuals"
+      },
+      {
+        "type": "richtext",
+        "id": "ai_note",
+        "label": "Note on the product page",
+        "default": "<p>Some images or videos of this product were made with AI to show the idea. The real product may look different.</p>"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Slide-out drawer"
+          },
+          {
+            "value": "page",
+            "label": "Cart page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_note",
+        "label": "Enable order note",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Free shipping bar"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping minimum",
+        "info": "In your store's main currency. Use 0 to hide the bar. The bar only shows to shoppers browsing in your main currency. This doesn't change your real shipping rates. Set those in Settings > Shipping.",
+        "default": 199
+      },
+      {
+        "type": "header",
+        "content": "Upsells"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_upsell_enable",
+        "label": "Suggest products in the cart drawer",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_upsell_heading",
+        "label": "Heading",
+        "default": "You might also like"
+      },
+      {
+        "type": "collection",
+        "id": "cart_upsell_collection",
+        "label": "Suggest products from",
+        "info": "Leave empty to suggest from your whole catalog. Products already in the cart are skipped."
+      },
+      {
+        "type": "range",
+        "id": "cart_upsell_limit",
+        "label": "Number of suggestions",
+        "min": 1,
+        "max": 4,
+        "step": 1,
+        "default": 3
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram",
+        "placeholder": "https://instagram.com/yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "TikTok",
+        "placeholder": "https://tiktok.com/@yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "YouTube",
+        "placeholder": "https://youtube.com/@yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook",
+        "placeholder": "https://facebook.com/yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_x_link",
+        "label": "X",
+        "placeholder": "https://x.com/yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest",
+        "placeholder": "https://pinterest.com/yourstore"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Shown at 32 x 32px"
+      }
+    ]
+  }
+]

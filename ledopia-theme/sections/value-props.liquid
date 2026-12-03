@@ -1,0 +1,106 @@
+{%- comment -%}
+  Row of short store benefits (shipping, checkout, support) with line icons.
+{%- endcomment -%}
+<section class="value-props" aria-label="{{ section.settings.label | escape }}">
+  <div class="page-width">
+  <ul class="value-props__list" role="list">
+    {%- for block in section.blocks -%}
+        {%- liquid
+          if block.settings.mode_visibility == 'live' and settings.store_mode == 'prelaunch'
+            continue
+          endif
+          if block.settings.mode_visibility == 'prelaunch' and settings.store_mode != 'prelaunch'
+            continue
+          endif
+        -%}
+      <li class="value-prop" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        {%- render 'icon', icon: block.settings.icon, class: 'value-prop__icon' -%}
+        <div>
+          {%- if block.settings.title != blank -%}
+            <p class="value-prop__title">{{ block.settings.title | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="value-prop__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Store benefits",
+  "class": "value-props-section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Name for screen readers",
+      "default": "Why shop with us"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Delivery truck" },
+            { "value": "lock", "label": "Lock" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "return", "label": "Return arrow" },
+            { "value": "chat", "label": "Chat bubble" },
+            { "value": "bulb", "label": "Light bulb" },
+            { "value": "eye", "label": "Eye" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "sparkle", "label": "Sparkle (AI)" },
+            { "value": "cart-off", "label": "Cart turned off" }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Free shipping over ₪199"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Applied automatically at checkout."
+        },
+        {
+          "type": "select",
+          "id": "mode_visibility",
+          "label": "Show",
+          "options": [
+            { "value": "both", "label": "Always" },
+            { "value": "live", "label": "Only when the store is live" },
+            { "value": "prelaunch", "label": "Only during pre-launch" }
+          ],
+          "default": "both"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store benefits",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "truck", "title": "Free shipping over ₪199", "text": "Applied automatically at checkout." } },
+        { "type": "benefit", "settings": { "icon": "shield", "title": "Tracked delivery", "text": "We email your tracking link when your order ships." } },
+        { "type": "benefit", "settings": { "icon": "lock", "title": "Secure checkout", "text": "Encrypted payments powered by Shopify." } },
+        { "type": "benefit", "settings": { "icon": "chat", "title": "Here to help", "text": "Questions about an order? Message us anytime." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

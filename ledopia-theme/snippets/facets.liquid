@@ -1,0 +1,241 @@
+{%- comment -%}
+  Filters, sorting and the results grid for collection and search pages.
+  - results: collection or search object
+  - section: the owning section
+  - products: the (paginated) products to show
+  - paginate: paginate object
+  - clear_url: URL with every filter removed
+{%- endcomment -%}
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign has_filters = false
+  if section.settings.enable_filtering and results.filters.size > 0
+    assign has_filters = true
+    comment
+      Pre-launch hides the stock filter (and the price filter while prices are
+      hidden). Drop the filter column when nothing else is left to show.
+    endcomment
+    if settings.store_mode == 'prelaunch'
+      assign visible_filters = 0
+      for filter in results.filters
+        if filter.param_name contains 'availability'
+          continue
+        endif
+        if filter.type == 'price_range' and settings.prelaunch_prices != 'estimated'
+          continue
+        endif
+        assign visible_filters = visible_filters | plus: 1
+      endfor
+      if visible_filters == 0
+        assign has_filters = false
+      endif
+    endif
+  endif
+  assign active_count = 0
+  for filter in results.filters
+    assign active_count = active_count | plus: filter.active_values.size
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign active_count = active_count | plus: 1
+      endif
+    endif
+  endfor
+  assign uses_comma_decimals = false
+  if shop.money_format contains 'comma_separator'
+    assign uses_comma_decimals = true
+  endif
+-%}
+<facets-form data-section-id="{{ section.id }}">
+  <form data-facets class="results" action="{{ request.path }}" method="get">
+    {%- if request.page_type == 'search' -%}
+      <input type="hidden" name="q" value="{{ search.terms | escape }}">
+      <input type="hidden" name="options[prefix]" value="last">
+    {%- endif -%}
+
+    <div class="results__toolbar">
+      <p class="results__count" data-results-count>
+        {{- 'collections.results_count' | t: count: paginate.items -}}
+      </p>
+      <div class="results__sort">
+        {%- if has_filters -%}
+          <button type="button" class="btn btn--small btn--secondary facets__toggle" data-facets-toggle aria-expanded="false" aria-controls="FacetsPanel-{{ section.id }}">
+            {%- render 'icon', icon: 'filter', class: 'icon--small' -%}
+            {{ 'collections.filters.title' | t }}
+            {%- if active_count > 0 %} ({{ active_count }}){% endif -%}
+          </button>
+        {%- endif -%}
+        {%- if section.settings.enable_sorting -%}
+          <label for="SortBy-{{ section.id }}" class="sr-only">{{ 'collections.sort.label' | t }}</label>
+          <select id="SortBy-{{ section.id }}" name="sort_by" class="select">
+            {%- for option in results.sort_options -%}
+              {%- if settings.store_mode == 'prelaunch' and settings.prelaunch_prices != 'estimated' and option.value contains 'price' -%}{%- continue -%}{%- endif -%}
+              <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>
+                {{- option.name | escape -}}
+              </option>
+            {%- endfor -%}
+          </select>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="results__layout{% if has_filters %} results__layout--filters{% endif %}">
+      {%- if has_filters -%}
+        <div class="facets__panel" id="FacetsPanel-{{ section.id }}" data-facets-panel>
+          <h2 class="sr-only">{{ 'collections.filters.title' | t }}</h2>
+          {%- for filter in results.filters -%}
+            {%- comment -%} Pre-launch: no stock filter, and no price filter while prices are hidden. {%- endcomment -%}
+            {%- if settings.store_mode == 'prelaunch' -%}
+              {%- if filter.param_name contains 'availability' -%}{%- continue -%}{%- endif -%}
+              {%- if filter.type == 'price_range' and settings.prelaunch_prices != 'estimated' -%}{%- continue -%}{%- endif -%}
+            {%- endif -%}
+            {%- assign filter_id = 'Facet-' | append: section.id | append: '-' | append: forloop.index -%}
+            {%- case filter.type -%}
+              {%- when 'boolean', 'list' -%}
+                <details class="facet" id="{{ filter_id }}" {% if filter.active_values.size > 0 %}open{% endif %}>
+                  <summary>
+                    {{ filter.label | escape }}
+                    {%- render 'icon', icon: 'chevron-down', class: 'icon--small' -%}
+                  </summary>
+                  <fieldset>
+                    <legend class="sr-only">{{ filter.label | escape }}</legend>
+                    {%- for value in filter.values -%}
+                      {%- liquid
+                        assign value_id = filter_id | append: '-' | append: forloop.index
+                        assign is_disabled = false
+                        if value.count == 0 and value.active == false
+                          assign is_disabled = true
+                        endif
+                      -%}
+                      <label class="facet__option{% if is_disabled %} is-disabled{% endif %}" for="{{ value_id }}">
+                        <input
+                          type="checkbox"
+                          id="{{ value_id }}"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value }}"
+                          {% if value.active %}checked{% endif %}
+                          {% if is_disabled %}disabled{% endif %}
+                        >
+                        <span>{{ value.label | escape }}</span>
+                        <span class="facet__count">({{ value.count }})</span>
+                      </label>
+                    {%- endfor -%}
+                  </fieldset>
+                </details>
+              {%- when 'price_range' -%}
+                <details class="facet" id="{{ filter_id }}" {% if filter.min_value.value != null or filter.max_value.value != null %}open{% endif %}>
+                  <summary>
+                    {{ filter.label | escape }}
+                    {%- render 'icon', icon: 'chevron-down', class: 'icon--small' -%}
+                  </summary>
+                  <fieldset>
+                    <legend class="sr-only">{{ filter.label | escape }}</legend>
+                    <div class="facet__price">
+                      <div class="field">
+                        <label class="field-label" for="{{ filter_id }}-min">{{ 'collections.filters.from' | t }}</label>
+                        <input
+                          class="input"
+                          type="number"
+                          inputmode="decimal"
+                          id="{{ filter_id }}-min"
+                          name="{{ filter.min_value.param_name }}"
+                          {%- if filter.min_value.value -%}
+                            {%- if uses_comma_decimals -%}
+                              value="{{ filter.min_value.value | money_without_currency | replace: '.', '' | replace: ',', '.' }}"
+                            {%- else -%}
+                              value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+                            {%- endif -%}
+                          {%- endif %}
+                          placeholder="0"
+                          min="0"
+                        >
+                      </div>
+                      <div class="field">
+                        <label class="field-label" for="{{ filter_id }}-max">{{ 'collections.filters.to' | t }}</label>
+                        <input
+                          class="input"
+                          type="number"
+                          inputmode="decimal"
+                          id="{{ filter_id }}-max"
+                          name="{{ filter.max_value.param_name }}"
+                          {%- if filter.max_value.value -%}
+                            {%- if uses_comma_decimals -%}
+                              value="{{ filter.max_value.value | money_without_currency | replace: '.', '' | replace: ',', '.' }}"
+                            {%- else -%}
+                              value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
+                            {%- endif -%}
+                          {%- endif %}
+                          placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                          min="0"
+                        >
+                      </div>
+                    </div>
+                  </fieldset>
+                </details>
+            {%- endcase -%}
+          {%- endfor -%}
+          <noscript>
+            <button type="submit" class="btn btn--small btn--full" style="margin-top: 1rem">{{ 'collections.filters.apply' | t }}</button>
+          </noscript>
+        </div>
+      {%- endif -%}
+
+      <div class="results__main">
+        {%- if active_count > 0 -%}
+          <div class="active-filters">
+            {%- for filter in results.filters -%}
+              {%- for value in filter.active_values -%}
+                <a class="chip" href="{{ value.url_to_remove }}" data-facet-link>
+                  {{ filter.label | escape }}: {{ value.label | escape }}
+                  {%- render 'icon', icon: 'close', class: 'icon--small' -%}
+                  <span class="sr-only">{{ 'collections.filters.remove' | t }}</span>
+                </a>
+              {%- endfor -%}
+              {%- if filter.type == 'price_range' -%}
+                {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+                  <a class="chip" href="{{ filter.url_to_remove }}" data-facet-link>
+                    {{ filter.min_value.value | default: 0 | money }}–{{ filter.max_value.value | default: filter.range_max | money }}
+                    {%- render 'icon', icon: 'close', class: 'icon--small' -%}
+                    <span class="sr-only">{{ 'collections.filters.remove' | t }}</span>
+                  </a>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+            <a class="chip" href="{{ clear_url }}" data-facet-link>{{ 'collections.filters.clear_all' | t }}</a>
+          </div>
+        {%- endif -%}
+
+        {%- if products.size > 0 -%}
+          <ul class="grid results__grid" role="list" style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }}">
+            {%- for item in products -%}
+              <li data-reveal style="--i: {{ forloop.index0 }}">
+                {%- if item.object_type == 'product' -%}
+                  {% render 'product-card', product: item, index: forloop.index0, section_id: section.id, sizes: '(min-width: 990px) 22vw, 50vw' %}
+                {%- else -%}
+                  {%- assign type_key = 'search.types.' | append: item.object_type -%}
+                  <a class="collection-card {% cycle 'tone-cherry', 'tone-razz', 'tone-apple', 'tone-mango' %}" href="{{ item.url }}">
+                    <span class="collection-card__title">
+                      <span>
+                        <span class="label">{{ type_key | t }}</span><br>
+                        <span class="h4">{{ item.title | escape }}</span>
+                      </span>
+                      {%- render 'icon', icon: 'arrow-right' -%}
+                    </span>
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {% render 'pagination', paginate: paginate %}
+        {%- else -%}
+          <div class="empty-state">
+            <p class="h3">{{ 'collections.empty.title' | t }}</p>
+            <p>{{ 'collections.empty.text' | t }}</p>
+            {%- if active_count > 0 -%}
+              <a class="btn" href="{{ clear_url }}" data-facet-link>{{ 'collections.filters.clear_all' | t }}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </form>
+</facets-form>

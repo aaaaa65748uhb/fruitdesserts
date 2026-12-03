@@ -1,0 +1,124 @@
+{%- liquid
+  assign tones = 'cherry,razz,apple,mango' | split: ','
+  assign heading_id = 'CollectionListHeading-' | append: section.id
+  assign filled_count = 0
+  for block in section.blocks
+    if block.settings.collection != blank
+      assign filled_count = filled_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if filled_count > 0 or request.design_mode -%}
+<section class="section-pad" aria-labelledby="{{ heading_id }}">
+  <div class="page-width">
+    <div class="section-head" data-reveal>
+      <div class="section-head__text">
+        {%- liquid
+          assign list_heading = section.settings.heading
+          if settings.store_mode == 'prelaunch' and section.settings.prelaunch_heading != blank
+            assign list_heading = section.settings.prelaunch_heading
+          endif
+        -%}
+        <h2 class="h2" id="{{ heading_id }}">{{ list_heading }}</h2>
+      </div>
+    </div>
+    <ul class="grid" role="list" style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: 2">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.collection == blank and request.design_mode == false -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- liquid
+          assign collection = block.settings.collection
+          assign tone_index = forloop.index0 | modulo: 4
+          assign tone = tones[tone_index]
+        -%}
+        <li data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <a class="collection-card tone-{{ tone }}" href="{{ collection.url | default: routes.collections_url }}">
+            <div class="collection-card__media ratio ratio--square">
+              {%- assign collection_image = block.settings.image | default: collection.featured_image -%}
+              {%- if collection_image != blank -%}
+                {{ collection_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '300, 450, 600, 800', sizes: '(min-width: 990px) 25vw, 50vw', alt: '' }}
+              {%- else -%}
+                {%- assign placeholder_number = tone_index | plus: 1 -%}
+                {%- assign placeholder_name = 'collection-' | append: placeholder_number -%}
+                {{ placeholder_name | placeholder_svg_tag: 'placeholder' }}
+              {%- endif -%}
+            </div>
+            <span class="collection-card__title">
+              <span class="h3">
+                {%- if collection != blank -%}
+                  {{ collection.title | escape }}
+                {%- else -%}
+                  {{ 'sections.collection_list.placeholder' | t }}
+                {%- endif -%}
+              </span>
+              {%- render 'icon', icon: 'arrow-right' -%}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection list",
+  "class": "collection-list-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by category"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "prelaunch_heading",
+      "label": "Heading during pre-launch",
+      "default": "Browse by category"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Leave empty to use the collection image."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection list",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

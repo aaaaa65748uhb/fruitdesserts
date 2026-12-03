@@ -1,0 +1,68 @@
+{%- comment -%}
+  Scroll story: a large paragraph whose words light up one by one as visitors
+  scroll, next to three drifting light compositions. Words marked with *stars*
+  in the text become italic accents.
+{%- endcomment -%}
+{%- liquid
+  assign story = section.settings.text | strip
+  assign story_words = story | split: ' '
+  assign word_count = story_words.size
+-%}
+<section class="lx-section lx-story" data-ambient="{{ section.settings.ambient }}" data-progress>
+  <div class="page-width lx-story__grid">
+    <div class="lx-story__text">
+      {%- if section.settings.label != blank -%}
+        <p class="lx-label">{{ section.settings.label | escape }}</p>
+      {%- endif -%}
+      <p class="lx-story__words" style="--n: {{ word_count }}">
+        {%- for word in story_words -%}
+          {%- if word contains '*' -%}
+            <span style="--i: {{ forloop.index0 }}"><em>{{ word | remove: '*' | escape }}</em></span>
+          {%- else -%}
+            <span style="--i: {{ forloop.index0 }}">{{ word | escape }}</span>
+          {%- endif -%}
+          {%- unless forloop.last %} {% endunless -%}
+        {%- endfor -%}
+      </p>
+    </div>
+    {%- if section.settings.show_tiles -%}
+      <div class="lx-story__tiles" aria-hidden="true">
+        <div class="lx-tile lx-tile--sunset" style="--speed: 60"><p class="lx-tile__note">{{ section.settings.tile_1_note | escape }}</p><p class="lx-tile__name">{{ section.settings.tile_1 | escape }}</p></div>
+        <div class="lx-tile lx-tile--aurora" style="--speed: -90"><p class="lx-tile__note">{{ section.settings.tile_2_note | escape }}</p><p class="lx-tile__name">{{ section.settings.tile_2 | escape }}</p></div>
+        <div class="lx-tile lx-tile--galaxy" style="--speed: 120"><p class="lx-tile__note">{{ section.settings.tile_3_note | escape }}</p><p class="lx-tile__name">{{ section.settings.tile_3 | escape }}</p></div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Scroll story",
+  "class": "scroll-story-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "02 — Why light changes everything" },
+    { "type": "textarea", "id": "text", "label": "Story", "info": "Words light up as visitors scroll. Wrap a word in *stars* to make it an italic accent.", "default": "Most rooms are lit like offices: one bright light, straight down, the same every night. Ledopia is light you *compose.* A sunset on the wall, an aurora across the ceiling, a moon on the desk. Same room. A completely different *feeling.*" },
+    {
+      "type": "select",
+      "id": "ambient",
+      "label": "Ambient light",
+      "options": [
+        { "value": "sunset", "label": "Sunset" },
+        { "value": "aurora", "label": "Aurora" },
+        { "value": "galaxy", "label": "Galaxy" },
+        { "value": "moon", "label": "Moonlight" },
+        { "value": "neon", "label": "Neon" }
+      ],
+      "default": "aurora"
+    },
+    { "type": "checkbox", "id": "show_tiles", "label": "Show light tiles", "default": true },
+    { "type": "text", "id": "tile_1", "label": "Tile 1", "default": "Sunset" },
+    { "type": "text", "id": "tile_1_note", "label": "Tile 1 note", "default": "Warm" },
+    { "type": "text", "id": "tile_2", "label": "Tile 2", "default": "Aurora" },
+    { "type": "text", "id": "tile_2_note", "label": "Tile 2 note", "default": "Moving" },
+    { "type": "text", "id": "tile_3", "label": "Tile 3", "default": "Nebula" },
+    { "type": "text", "id": "tile_3_note", "label": "Tile 3 note", "default": "Deep" }
+  ],
+  "presets": [{ "name": "Scroll story" }]
+}
+{% endschema %}

@@ -1,0 +1,142 @@
+{%- comment -%}
+  Ledopia product card.
+  - Every photo sits on the same dark 4:5 stage, color-graded the same way and
+    lit from below in the product's mood color, so mixed supplier photos still
+    look like one collection. A product metafield custom.card_image (file) can
+    replace the first photo with a consistent styled shot.
+  - Clean name and label come from snippets/display-name.
+  - Pre-launch: "Coming soon" status and an anonymous "I'm interested" heart.
+    Live store: price and the original quick add.
+
+  Accepts:
+  - product {Object} (blank renders a placeholder card)
+  - index {Number}
+  - section_id {String}
+  - sizes {String}
+  - heading_tag {String} (default h3)
+  - featured {Boolean}: larger feature card
+{%- endcomment -%}
+{%- liquid
+  assign heading_tag = heading_tag | default: 'h3'
+  assign image_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign show_alt = false
+  if settings.card_show_secondary_image and product.media.size > 1
+    assign show_alt = true
+  endif
+  assign card_name = 'products.product.placeholder_title' | t
+  assign card_label = 'Lighting'
+  assign card_mood = 'sunset'
+  if product != blank
+    capture dn
+      render 'display-name', product: product
+    endcapture
+    assign dn = dn | split: '|'
+    assign card_name = dn[0] | strip
+    assign card_label = dn[1] | strip
+    assign card_mood = dn[2] | strip
+  endif
+  assign card_image = product.metafields.custom.card_image.value | default: product.featured_media
+-%}
+<article class="card lx-card{% if featured %} lx-card--feature{% endif %}" style="--c: var(--mood-{{ card_mood | default: 'sunset' }})">
+  <div class="lx-card__stage card__media">
+    {%- if card_image -%}
+      {%- capture img_class -%}lx-card__img{% if show_alt %} lx-card__img--has-alt{% endif %}{%- endcapture -%}
+      {{
+        card_image
+        | image_url: width: 1200
+        | image_tag:
+          loading: 'lazy',
+          widths: '360, 480, 640, 900, 1200',
+          sizes: image_sizes,
+          alt: card_name,
+          class: img_class
+      }}
+      {%- if show_alt -%}
+        {{
+          product.media[1]
+          | image_url: width: 1200
+          | image_tag:
+            loading: 'lazy',
+            widths: '360, 480, 640, 900, 1200',
+            sizes: image_sizes,
+            alt: '',
+            class: 'lx-card__img lx-card__img--alt'
+        }}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign placeholder_number = index | default: 0 | modulo: 4 | plus: 1 -%}
+      {%- assign placeholder_name = 'product-' | append: placeholder_number -%}
+      {{ placeholder_name | placeholder_svg_tag: 'placeholder lx-card__img' }}
+    {%- endif -%}
+    <span class="lx-card__grade" aria-hidden="true"></span>
+    <span class="lx-card__shine" aria-hidden="true"></span>
+
+    <div class="card__badges">
+      {%- if settings.store_mode == 'prelaunch' -%}
+        {%- if product != blank -%}
+          <span class="badge badge--soon"><span class="status-dot" aria-hidden="true"></span>{{ settings.prelaunch_badge | escape }}</span>
+        {%- endif -%}
+      {%- elsif product != blank and product.available == false -%}
+        <span class="badge badge--sold-out">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif product.compare_at_price > product.price -%}
+        <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+      {%- endif -%}
+      {%- render 'ai-label', product: product, context: 'card' -%}
+    </div>
+  </div>
+
+  <div class="lx-card__meta">
+    <p class="lx-card__label">{{ card_label | escape }}</p>
+    <{{ heading_tag }} class="lx-card__title card__title">
+      {%- if product != blank -%}
+        <a href="{{ product.url }}" class="card__link">{{ card_name | escape }}</a>
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}" class="card__link">{{ card_name | escape }}</a>
+      {%- endif -%}
+    </{{ heading_tag }}>
+    {%- if product != blank -%}
+      {% render 'price', product: product %}
+    {%- else -%}
+      {%- unless settings.store_mode == 'prelaunch' -%}
+        <div class="price"><span class="price__current">{{ 2999 | money }}</span></div>
+      {%- endunless -%}
+    {%- endif -%}
+  </div>
+
+  {%- if settings.store_mode == 'prelaunch' and product != blank -%}
+    <button
+      type="button"
+      class="lx-card__heart"
+      data-card-interest
+      data-product="{{ product.handle | escape }}"
+      data-done-label="{{ settings.prelaunch_interest_done | escape }}: {{ card_name | escape }}"
+      aria-pressed="false"
+      aria-label="{{ settings.prelaunch_interest_label | escape }}: {{ card_name | escape }}"
+    >
+      {%- render 'icon', icon: 'heart', class: 'icon--small' -%}
+    </button>
+  {%- endif -%}
+
+  {%- if settings.card_show_quick_add and product != blank and product.available and settings.store_mode != 'prelaunch' -%}
+    <div class="card__actions">
+      {%- if product.variants.size == 1 -%}
+        {%- assign form_id = 'QuickAdd-' | append: section_id | append: '-' | append: product.id -%}
+        <product-form>
+          {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'quick-add-form' -%}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <div class="form-error" data-form-error role="alert" hidden></div>
+            <button type="submit" name="add" class="btn btn--small btn--secondary btn--full">
+              {{- 'products.product.add_to_cart' | t -}}
+              <span class="sr-only">: {{ card_name | escape }}</span>
+            </button>
+          {%- endform -%}
+        </product-form>
+      {%- else -%}
+        <a href="{{ product.url }}" class="btn btn--small btn--secondary btn--full">
+          {{- 'products.product.choose_options' | t -}}
+          <span class="sr-only">: {{ card_name | escape }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</article>

@@ -9,7 +9,7 @@ import json
 import os
 import sys
 
-THEME = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'shopify-theme')
+THEME = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'shopify-theme')
 problems = []
 schemas = {}
 for path in glob.glob(os.path.join(THEME, 'sections', '*.liquid')):

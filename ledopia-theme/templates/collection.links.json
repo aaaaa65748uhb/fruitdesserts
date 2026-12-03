@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "tiktok-links",
+      "settings": {
+        "eyebrow": "Owner tool · Not shown in the menu",
+        "heading": "TikTok links",
+        "text": "Every link already has tracking tags. Set the video number, then copy the link of the product you show in that video.",
+        "campaign": "prelaunch"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

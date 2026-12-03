@@ -1,0 +1,72 @@
+{%- comment -%}
+  Prints "Clean name|Label|mood" for a product. Capture it and split on "|".
+  Order: product metafield custom.display_name → Theme settings → Product names
+  (first line whose phrase appears in the title) → the start of the title.
+  Moods: sunset, aurora, galaxy, moon, neon.
+
+  Usage:
+    {%- capture dn -%}{% render 'display-name', product: product %}{%- endcapture -%}
+    {%- assign dn = dn | split: '|' -%}  → dn[0] name, dn[1] label, dn[2] mood
+{%- endcomment -%}
+{%- liquid
+  assign dn_name = product.metafields.custom.display_name.value | default: ''
+  assign dn_label = ''
+  assign dn_mood = ''
+  assign title_down = product.title | downcase
+
+  assign name_lines = settings.product_names | newline_to_br | split: '<br />'
+  for line in name_lines
+    assign line_parts = line | split: '='
+    if line_parts.size < 2
+      continue
+    endif
+    assign phrase = line_parts[0] | strip | downcase
+    if phrase != blank and title_down contains phrase
+      assign line_values = line_parts[1] | split: '|'
+      if dn_name == blank
+        assign dn_name = line_values[0] | strip
+      endif
+      assign dn_label = line_values[1] | strip
+      assign dn_mood = line_values[2] | strip | downcase
+      break
+    endif
+  endfor
+
+  if dn_name == blank
+    assign short_title = product.title | split: ',' | first | split: ' - ' | first | split: ' with ' | first | split: ' With ' | first
+    assign title_words = short_title | split: ' '
+    for word in title_words limit: 4
+      assign dn_name = dn_name | append: word | append: ' '
+    endfor
+    assign dn_name = dn_name | strip
+  endif
+
+  if dn_label == blank
+    if product.tags contains 'Projectors'
+      assign dn_label = 'Projector'
+    elsif product.tags contains 'Lamps'
+      assign dn_label = 'Lamp'
+    elsif product.tags contains 'Gaming'
+      assign dn_label = 'Desk & gaming'
+    elsif product.tags contains 'Holiday'
+      assign dn_label = 'Seasonal'
+    else
+      assign dn_label = product.type | default: 'Lighting'
+    endif
+  endif
+
+  unless 'sunset,aurora,galaxy,moon,neon' contains dn_mood and dn_mood != blank
+    if title_down contains 'sunset' or title_down contains 'halloween'
+      assign dn_mood = 'sunset'
+    elsif title_down contains 'aurora' or title_down contains 'northern' or title_down contains 'ocean'
+      assign dn_mood = 'aurora'
+    elsif title_down contains 'galaxy' or title_down contains 'star' or title_down contains 'astronaut' or title_down contains 'snow'
+      assign dn_mood = 'galaxy'
+    elsif title_down contains 'moon' or title_down contains 'fairy' or title_down contains 'warm'
+      assign dn_mood = 'moon'
+    else
+      assign dn_mood = 'neon'
+    endif
+  endunless
+-%}
+{{- dn_name | replace: '|', ' ' -}}|{{- dn_label | replace: '|', ' ' -}}|{{- dn_mood -}}

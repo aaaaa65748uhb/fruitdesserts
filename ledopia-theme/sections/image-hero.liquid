@@ -1,0 +1,207 @@
+{%- comment -%}
+  Full-width photo hero with the headline and buttons over a legibility gradient.
+{%- endcomment -%}
+{%- liquid
+  assign image = section.settings.image
+  assign heading_id = 'HeroHeading-' | append: section.id
+  assign heading_tag = section.settings.heading_tag | default: 'h1'
+  assign primary_label = section.settings.button_label
+  assign primary_link = section.settings.button_link | default: routes.all_products_collection_url
+  assign secondary_label = section.settings.secondary_label
+  assign secondary_link = section.settings.secondary_link | default: routes.collections_url
+  if settings.store_mode == 'prelaunch'
+    if section.settings.prelaunch_button_label != blank
+      assign primary_label = section.settings.prelaunch_button_label
+    endif
+    if section.settings.prelaunch_secondary_label != blank
+      assign secondary_label = section.settings.prelaunch_secondary_label
+      assign secondary_link = section.settings.prelaunch_secondary_link | default: '#prelaunch'
+    endif
+  endif
+  if image != blank
+    assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+  endif
+-%}
+<section class="hero hero--{{ section.settings.height }} hero--{{ section.settings.content_position }}{% if image == blank %} hero--no-image{% endif %}" aria-labelledby="{{ heading_id }}">
+  <div class="hero__media">
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 3000
+        | image_tag:
+          loading: 'eager',
+          fetchpriority: 'high',
+          widths: '750, 1100, 1500, 2000, 2600, 3000',
+          sizes: '100vw',
+          class: 'hero__img',
+          style: focal_style
+      }}
+    {%- elsif request.design_mode -%}
+      <p class="editor-hint">Choose a photo in the Image hero section settings (left sidebar). Visitors don't see this message.</p>
+    {%- endif -%}
+  </div>
+  <div class="hero__overlay" style="--overlay: {{ section.settings.overlay | divided_by: 100.0 }}" aria-hidden="true"></div>
+
+  <div class="page-width hero__content">
+    <div class="hero__copy">
+      {%- if settings.store_mode == 'prelaunch' and section.settings.prelaunch_eyebrow != blank -%}
+        <p class="hero__eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ section.settings.prelaunch_eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <{{ heading_tag }} class="display hero__heading" id="{{ heading_id }}">
+          {%- if section.settings.heading contains '<' -%}
+            {{ section.settings.heading }}
+          {%- else -%}
+            {%- assign heading_words = section.settings.heading | split: ' ' -%}
+            {%- for word in heading_words -%}
+              <span class="word"><span class="word__inner" style="--w: {{ forloop.index0 }}">{{ word }}</span></span>{% unless forloop.last %} {% endunless %}
+            {%- endfor -%}
+          {%- endif -%}
+        </{{ heading_tag }}>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="lead hero__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+      {%- if primary_label != blank or secondary_label != blank -%}
+        <div class="hero__actions">
+          {%- if primary_label != blank -%}
+            <a href="{{ primary_link }}" class="btn btn--large">
+              {{- primary_label | escape -}}
+            </a>
+          {%- endif -%}
+          {%- if secondary_label != blank -%}
+            <a href="{{ secondary_link }}" class="btn btn--large btn--secondary hero__secondary">
+              {{- secondary_label | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image hero",
+  "class": "image-hero-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "A wide lifestyle photo of a lit room works best. Minimum 2000px wide. Set the focal point in the image picker to keep the subject in view on phones."
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Darken image",
+      "info": "Keeps the text readable over bright photos.",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 45
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Text position",
+      "options": [
+        { "value": "bottom-left", "label": "Bottom left" },
+        { "value": "center-left", "label": "Middle left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "bottom-left"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Light that sets the mood"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Projectors, lamps and LED strips for bedrooms, gaming setups and living rooms."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop all lighting"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Second button label",
+      "default": "Shop by category"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Second button link"
+    },
+    {
+      "type": "header",
+      "content": "During pre-launch"
+    },
+    {
+      "type": "text",
+      "id": "prelaunch_eyebrow",
+      "label": "Label above the heading",
+      "default": "Pre-launch preview · Not for sale yet"
+    },
+    {
+      "type": "text",
+      "id": "prelaunch_button_label",
+      "label": "Button label",
+      "default": "Explore the lights"
+    },
+    {
+      "type": "text",
+      "id": "prelaunch_secondary_label",
+      "label": "Second button label",
+      "default": "How the preview works"
+    },
+    {
+      "type": "text",
+      "id": "prelaunch_secondary_link",
+      "label": "Second button link",
+      "info": "Leave empty to jump to the pre-launch notice on the home page.",
+      "default": "#prelaunch"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image hero"
+    }
+  ]
+}
+{% endschema %}

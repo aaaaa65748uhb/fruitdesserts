@@ -1,0 +1,55 @@
+{%- comment -%}
+  Address book. Country/province dropdowns use Shopify's CountryProvinceSelector.
+{%- endcomment -%}
+<script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+<section class="page-width section-pad">
+  <div class="page-head">
+    <p><a href="{{ routes.account_url }}">← {{ 'customer.account.return' | t }}</a></p>
+    <h1 class="display">{{ 'customer.addresses.title' | t }}</h1>
+  </div>
+
+  {%- paginate customer.addresses by 10 -%}
+    <div class="cart-page__grid">
+      <div>
+        <ul role="list" class="stack" style="--stack: 1.5rem">
+          {%- for address in customer.addresses -%}
+            <li class="cart-summary">
+              {%- if address == customer.default_address -%}
+                <p class="badge badge--sale">{{ 'customer.addresses.default' | t }}</p>
+              {%- endif -%}
+              <div>{{ address | format_address }}</div>
+              <details>
+                <summary class="link-btn">{{ 'customer.addresses.edit' | t }}</summary>
+                {% render 'address-form', address: address, form_id: address.id %}
+              </details>
+              {%- form 'customer_address', address, class: 'address-delete' -%}
+                <input type="hidden" name="_method" value="delete">
+                <button type="submit" class="link-btn" data-confirm="{{ 'customer.addresses.delete_confirm' | t }}">{{ 'customer.addresses.delete' | t }}</button>
+              {%- endform -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      </div>
+      <aside class="cart-summary">
+        <h2 class="h3">{{ 'customer.addresses.add_new' | t }}</h2>
+        {% render 'address-form', address: customer.new_address, form_id: 'new' %}
+      </aside>
+    </div>
+  {%- endpaginate -%}
+</section>
+<script>
+  document.addEventListener('submit', function (event) {
+    var button = event.submitter;
+    if (button && button.dataset.confirm && !window.confirm(button.dataset.confirm)) event.preventDefault();
+  });
+  window.addEventListener('DOMContentLoaded', function () {
+    if (!window.Shopify || !Shopify.CountryProvinceSelector) return;
+    document.querySelectorAll('[data-address-country]').forEach(function (select) {
+      var id = select.dataset.formId;
+      new Shopify.CountryProvinceSelector('AddressCountry-' + id, 'AddressProvince-' + id, {
+        hideElement: 'AddressProvinceWrap-' + id
+      });
+    });
+  });
+</script>

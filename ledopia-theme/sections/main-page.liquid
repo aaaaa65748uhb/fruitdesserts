@@ -1,0 +1,14 @@
+<div class="page-width page-width--narrow page-head">
+  <h1 class="display">{{ page.title | escape }}</h1>
+</div>
+<section class="page-width page-width--narrow section-pad--tight">
+  <div class="rte lead">{{ page.content }}</div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "class": "main-page-section",
+  "settings": []
+}
+{% endschema %}

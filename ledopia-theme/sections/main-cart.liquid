@@ -1,0 +1,92 @@
+{%- if settings.store_mode == 'prelaunch' -%}
+<section class="cart-page cart-page--closed section-pad">
+  <div class="page-width prelaunch-closed">
+    <p class="hero__eyebrow"><span class="status-dot" aria-hidden="true"></span>{{ 'prelaunch.preview_title' | t }}</p>
+    <h1 class="display">{{ 'prelaunch.cart_title' | t }}</h1>
+    <p class="lead muted">{{ 'prelaunch.cart_text' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn btn--large">{{ 'prelaunch.cart_link' | t }}</a>
+  </div>
+</section>
+{%- else -%}
+<section class="cart-page section-pad--tight" data-cart-section="{{ section.id }}">
+  <div class="page-width" data-cart-render="{{ section.id }}">
+    <div class="page-head">
+      <h1 class="display">{{ 'cart.title' | t }}</h1>
+    </div>
+    <div class="form-error" data-cart-status role="alert" hidden></div>
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" id="CartPage-Form" class="cart-page__grid">
+        <div>
+          <h2 class="sr-only">{{ 'cart.items_label' | t }}</h2>
+          <ul class="cart-lines" role="list">
+            {%- for item in cart.items -%}
+              {% render 'cart-line', item: item, index: forloop.index, context: 'Cart' %}
+            {%- endfor -%}
+          </ul>
+          <noscript>
+            <button type="submit" name="update" class="btn btn--secondary" style="margin-top: 1.5rem">{{ 'cart.update' | t }}</button>
+          </noscript>
+        </div>
+
+        <aside class="cart-summary" aria-label="{{ 'cart.summary' | t }}">
+          {% render 'free-shipping-bar' %}
+
+          {%- if section.settings.show_note -%}
+            <div class="field">
+              <label for="Cart-note" class="field-label">{{ 'cart.note.label' | t }}</label>
+              <textarea id="Cart-note" class="textarea" name="note" data-cart-note placeholder="{{ 'cart.note.placeholder' | t }}">{{ cart.note }}</textarea>
+            </div>
+          {%- endif -%}
+
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            <ul class="cart-discounts" role="list">
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <li class="cart-summary-row">
+                  <span>{{ discount.title | escape }}</span>
+                  <span>−{{ discount.total_allocated_amount | money }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          <div class="cart-summary-row">
+            <span class="cart-total">{{ 'cart.subtotal' | t }}</span>
+            <span class="cart-total">{{ cart.total_price | money_with_currency }}</span>
+          </div>
+          {% render 'cart-tax-note' %}
+
+          <button type="submit" name="checkout" class="btn btn--large btn--full">{{ 'cart.checkout' | t }}</button>
+
+          {%- if additional_checkout_buttons -%}
+            <div class="additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+        </aside>
+      </form>
+    {%- else -%}
+      <div class="empty-state">
+        <p class="h2">{{ 'cart.empty.title' | t }}</p>
+        <p class="muted">{{ 'cart.empty.text' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'cart.empty.button' | t }}</a>
+        {%- if shop.customer_accounts_enabled and customer == null -%}
+          <p>{{ 'cart.empty.login_html' | t: link: routes.account_login_url }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart",
+  "class": "main-cart-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "Enable order note",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

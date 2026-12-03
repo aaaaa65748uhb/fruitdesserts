@@ -1,0 +1,51 @@
+<section class="page-width section-pad">
+  <div class="page-head">
+    <h1 class="display">{{ 'customer.account.title' | t }}</h1>
+    <p><a href="{{ routes.account_logout_url }}">{{ 'customer.log_out' | t }}</a></p>
+  </div>
+  <div class="cart-page__grid">
+    <div>
+      <h2 class="h3">{{ 'customer.orders.title' | t }}</h2>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'customer.orders.order_number' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.date' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.payment_status' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.fulfillment_status' | t }}</th>
+                  <th scope="col">{{ 'customer.orders.total' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                    <td>{{ order.created_at | time_tag: format: 'date' }}</td>
+                    <td>{{ order.financial_status_label }}</td>
+                    <td>{{ order.fulfillment_status_label }}</td>
+                    <td>{{ order.total_net_amount | money_with_currency }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        {%- else -%}
+          <p class="muted">{{ 'customer.orders.none' | t }}</p>
+        {%- endif -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    </div>
+    <aside class="cart-summary">
+      <h2 class="h3">{{ 'customer.account.details' | t }}</h2>
+      {%- if customer.default_address -%}
+        <div>{{ customer.default_address | format_address }}</div>
+      {%- endif -%}
+      <a href="{{ routes.account_addresses_url }}" class="btn btn--secondary btn--full">
+        {{- 'customer.account.view_addresses' | t: count: customer.addresses_count -}}
+      </a>
+    </aside>
+  </div>
+</section>

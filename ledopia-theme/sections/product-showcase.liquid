@@ -1,0 +1,111 @@
+{%- comment -%}
+  Editorial product grid: the first product is a large feature card, the rest
+  follow in a staggered rhythm. Uses the same product cards as the store.
+{%- endcomment -%}
+{%- liquid
+  assign collection = section.settings.collection
+  assign heading_id = 'ShowcaseHeading-' | append: section.id
+  assign has_products = false
+  if collection != blank and collection.products_count > 0
+    assign has_products = true
+  endif
+-%}
+{%- if has_products or request.design_mode -%}
+  <section class="lx-section lx-showcase" aria-labelledby="{{ heading_id }}" data-ambient="{{ section.settings.ambient }}">
+    <div class="page-width">
+      <div class="lx-head lx-head--split">
+        {%- if section.settings.label != blank -%}
+          <p class="lx-label">{{ section.settings.label | escape }}</p>
+        {%- endif -%}
+        <h2 class="lx-title" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="lead">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+      <ul class="lx-showcase__grid" role="list">
+        {%- if section.settings.feature == 'tile' -%}
+          <li class="lx-showcase__item is-feature" data-reveal>
+            <a class="lx-feature-tile" href="{{ section.settings.tile_link | default: '#mood-room' }}">
+              <span class="lx-feature-tile__light" aria-hidden="true"></span>
+              <span class="lx-label">{{ section.settings.tile_label | escape }}</span>
+              <span class="lx-feature-tile__title">{{ section.settings.tile_heading }}</span>
+              <span class="lx-feature-tile__moods" aria-hidden="true">
+                <i style="--c: var(--mood-sunset)"></i><i style="--c: var(--mood-aurora)"></i><i style="--c: var(--mood-galaxy)"></i><i style="--c: var(--mood-moon)"></i><i style="--c: var(--mood-neon)"></i>
+              </span>
+              <span class="lx-link">{{ section.settings.tile_cta | escape }}{%- render 'icon', icon: 'arrow-right', class: 'icon--small' -%}</span>
+            </a>
+          </li>
+        {%- endif -%}
+        {%- if has_products -%}
+          {%- for product in collection.products limit: section.settings.products_to_show -%}
+            {%- liquid
+              assign is_feature = false
+              if forloop.first and section.settings.feature == 'product'
+                assign is_feature = true
+              endif
+            -%}
+            <li class="lx-showcase__item{% if is_feature %} is-feature{% endif %}" data-reveal style="--i: {{ forloop.index0 }}">
+              {% render 'product-card', product: product, index: forloop.index0, section_id: section.id, featured: is_feature, sizes: '(min-width: 990px) 25vw, 50vw' %}
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..5) -%}
+            <li class="lx-showcase__item">
+              {% render 'product-card', product: blank, index: forloop.index0, section_id: section.id %}
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+      {%- if section.settings.view_all_label != blank and collection != blank -%}
+        <div class="lx-showcase__more">
+          <a href="{{ collection.url }}" class="btn btn--large btn--secondary">{{ section.settings.view_all_label | escape }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product showcase",
+  "class": "product-showcase-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "03 — The collection" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Lights for <em>every</em> room" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Projectors, lamps and LED light, each chosen for the mood it creates." },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "label": "Products", "min": 3, "max": 16, "step": 1, "default": 9 },
+    {
+      "type": "select",
+      "id": "feature",
+      "label": "Large first tile",
+      "options": [
+        { "value": "tile", "label": "\"Shop by mood\" tile" },
+        { "value": "product", "label": "First product" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "tile",
+      "info": "Only feature a product whose first photo is a strong, dark lifestyle shot."
+    },
+    { "type": "text", "id": "tile_label", "label": "Tile label", "default": "Shop by mood" },
+    { "type": "inline_richtext", "id": "tile_heading", "label": "Tile heading", "default": "Find the light for <em>your</em> room" },
+    { "type": "text", "id": "tile_cta", "label": "Tile link label", "default": "Open the mood room" },
+    { "type": "text", "id": "tile_link", "label": "Tile link", "default": "#mood-room" },
+    { "type": "text", "id": "view_all_label", "label": "Button label", "default": "View all lights" },
+    {
+      "type": "select",
+      "id": "ambient",
+      "label": "Ambient light",
+      "options": [
+        { "value": "sunset", "label": "Sunset" },
+        { "value": "aurora", "label": "Aurora" },
+        { "value": "galaxy", "label": "Galaxy" },
+        { "value": "moon", "label": "Moonlight" },
+        { "value": "neon", "label": "Neon" }
+      ],
+      "default": "galaxy"
+    }
+  ],
+  "presets": [{ "name": "Product showcase" }]
+}
+{% endschema %}

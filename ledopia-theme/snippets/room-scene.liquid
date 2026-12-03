@@ -1,0 +1,96 @@
+{%- comment -%}
+  Illustrated bedroom lit by a lighting mood. Drawn in SVG and lit with CSS
+  layers, so it is sharp at any size and needs no photos.
+
+  Accepts:
+  - mood {String}: sunset, aurora, galaxy, moon, neon, off or overhead
+  - label {String}: accessible description (optional)
+
+  Light layers are positioned in % of the 16:10 stage, matching the SVG viewBox
+  (1600 × 1000). On narrow screens the stage keeps its ratio and is cropped.
+{%- endcomment -%}
+{%- assign room_mood = mood | default: 'sunset' -%}
+<div class="room__stage" data-mood="{{ room_mood }}" data-room-stage>
+  <svg class="room__svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="roomBack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1b1b22"/>
+        <stop offset="1" stop-color="#121217"/>
+      </linearGradient>
+      <linearGradient id="roomFloor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#141419"/>
+        <stop offset="1" stop-color="#08080b"/>
+      </linearGradient>
+      <linearGradient id="roomSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#18223a"/>
+        <stop offset="1" stop-color="#0c1220"/>
+      </linearGradient>
+      <linearGradient id="roomDuvet" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#34343e"/>
+        <stop offset="1" stop-color="#26262e"/>
+      </linearGradient>
+    </defs>
+    <!-- Shell -->
+    <polygon points="0,0 1600,0 1300,140 300,140" fill="#0e0e12"/>
+    <rect x="300" y="140" width="1000" height="580" fill="url(#roomBack)"/>
+    <polygon points="0,0 300,140 300,720 0,1000" fill="#101015"/>
+    <polygon points="1600,0 1300,140 1300,720 1600,1000" fill="#121217"/>
+    <polygon points="0,1000 1600,1000 1300,720 300,720" fill="url(#roomFloor)"/>
+    <!-- Skirting -->
+    <rect x="300" y="708" width="1000" height="12" fill="#1f1f26"/>
+    <!-- Ceiling light -->
+    <rect x="796" y="0" width="8" height="58" fill="#1d1d24"/>
+    <ellipse cx="800" cy="66" rx="62" ry="12" fill="#26262e"/>
+    <!-- Window on the left wall -->
+    <polygon points="70,250 232,292 232,560 70,622" fill="#1d1d24"/>
+    <polygon points="84,268 220,303 220,552 84,604" fill="url(#roomSky)"/>
+    <line x1="152" y1="285" x2="152" y2="580" stroke="#1d1d24" stroke-width="7"/>
+    <circle cx="118" cy="340" r="13" fill="#2a3552"/>
+    <!-- Shelf -->
+    <rect x="350" y="330" width="260" height="11" fill="#24242c"/>
+    <rect x="372" y="282" width="16" height="48" fill="#2b2b34"/>
+    <rect x="392" y="290" width="13" height="40" fill="#25252d"/>
+    <rect x="408" y="278" width="18" height="52" fill="#30303a"/>
+    <path d="M540 330 q-14 -46 10 -60 q24 14 10 60 z" fill="#2a2a33"/>
+    <!-- Desk -->
+    <polygon points="340,560 664,560 690,614 314,614" fill="#2a2a32"/>
+    <rect x="314" y="614" width="376" height="16" fill="#1c1c23"/>
+    <rect x="330" y="630" width="12" height="148" fill="#1a1a20"/>
+    <rect x="662" y="630" width="12" height="148" fill="#1a1a20"/>
+    <!-- Monitor -->
+    <rect x="404" y="414" width="192" height="126" rx="6" fill="#1c1c22"/>
+    <rect x="412" y="422" width="176" height="110" rx="2" fill="#0b0b0e"/>
+    <rect x="492" y="540" width="16" height="22" fill="#1c1c22"/>
+    <rect x="468" y="558" width="64" height="7" rx="3" fill="#24242b"/>
+    <!-- Moon lamp -->
+    <circle cx="622" cy="528" r="26" fill="#2c2c34"/>
+    <rect x="612" y="552" width="20" height="10" rx="2" fill="#1f1f26"/>
+    <!-- Bed -->
+    <rect x="760" y="462" width="480" height="186" rx="22" fill="#24242c"/>
+    <polygon points="742,640 1258,640 1360,800 640,800" fill="#2e2e37"/>
+    <polygon points="640,800 1360,800 1360,866 640,866" fill="#1e1e25"/>
+    <rect x="796" y="596" width="176" height="62" rx="24" fill="#3a3a44"/>
+    <rect x="1028" y="596" width="176" height="62" rx="24" fill="#3a3a44"/>
+    <polygon points="704,694 1296,694 1360,800 640,800" fill="url(#roomDuvet)"/>
+    <path d="M704 694 q296 26 592 0" fill="none" stroke="#40404a" stroke-width="5"/>
+    <!-- Rug -->
+    <polygon points="470,890 1130,890 1250,1000 350,1000" fill="#121217"/>
+    <!-- Plant in the right corner -->
+    <polygon points="1392,770 1470,770 1458,860 1404,860" fill="#22222a"/>
+    <path d="M1430 772 C1400 700 1360 690 1340 640 C1390 660 1420 700 1432 760 Z" fill="#1b2420"/>
+    <path d="M1432 772 C1450 690 1490 660 1520 630 C1500 690 1470 720 1440 770 Z" fill="#18201c"/>
+    <path d="M1430 770 C1425 700 1430 640 1450 590 C1458 650 1448 710 1436 770 Z" fill="#1e2823"/>
+  </svg>
+
+  <div class="room__wash room__wash--a" aria-hidden="true"></div>
+  <div class="room__wash room__wash--b" aria-hidden="true"></div>
+
+  <div class="room__fx fx-overhead" aria-hidden="true"><span class="fx-overhead__lamp"></span></div>
+  <div class="room__fx fx-window" aria-hidden="true"></div>
+  <div class="room__fx fx-sunset" aria-hidden="true"><span class="fx-sunset__disc"></span></div>
+  <div class="room__fx fx-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="room__fx fx-galaxy" aria-hidden="true"><span class="fx-galaxy__stars"></span><span class="fx-galaxy__stars fx-galaxy__stars--far"></span></div>
+  <div class="room__fx fx-moon" aria-hidden="true"><span class="fx-moon__orb"></span></div>
+  <div class="room__fx fx-neon" aria-hidden="true"><span class="fx-neon__strip"></span><span class="fx-neon__screen"></span></div>
+  <div class="room__vignette" aria-hidden="true"></div>
+</div>

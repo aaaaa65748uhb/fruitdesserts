@@ -1,0 +1,27 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "Free shipping on orders over ₪199",
+        "tone": "ink"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_width": 130,
+        "menu": "main-menu",
+        "sticky": true,
+        "logo_type": "wordmark",
+        "hide_on_scroll": true
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

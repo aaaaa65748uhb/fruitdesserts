@@ -1,0 +1,80 @@
+{%- comment -%}
+  Before / after: drag (or use the arrow keys on) the divider to compare the
+  same room under a ceiling light and with Ledopia light. Uses the illustrated
+  room by default; upload two photos to compare real rooms instead.
+{%- endcomment -%}
+{%- assign heading_id = 'CompareHeading-' | append: section.id -%}
+<section class="lx-section lx-compare" aria-labelledby="{{ heading_id }}" data-ambient="{{ section.settings.after_mood }}">
+  <div class="page-width">
+    <div class="lx-head lx-head--split">
+      {%- if section.settings.label != blank -%}
+        <p class="lx-label">{{ section.settings.label | escape }}</p>
+      {%- endif -%}
+      <h2 class="lx-title" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="lead">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    <before-after class="lx-compare__frame" data-anim-pause>
+      <div class="lx-compare__layer lx-compare__layer--before">
+        {%- if section.settings.before_image != blank -%}
+          {{ section.settings.before_image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '800, 1200, 1600, 2000', sizes: '100vw', alt: section.settings.before_label }}
+        {%- else -%}
+          {%- render 'room-scene', mood: 'overhead' -%}
+        {%- endif -%}
+      </div>
+      <div class="lx-compare__layer lx-compare__layer--after">
+        {%- if section.settings.after_image != blank -%}
+          {{ section.settings.after_image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '800, 1200, 1600, 2000', sizes: '100vw', alt: section.settings.after_label }}
+        {%- else -%}
+          {%- render 'room-scene', mood: section.settings.after_mood -%}
+        {%- endif -%}
+      </div>
+      <span class="lx-compare__tag lx-compare__tag--before">{{ section.settings.before_label | escape }}</span>
+      <span class="lx-compare__tag lx-compare__tag--after">{{ section.settings.after_label | escape }}</span>
+      <input
+        type="range"
+        class="lx-compare__range"
+        min="0"
+        max="100"
+        step="0.5"
+        value="50"
+        aria-label="{{ section.settings.slider_label | escape }}"
+      >
+      <span class="lx-compare__handle" aria-hidden="true"><span>&lsaquo; &rsaquo;</span></span>
+    </before-after>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Before / after",
+  "class": "before-after-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "04 — Before / after" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Same room. <em>Different night.</em>" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Drag the line. On the left, the usual ceiling light. On the right, the same bedroom lit by Ledopia." },
+    {
+      "type": "select",
+      "id": "after_mood",
+      "label": "After: light",
+      "options": [
+        { "value": "sunset", "label": "Sunset" },
+        { "value": "aurora", "label": "Aurora" },
+        { "value": "galaxy", "label": "Galaxy" },
+        { "value": "moon", "label": "Moonlight" },
+        { "value": "neon", "label": "Neon" }
+      ],
+      "default": "sunset"
+    },
+    { "type": "text", "id": "before_label", "label": "Before label", "default": "Before · Ceiling light" },
+    { "type": "text", "id": "after_label", "label": "After label", "default": "After · Sunset lamp" },
+    { "type": "text", "id": "slider_label", "label": "Slider name for screen readers", "default": "Compare the room before and after" },
+    { "type": "header", "content": "Use your own photos (optional)" },
+    { "type": "image_picker", "id": "before_image", "label": "Before photo" },
+    { "type": "image_picker", "id": "after_image", "label": "After photo", "info": "Take both photos from the same spot." }
+  ],
+  "presets": [{ "name": "Before / after" }]
+}
+{% endschema %}

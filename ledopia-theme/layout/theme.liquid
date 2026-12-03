@@ -1,0 +1,146 @@
+<!doctype html>
+{%- liquid
+  assign motion_classes = ''
+  if settings.animations_reveal
+    assign motion_classes = motion_classes | append: ' anim-reveal'
+  endif
+  if settings.animations_hero
+    assign motion_classes = motion_classes | append: ' anim-hero'
+  endif
+  assign is_prelaunch = false
+  if settings.store_mode == 'prelaunch'
+    assign is_prelaunch = true
+    assign motion_classes = motion_classes | append: ' prelaunch'
+  endif
+-%}
+<html class="no-js{{ motion_classes }}" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_background }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {%- unless settings.type_heading_font.system? and settings.type_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'ledopia-icon.svg' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="32x32" href="{{ 'ledopia-icon-32.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'ledopia-icon-180.png' | asset_url }}">
+    {%- endif -%}
+
+    {%- if current_tags -%}{%- assign meta_tags = current_tags | join: ', ' -%}{%- endif -%}
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ 'general.meta.tagged' | t: tags: meta_tags }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    {%- if template.suffix == 'links' -%}
+      <meta name="robots" content="noindex, nofollow">
+    {%- endif -%}
+
+    {% render 'meta-tags' %}
+    {% render 'theme-styles' %}
+
+    {{ 'instrument-serif-400.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'instrument-serif-400-italic.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ 'ledopia.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'ledopia.js' | asset_url }}" defer="defer"></script>
+
+    {{ content_for_header }}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      {%- if settings.animations_hero %}
+        try {
+          if (!sessionStorage.getItem('logo-intro')) {
+            document.documentElement.classList.add('logo-intro');
+            sessionStorage.setItem('logo-intro', '1');
+          }
+        } catch (error) {}
+      {%- endif %}
+    </script>
+    {%- if settings.animations_page_transitions %}
+      <style>
+        @media (prefers-reduced-motion: no-preference) {
+          @view-transition { navigation: auto; }
+        }
+      </style>
+    {%- endif %}
+  </head>
+
+  <body class="template-{{ template.name | handle }}{% if is_prelaunch %} is-prelaunch{% endif %}">
+    {%- if settings.ambient_light -%}
+      <div class="lx-ambient" aria-hidden="true"></div>
+    {%- endif -%}
+    {%- if settings.cursor_light -%}
+      <div class="lx-cursor" aria-hidden="true"></div>
+    {%- endif -%}
+    {%- if settings.animations_scroll_progress -%}
+      <div class="scroll-progress" aria-hidden="true"></div>
+    {%- endif -%}
+    <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- unless is_prelaunch -%}
+      {% section 'cart-drawer' %}
+    {%- endunless -%}
+
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      window.theme = {
+        cartType: {{ settings.cart_type | json }},
+        prelaunch: {{ is_prelaunch }},
+        analytics: {
+          provider: {{ settings.analytics_provider | json }},
+          umamiId: {{ settings.analytics_umami_id | strip | json }},
+          umamiSrc: {{ settings.analytics_umami_src | strip | json }},
+          plausibleDomain: {{ settings.analytics_plausible_domain | strip | json }},
+          plausibleSrc: {{ settings.analytics_plausible_src | strip | json }}
+        },
+        template: {{ template.name | json }},
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }},
+          cartUpdate: {{ routes.cart_update_url | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }}
+        },
+        strings: {
+          addedToCart: {{ 'accessibility.added_to_cart' | t | json }},
+          cartUpdated: {{ 'accessibility.cart_updated' | t | json }},
+          cartError: {{ 'cart.error' | t | json }},
+          addToCart: {{ 'products.product.add_to_cart' | t | json }},
+          soldOut: {{ 'products.product.sold_out' | t | json }},
+          unavailable: {{ 'products.product.unavailable' | t | json }},
+          variantUpdated: {{ 'accessibility.variant_updated' | t | json }},
+          resultsUpdated: {{ 'accessibility.results_updated' | t | json }},
+          interestDone: {{ settings.prelaunch_interest_done | json }},
+          analyticsOff: {{ 'prelaunch.analytics_off' | t | json }},
+          analyticsOn: {{ 'prelaunch.analytics_on' | t | json }}
+        }
+      };
+    </script>
+  </body>
+</html>

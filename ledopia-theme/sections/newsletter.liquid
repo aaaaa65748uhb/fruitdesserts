@@ -1,0 +1,80 @@
+{%- comment -%} During pre-launch this only shows when Theme settings → Pre-launch mode → Show email sign-up forms is on. {%- endcomment -%}
+{%- if settings.store_mode != 'prelaunch' or settings.prelaunch_waitlist -%}
+{%- liquid
+  assign heading_id = 'NewsletterHeading-' | append: section.id
+  assign form_id = 'Newsletter-' | append: section.id
+-%}
+<section class="section-pad newsletter tone-{{ section.settings.tone }} band" aria-labelledby="{{ heading_id }}">
+  <div class="page-width newsletter__inner" data-reveal>
+    <div>
+      <h2 class="h1" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="rte lead">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+    {%- form 'customer', id: form_id -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="form-message form-message--success" role="status">{{ 'newsletter.success' | t }}</p>
+      {%- else -%}
+        {%- if form.errors -%}
+          <p class="form-error" id="{{ form_id }}-error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+        <div class="inline-form">
+          <label for="{{ form_id }}-email" class="sr-only">{{ 'newsletter.label' | t }}</label>
+          <input
+            type="email"
+            id="{{ form_id }}-email"
+            name="contact[email]"
+            class="input"
+            autocomplete="email"
+            required
+            placeholder="{{ 'newsletter.placeholder' | t }}"
+            {% if form.errors %}aria-invalid="true" aria-describedby="{{ form_id }}-error"{% endif %}
+          >
+          <button type="submit" class="btn{% if section.settings.tone == 'ink' or section.settings.tone == 'razz' %} btn--on-dark{% endif %}">{{ 'newsletter.button' | t }}</button>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Email signup",
+  "class": "newsletter-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join our newsletter"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Hear about new products and offers first. Unsubscribe anytime.</p>"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Color",
+      "options": [
+        { "value": "cherry", "label": "Cherry" },
+        { "value": "razz", "label": "Blue raspberry" },
+        { "value": "apple", "label": "Sour apple" },
+        { "value": "mango", "label": "Mango" },
+        { "value": "ink", "label": "Ink" }
+      ],
+      "default": "ink"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Email signup"
+    }
+  ]
+}
+{% endschema %}

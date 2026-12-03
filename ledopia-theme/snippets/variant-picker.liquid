@@ -1,0 +1,50 @@
+{%- comment -%}
+  Variant picker: one fieldset of pill radios per option.
+  - product, section_id, block
+{%- endcomment -%}
+{%- unless product.has_only_default_variant -%}
+  <variant-picker
+    class="variant-picker"
+    data-section="{{ section_id }}"
+    data-url="{{ product.url }}"
+    data-update-url="true"
+    {{ block.shopify_attributes }}
+  >
+    <div id="picker-{{ section_id }}">
+      {%- for option in product.options_with_values -%}
+        {%- assign option_index = forloop.index0 -%}
+        <fieldset class="option">
+          <legend class="field-label">
+            {{- option.name | escape -}}
+            <span class="option__selected" data-selected-value>: {{ option.selected_value | escape }}</span>
+          </legend>
+          <div class="option__values">
+            {%- for value in option.values -%}
+              {%- assign input_id = 'Option-' | append: section_id | append: '-' | append: option_index | append: '-' | append: forloop.index0 -%}
+              <input
+                type="radio"
+                class="option__input sr-only"
+                id="{{ input_id }}"
+                name="option-{{ option.position }}-{{ section_id }}"
+                value="{{ value | escape }}"
+                {% if value.selected %}checked{% endif %}
+              >
+              <label for="{{ input_id }}" class="pill{% unless value.available %} pill--unavailable{% endunless %}">
+                {%- if value.swatch.color -%}
+                  <span class="pill__swatch" style="--swatch: {{ value.swatch.color }}"></span>
+                {%- endif -%}
+                {{- value | escape -}}
+                {%- unless value.available -%}
+                  <span class="sr-only">, {{ 'products.product.value_unavailable' | t }}</span>
+                {%- endunless -%}
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endfor -%}
+    </div>
+    <script type="application/json" data-variants>
+      {{ product.variants | json }}
+    </script>
+  </variant-picker>
+{%- endunless -%}

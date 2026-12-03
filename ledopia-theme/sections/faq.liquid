@@ -1,0 +1,93 @@
+{%- assign heading_id = 'FaqHeading-' | append: section.id -%}
+<section class="section-pad faq" aria-labelledby="{{ heading_id }}">
+  <div class="page-width faq__inner">
+    <div class="faq__head" data-reveal>
+      <h2 class="h1" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="rte lead muted">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          if block.settings.mode_visibility == 'live' and settings.store_mode == 'prelaunch'
+            continue
+          endif
+          if block.settings.mode_visibility == 'prelaunch' and settings.store_mode != 'prelaunch'
+            continue
+          endif
+        -%}
+        <details class="accordion" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <summary>
+            <span>{{ block.settings.question | escape }}</span>
+            {%- render 'icon', icon: 'plus' -%}
+          </summary>
+          <div class="accordion__body rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "class": "faq-section",
+  "max_blocks": 16,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Still curious? Message us and a real person will answer.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "select",
+          "id": "mode_visibility",
+          "label": "Show",
+          "options": [
+            { "value": "both", "label": "Always" },
+            { "value": "live", "label": "Only when the store is live" },
+            { "value": "prelaunch", "label": "Only during pre-launch" }
+          ],
+          "default": "both"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How long does shipping take?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>You'll see the estimated delivery date at checkout.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "question" },
+        { "type": "question" },
+        { "type": "question" }
+      ]
+    }
+  ]
+}
+{% endschema %}

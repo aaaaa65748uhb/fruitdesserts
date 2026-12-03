@@ -1,0 +1,78 @@
+{%- comment -%}
+  Page not found. Besides the message, it helps visitors who followed a wrong
+  or old link (for example from a TikTok video):
+  - <not-found-suggest> looks up the product whose name best matches the
+    address they typed and offers it, keeping any tracking tags (theme.js).
+  - A short row of products, so the visit doesn't end here.
+  The broken address is also counted as a "not_found" analytics event.
+{%- endcomment -%}
+<section class="section-pad">
+  <div class="page-width not-found">
+    <p class="glow-404" aria-hidden="true">404</p>
+    <div class="stack" style="--stack: 1.25rem">
+      <h1 class="h1">{{ 'templates.404.title' | t }}</h1>
+      <p class="lead muted">{{ 'templates.404.subtext' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn">
+        {%- if settings.store_mode == 'prelaunch' -%}
+          {{- 'prelaunch.cart_link' | t -}}
+        {%- else -%}
+          {{- 'templates.404.button' | t -}}
+        {%- endif -%}
+      </a>
+    </div>
+  </div>
+
+  <not-found-suggest class="page-width not-found__suggest" hidden>
+    <p class="label">{{ 'templates.404.suggest' | t }}</p>
+    <a class="not-found__match" href="{{ routes.all_products_collection_url }}" data-not-found-link>
+      <span class="not-found__match-media">
+        <img data-not-found-img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="160" height="160" hidden>
+      </span>
+      <span class="not-found__match-text">
+        <span class="h3" data-not-found-title></span>
+        <span class="not-found__match-cta">
+          {{- 'templates.404.view_product' | t -}}
+          {%- render 'icon', icon: 'arrow-right', class: 'icon--small' -%}
+        </span>
+      </span>
+    </a>
+  </not-found-suggest>
+</section>
+
+{%- if section.settings.show_products and collections.all.products.size > 0 -%}
+  <section class="section-pad--tight not-found__products" aria-labelledby="NotFoundProducts-{{ section.id }}">
+    <div class="page-width">
+      <div class="section-head">
+        <h2 class="h2" id="NotFoundProducts-{{ section.id }}">{{ section.settings.products_heading | escape }}</h2>
+      </div>
+      <ul class="grid" role="list" style="--cols-desktop: 4; --cols-mobile: 2">
+        {%- for product in collections.all.products limit: 4 -%}
+          <li data-reveal style="--i: {{ forloop.index0 }}">
+            {% render 'product-card', product: product, index: forloop.index0, section_id: section.id %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "404",
+  "class": "main-404-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_products",
+      "label": "Show products under the message",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "products_heading",
+      "label": "Products heading",
+      "default": "Lights you might like"
+    }
+  ]
+}
+{% endschema %}

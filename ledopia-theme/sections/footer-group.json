@@ -1,0 +1,53 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Join our newsletter",
+            "text": "<p>New products and offers. No spam.</p>"
+          }
+        },
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer"
+          }
+        },
+        "about": {
+          "type": "text",
+          "settings": {
+            "heading": "About",
+            "text": "<p>Projectors, lamps and LED lighting for bedrooms, gaming setups and living rooms.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "newsletter",
+        "shop",
+        "help",
+        "about"
+      ],
+      "settings": {
+        "show_wordmark": true,
+        "wordmark": "",
+        "show_payment_icons": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

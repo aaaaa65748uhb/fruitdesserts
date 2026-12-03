@@ -1,0 +1,115 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.products_to_show
+  assign heading_id = 'FeaturedHeading-' | append: section.id
+  assign has_products = false
+  if collection != blank and collection.products_count > 0
+    assign has_products = true
+  endif
+-%}
+{%- if has_products or request.design_mode -%}
+<section class="section-pad featured-collection" aria-labelledby="{{ heading_id }}">
+  <div class="page-width">
+    <div class="section-head" data-reveal>
+      <div class="section-head__text">
+        <h2 class="h2" id="{{ heading_id }}">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="lead muted">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.show_view_all and collection != blank -%}
+        <a href="{{ collection.url }}" class="btn btn--secondary">
+          {{- 'sections.featured_collection.view_all' | t -}}
+          <span class="sr-only">: {{ collection.title | escape }}</span>
+          {%- render 'icon', icon: 'arrow-right', class: 'icon--small' -%}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul
+      class="grid"
+      role="list"
+      style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }}"
+    >
+      {%- if has_products -%}
+        {%- for product in collection.products limit: limit -%}
+          <li data-reveal style="--i: {{ forloop.index0 }}">
+            {% render 'product-card', product: product, index: forloop.index0, section_id: section.id %}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          <li data-reveal style="--i: {{ forloop.index0 }}">
+            {% render 'product-card', product: blank, index: forloop.index0, section_id: section.id %}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Featured products",
+  "class": "featured-collection-section",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured lighting"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Our current favorites for bedrooms, desks and gaming setups."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show \"View all\" button",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured products"
+    }
+  ]
+}
+{% endschema %}

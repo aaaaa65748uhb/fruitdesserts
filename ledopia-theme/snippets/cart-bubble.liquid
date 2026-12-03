@@ -1,0 +1,6 @@
+{%- if cart.item_count > 0 -%}
+  <span class="cart-bubble" aria-hidden="true">
+    {%- if cart.item_count < 100 -%}{{ cart.item_count }}{%- else -%}99+{%- endif -%}
+  </span>
+  <span class="sr-only">{{ 'general.cart.item_count' | t: count: cart.item_count }}</span>
+{%- endif -%}
