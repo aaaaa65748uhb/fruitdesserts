@@ -32,9 +32,45 @@
       {%- endif -%}
     </div>
 
-    <mood-room class="lx-moods__body" data-initial="{{ initial | escape }}">
+    {%- liquid
+      assign has_photos = false
+      assign initial_index = 0
+      for block in section.blocks
+        if block.settings.image != blank
+          assign has_photos = true
+        endif
+        if block.settings.mood == initial
+          assign initial_index = forloop.index0
+        endif
+      endfor
+    -%}
+    <mood-room class="lx-moods__body{% if has_photos %} has-photos{% endif %}" data-initial="{{ initial | escape }}">
       <div class="room" data-anim-pause>
         {%- render 'room-scene', mood: initial -%}
+        {%- comment -%} Your own photos (one per mood) cross-fade over the illustrated room. {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.image != blank -%}
+            {%- liquid
+              assign photo_style = 'object-position: ' | append: block.settings.image.presentation.focal_point
+              assign photo_alt = block.settings.image.alt | default: block.settings.title
+            -%}
+            <div class="room__photo{% if forloop.index0 == initial_index %} is-active{% endif %}" data-mood-photo="{{ forloop.index0 }}">
+              {{
+                block.settings.image
+                | image_url: width: 2400
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '750, 1100, 1500, 2000, 2400',
+                  sizes: '(min-width: 990px) 66vw, 100vw',
+                  alt: photo_alt,
+                  style: photo_style
+              }}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if has_photos and section.settings.photo_note != blank -%}
+          <p class="room__ai">{%- render 'icon', icon: 'sparkle', class: 'icon--tiny' -%}{{ section.settings.photo_note | escape }}</p>
+        {%- endif -%}
         <p class="room__caption" data-room-caption aria-hidden="true">
           <span class="status-dot"></span><span data-caption-text>{{ initial | capitalize }}</span>
         </p>
@@ -108,7 +144,8 @@
     { "type": "text", "id": "label", "label": "Small label", "default": "01 — Mood room" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "One room. <em>Five moods.</em>" },
     { "type": "text", "id": "text", "label": "Text", "default": "Switch the light and watch the same bedroom change. Every mood comes from a real Ledopia light." },
-    { "type": "checkbox", "id": "match_product", "label": "On product pages, start with this product's mood", "default": false }
+    { "type": "checkbox", "id": "match_product", "label": "On product pages, start with this product's mood", "default": false },
+    { "type": "text", "id": "photo_note", "label": "Label on your photos", "default": "AI-generated images", "info": "Shown on the room when the moods use your own photos. Keep it if the photos are made with AI." }
   ],
   "blocks": [
     {
@@ -128,6 +165,12 @@
             { "value": "off", "label": "Lights off" }
           ],
           "default": "sunset"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo",
+          "info": "Optional. Use the same room, from the same angle, for every mood (16:10, at least 2000 px wide). Moods without a photo show the illustrated room."
         },
         { "type": "text", "id": "title", "label": "Name", "default": "Sunset" },
         { "type": "text", "id": "text", "label": "Text", "default": "A warm circle of golden-hour light on the wall." },

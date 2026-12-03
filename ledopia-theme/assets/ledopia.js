@@ -160,14 +160,18 @@
       this.buttons = [...this.querySelectorAll('[data-mood-button]')];
       this.details = [...this.querySelectorAll('[data-mood-detail]')];
       this.caption = this.querySelector('[data-room-caption]');
+      this.photos = [...this.querySelectorAll('[data-mood-photo]')];
       if (!this.stage || !this.buttons.length) return;
       this.buttons.forEach((button, index) => {
         button.addEventListener('click', () => this.select(index, true));
         button.addEventListener('keydown', (event) => this.onKey(event, index));
       });
       const initial = Math.max(0, this.buttons.findIndex((b) => b.dataset.moodButton === this.dataset.initial));
-      // The room starts dark and switches on the first time it is seen.
-      if (!reduced() && 'IntersectionObserver' in window && this.dataset.startDark !== 'false') {
+      // The room starts dark and switches on the first time it is seen
+      // (with photos, only when there is a "Lights off" photo to start from).
+      const offIndex = this.buttons.findIndex((b) => b.dataset.moodButton === 'off');
+      const canStartDark = !this.photos.length || this.photos.some((p) => p.dataset.moodPhoto === String(offIndex));
+      if (!reduced() && 'IntersectionObserver' in window && this.dataset.startDark !== 'false' && canStartDark) {
         this.select(initial, false, 'off');
         const observer = new IntersectionObserver(
           ([entry]) => {
@@ -196,6 +200,10 @@
       const button = this.buttons[index];
       const mood = button.dataset.moodButton;
       this.stage.dataset.mood = stageMood || mood;
+      if (this.photos.length) {
+        const shown = stageMood ? this.buttons.findIndex((b) => b.dataset.moodButton === stageMood) : index;
+        this.photos.forEach((photo) => photo.classList.toggle('is-active', photo.dataset.moodPhoto === String(shown)));
+      }
       this.buttons.forEach((b, i) => {
         b.setAttribute('aria-checked', String(i === index));
         b.tabIndex = i === index ? 0 : -1;
