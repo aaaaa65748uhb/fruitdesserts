@@ -54,7 +54,7 @@
           {%- else -%}
             {%- assign heading_words = section.settings.heading | split: ' ' -%}
             {%- for word in heading_words -%}
-              <span class="word"><span class="word__inner" style="--w: {{ forloop.index0 }}">{{ word }}</span></span>{% unless forloop.last %} {% endunless %}
+              <span class="word"><span class="word__inner" style="--w: {{ forloop.index0 }}">{{ word }}</span></span>{% unless forloop.last %}{{ ' ' }}{% endunless %}
             {%- endfor -%}
           {%- endif -%}
         </{{ heading_tag }}>

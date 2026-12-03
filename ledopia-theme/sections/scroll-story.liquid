@@ -16,12 +16,12 @@
       {%- endif -%}
       <p class="lx-story__words" style="--n: {{ word_count }}">
         {%- for word in story_words -%}
+          {%- comment -%} The space sits inside each span: Shopify drops blocks that hold only whitespace. {%- endcomment -%}
           {%- if word contains '*' -%}
-            <span style="--i: {{ forloop.index0 }}"><em>{{ word | remove: '*' | escape }}</em></span>
+            <span style="--i: {{ forloop.index0 }}"><em>{{ word | remove: '*' | escape }}</em> </span>
           {%- else -%}
-            <span style="--i: {{ forloop.index0 }}">{{ word | escape }}</span>
+            <span style="--i: {{ forloop.index0 }}">{{ word | escape }} </span>
           {%- endif -%}
-          {%- unless forloop.last %} {% endunless -%}
         {%- endfor -%}
       </p>
     </div>
