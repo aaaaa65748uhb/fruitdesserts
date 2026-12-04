@@ -1,0 +1,47 @@
+{
+ "schema": "director.project/1",
+ "name": "Ledopia teaser",
+ "kind": "motion",
+ "created": "2026-12-04T10:39:45+00:00",
+ "gates": {
+  "brief": {
+   "status": "pending",
+   "history": []
+  },
+  "concept": {
+   "status": "pending",
+   "history": []
+  },
+  "script": {
+   "status": "pending",
+   "history": []
+  },
+  "design": {
+   "status": "pending",
+   "history": []
+  },
+  "storyboard": {
+   "status": "pending",
+   "history": []
+  },
+  "animatic": {
+   "status": "pending",
+   "history": []
+  },
+  "rough": {
+   "status": "pending",
+   "history": []
+  },
+  "preview": {
+   "status": "pending",
+   "history": []
+  },
+  "final": {
+   "status": "pending",
+   "history": []
+  }
+ },
+ "todo": [],
+ "next": null,
+ "updated": "2026-12-04T10:39:45+00:00"
+}
