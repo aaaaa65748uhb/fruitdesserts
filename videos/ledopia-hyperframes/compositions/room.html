@@ -1,0 +1,287 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Host Grotesk";
+      src: url("assets/fonts/host-grotesk-latin-500-normal.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Host Grotesk";
+      src: url("assets/fonts/host-grotesk-latin-600-normal.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("assets/fonts/instrument-serif-400-italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #060608;
+      color: #f3efe8;
+      font-family: "Host Grotesk", sans-serif;
+    }
+    /* Camera: an outer wrapper zooms through at the end, an inner one drifts the whole time,
+       so the picture never stops between the two moves. */
+    #room-zoom,
+    #room-cam {
+      position: absolute;
+      inset: 0;
+    }
+    .room-layer {
+      position: absolute;
+      inset: 0;
+    }
+    .room-mask {
+      position: absolute;
+      inset: 0;
+    }
+    .room-mask img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      object-position: 58% 50%;
+    }
+    #room-off {
+      z-index: 1;
+    }
+    #room-sunset {
+      z-index: 2;
+    }
+    #room-aurora {
+      z-index: 3;
+    }
+    /* Aurora spills down from the ceiling behind a soft 420 px edge (--spill: 0% hidden, 100% fully shown). */
+    #room-aurora-mask {
+      --spill: 0%;
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--spill) * 1.22 - 22%), transparent calc(var(--spill) * 1.22));
+      mask-image: linear-gradient(to bottom, #000 calc(var(--spill) * 1.22 - 22%), transparent calc(var(--spill) * 1.22));
+    }
+    #room-galaxy {
+      z-index: 4;
+    }
+    /* Shades keep type readable; they never change the photo's own pixels. */
+    #room-topshade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 820px;
+      z-index: 5;
+      background: linear-gradient(to bottom, rgba(6, 6, 8, 0.78), rgba(6, 6, 8, 0));
+    }
+    #room-bottomshade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1060px;
+      z-index: 5;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.9), rgba(6, 6, 8, 0.55) 45%, rgba(6, 6, 8, 0));
+    }
+    #room-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      background: #060608;
+      opacity: 0;
+    }
+    .room-type {
+      position: absolute;
+      z-index: 10;
+    }
+    #room-ai {
+      left: 120px;
+      top: 300px;
+    }
+    #room-ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border: 2px solid rgba(245, 165, 36, 0.55);
+      border-radius: 999px;
+      background: rgba(6, 6, 8, 0.6);
+      color: #f5a524;
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    #room-ai-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #f5a524;
+    }
+    #room-headline {
+      left: 120px;
+      top: 400px;
+      width: 840px;
+    }
+    .room-hl-line {
+      display: block;
+      font-weight: 600;
+      font-size: 124px;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+    .room-accent {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: #f5a524;
+    }
+    /* Below 840 px TikTok's action rail narrows the safe area to x <= 780. */
+    .room-label {
+      left: 120px;
+      top: 950px;
+      width: 660px;
+    }
+    .room-eyebrow {
+      display: block;
+      font-weight: 600;
+      font-size: 30px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 232, 0.78);
+    }
+    .room-name {
+      display: block;
+      margin-top: 6px;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 172px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+    .room-name span {
+      display: inline-block;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="room"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"aiLabel","type":"string","label":"AI label","default":"AI-generated images"},
+      {"id":"hookLine1","type":"string","label":"Hook line 1","default":"Your room"},
+      {"id":"hookLine2","type":"string","label":"Hook line 2","default":"after dark?"}
+    ]'
+  >
+    <div id="room-zoom" data-layout-allow-overflow>
+    <div id="room-cam" data-layout-allow-overflow>
+      <div id="room-off" class="room-layer clip" data-start="0" data-duration="6.5" data-track-index="0">
+        <div id="room-off-mask" class="room-mask">
+          <img id="room-off-img" src="assets/images/room-0-lights-off.webp" alt="AI-generated bedroom with the lights off" />
+        </div>
+      </div>
+      <div id="room-sunset" class="room-layer clip" data-start="1.7" data-duration="4.8" data-track-index="1">
+        <div id="room-sunset-mask" class="room-mask">
+          <img id="room-sunset-img" src="assets/images/room-1-sunset.webp" alt="AI-generated bedroom lit by a sunset lamp" />
+        </div>
+      </div>
+      <div id="room-aurora" class="room-layer clip" data-start="3.2" data-duration="3.3" data-track-index="2">
+        <div id="room-aurora-mask" class="room-mask">
+          <img id="room-aurora-img" src="assets/images/room-2-aurora.webp" alt="AI-generated bedroom lit by an aurora projector" />
+        </div>
+      </div>
+      <div id="room-galaxy" class="room-layer clip" data-start="4.55" data-duration="1.95" data-track-index="3">
+        <div id="room-galaxy-mask" class="room-mask">
+          <img id="room-galaxy-img" src="assets/images/room-3-galaxy.webp" alt="AI-generated bedroom lit by a galaxy projector" />
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div id="room-topshade"></div>
+    <div id="room-bottomshade"></div>
+    <div id="room-veil"></div>
+
+    <div id="room-ai" class="room-type clip" data-start="0" data-duration="6.5" data-track-index="4">
+      <div id="room-ai-pill"><span id="room-ai-dot"></span><span id="room-ai-text" data-var-text="aiLabel">AI-generated images</span></div>
+    </div>
+
+    <h1 id="room-headline" class="room-type clip" data-start="0" data-duration="1.9" data-track-index="5">
+      <span id="room-hl-1" class="room-hl-line" data-var-text="hookLine1">Your room</span>
+      <span id="room-hl-2" class="room-hl-line room-accent" data-var-text="hookLine2">after dark?</span>
+    </h1>
+
+    <div id="room-label-sunset" class="room-type room-label clip" data-start="1.95" data-duration="1.4" data-track-index="5">
+      <span id="room-sunset-eyebrow" class="room-eyebrow">Mood 01</span>
+      <span id="room-sunset-name" class="room-name">Sunset</span>
+    </div>
+
+    <div id="room-label-aurora" class="room-type room-label clip" data-start="3.4" data-duration="1.35" data-track-index="5">
+      <span id="room-aurora-eyebrow" class="room-eyebrow">Mood 02</span>
+      <span id="room-aurora-name" class="room-name"><span>A</span><span>u</span><span>r</span><span>o</span><span>r</span><span>a</span></span>
+    </div>
+
+    <div id="room-label-galaxy" class="room-type room-label clip" data-start="4.8" data-duration="1.2" data-track-index="5">
+      <span id="room-galaxy-eyebrow" class="room-eyebrow">Mood 03</span>
+      <span id="room-galaxy-name" class="room-name"><span>G</span><span>a</span><span>l</span><span>a</span><span>x</span><span>y</span></span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Camera drift: ONE formula for the whole scene - a fast exponential settle plus a constant creep,
+      // so it is already moving on frame 0 and never comes to rest (no dead hold).
+      const settleAndCreep = (p) => 0.8 * ((1 - Math.exp(-4 * p)) / (1 - Math.exp(-4))) + 0.2 * p;
+      tl.fromTo("#room-cam", { scale: 1.2, x: -44 }, { scale: 1.03, x: 40, duration: 6.5, ease: settleAndCreep }, 0);
+      // Zoom through on the outer wrapper, accelerating into the cut to the logo.
+      tl.fromTo("#room-zoom", { scale: 1 }, { scale: 1.55, duration: 0.95, ease: "power2.in" }, 5.55);
+
+      // Hook leaves word line by line with a blur-out.
+      tl.fromTo("#room-hl-1", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(12px)", duration: 0.18, ease: "power2.in" }, 1.45);
+      tl.fromTo("#room-hl-2", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(12px)", duration: 0.18, ease: "power2.in" }, 1.53);
+
+      // Light 1: the sunset lamp switches on and its glow spreads from the lamp's circle.
+      tl.fromTo(
+        "#room-sunset-mask",
+        { clipPath: "circle(0px at 560px 520px)" },
+        { clipPath: "circle(2300px at 560px 520px)", duration: 0.7, ease: "expo.out" },
+        1.7,
+      );
+      tl.fromTo("#room-sunset-name", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.95);
+      tl.fromTo("#room-sunset-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 2.02);
+      tl.fromTo("#room-label-sunset > span", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in", immediateRender: false }, 3.17);
+
+      // Light 2: the aurora rolls down from the ceiling.
+      tl.fromTo("#room-aurora-mask", { "--spill": "0%" }, { "--spill": "100%", duration: 0.8, ease: "power2.inOut" }, 3.2);
+      tl.fromTo("#room-aurora-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 3.4);
+      tl.fromTo("#room-aurora-name > span", { opacity: 0.3, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out", stagger: 0.045 }, 3.42);
+      tl.fromTo("#room-label-aurora > span", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in", immediateRender: false }, 4.57);
+
+      // Light 3: the galaxy projector opens from the ceiling.
+      tl.fromTo(
+        "#room-galaxy-mask",
+        { clipPath: "circle(0px at 540px 260px)" },
+        { clipPath: "circle(2400px at 540px 260px)", duration: 0.65, ease: "expo.out" },
+        4.55,
+      );
+      tl.fromTo("#room-galaxy-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 4.8);
+      tl.fromTo("#room-galaxy-name > span", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out", stagger: 0.04 }, 4.82);
+      tl.fromTo("#room-label-galaxy > span", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in", immediateRender: false }, 5.82);
+
+      // Zoom through into darkness; the AI label leaves with the photos.
+      tl.fromTo("#room-ai-pill", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power2.in", immediateRender: false }, 6.0);
+      tl.fromTo("#room-veil", { opacity: 0 }, { opacity: 1, duration: 0.42, ease: "power2.in", immediateRender: false }, 6.05);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["room"] = tl;
+    })();
+  </script>
+</template>

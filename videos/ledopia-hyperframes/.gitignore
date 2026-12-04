@@ -1,0 +1,4 @@
+# HyperFrames local state (snapshots, check reports, history) and caches
+.hyperframes/
+node_modules/
+.thumbnails/
