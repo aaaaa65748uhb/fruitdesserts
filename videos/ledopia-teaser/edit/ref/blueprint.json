@@ -1,0 +1,116 @@
+{
+ "source": "edit/ref/source/reference.mp4",
+ "fps": 30,
+ "duration": 21.18,
+ "format": "16:9",
+ "beats": [
+  {
+   "id": 0,
+   "function": "hook",
+   "start": 0.0,
+   "end": 1.8,
+   "what": "viewer's problem as a question",
+   "technique": "kinetic type word-by-word + floating icons",
+   "why": "a question about the viewer stops the scroll; icons show the topic before reading"
+  },
+  {
+   "id": 1,
+   "function": "answer",
+   "start": 1.8,
+   "end": 3.0,
+   "what": "the answer arrives",
+   "technique": "letters scatter out with blur, new line rises; phone card rises with pixel particles",
+   "why": "the scatter turns the question into the answer in one motion"
+  },
+  {
+   "id": 2,
+   "function": "brand",
+   "start": 3.0,
+   "end": 3.95,
+   "what": "name the brand",
+   "technique": "'Meet <brand>' + icon",
+   "why": "one clean beat that names the product"
+  },
+  {
+   "id": 3,
+   "function": "demo-1",
+   "start": 3.95,
+   "end": 6.65,
+   "what": "show using it",
+   "technique": "prompt card types, cursor 'You' clicks, whip re-frame",
+   "why": "the viewer sees themselves (You) doing it"
+  },
+  {
+   "id": 4,
+   "function": "big-transition",
+   "start": 6.65,
+   "end": 7.1,
+   "what": "energy peak",
+   "technique": "paper crumple + flash",
+   "why": "surprise mid-video resets attention"
+  },
+  {
+   "id": 5,
+   "function": "demo-2",
+   "start": 7.1,
+   "end": 9.2,
+   "what": "the product working",
+   "technique": "desktop window on sky + dock, push in",
+   "why": "shows the real product UI"
+  },
+  {
+   "id": 6,
+   "function": "status",
+   "start": 9.2,
+   "end": 10.9,
+   "what": "it works for you",
+   "technique": "dark stage, status line + emoji pops",
+   "why": "contrast world (light -> dark) marks the second half"
+  },
+  {
+   "id": 7,
+   "function": "result",
+   "start": 10.9,
+   "end": 13.15,
+   "what": "result + benefits",
+   "technique": "timeline fills, punch zoom, 3 benefit words stagger",
+   "why": "payoff + three-word summary"
+  },
+  {
+   "id": 8,
+   "function": "cta",
+   "start": 13.15,
+   "end": 15.25,
+   "what": "what to do next",
+   "technique": "white flash, CTA card, cursor taps",
+   "why": "clear next step"
+  },
+  {
+   "id": 9,
+   "function": "logo",
+   "start": 15.25,
+   "end": 16.4,
+   "what": "brand memory",
+   "technique": "CTA card morphs into the app icon",
+   "why": "the action becomes the brand"
+  },
+  {
+   "id": 10,
+   "function": "creator",
+   "start": 16.4,
+   "end": 17.15,
+   "what": "who made it",
+   "technique": "avatar",
+   "why": "personal touch"
+  },
+  {
+   "id": 11,
+   "function": "end",
+   "start": 17.15,
+   "end": 21.18,
+   "what": "where to find us",
+   "technique": "end card, logo color animation, handle",
+   "why": "hold long enough to read / screenshot"
+  }
+ ]
+}

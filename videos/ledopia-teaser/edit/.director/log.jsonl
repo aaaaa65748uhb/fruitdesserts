@@ -3,3 +3,4 @@
 {"ts": "2026-12-04T10:39:45+00:00", "action": "lessons-recalled", "msg": "0 lessons + 0 profile rules + 181 shipped house rules -> edit/lessons.md"}
 {"ts": "2026-12-04T10:42:14+00:00", "action": "note", "msg": "Onboarding: Hebrew chat, checkpoints mode", "reason": "user picked 'show me the steps'"}
 {"ts": "2026-12-04T10:42:17+00:00", "action": "note", "msg": "Intake: TikTok 9:16 ad for Ledopia (pre-launch), no voice-over, on-screen text in English, user will send a reference video", "reason": "user answers to intake round"}
+{"ts": "2026-12-04T11:05:51+00:00", "action": "note", "msg": "Reference analysed: 21.2 s app promo, light Apple-style UI, 12 transitions, 34 cuts/min, music ~120 BPM; closest approved playbook motion-showvideo", "reason": "ref_analyze + every-frame seam sheets"}

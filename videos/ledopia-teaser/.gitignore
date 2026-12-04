@@ -5,3 +5,9 @@ cache/
 logs/*.log
 .DS_Store
 __pycache__/
+# third-party reference material: study only, never shared
+edit/ref/source/
+edit/ref/frames2fps/
+edit/ref/seams/
+edit/ref/drills/
+edit/ref/shots.jpg

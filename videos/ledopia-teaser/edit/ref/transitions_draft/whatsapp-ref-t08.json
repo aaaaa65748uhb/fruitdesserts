@@ -1,0 +1,96 @@
+{
+ "id": "whatsapp-ref-t08",
+ "name": "whatsapp-ref Transition 8 @ 10.90s",
+ "family": "punch-zoom",
+ "summary": "Automatisch gemessen bei 10.90 s: punch-zoom, Blur-Dip 1.14, Pan max 22.0 px/f.",
+ "styles": [],
+ "duration_s": 1.433,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.5,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.946,
+     0.082,
+     0.87,
+     0.735
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     -99.012
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.533,
+   "dur_s": 0.467,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.393,
+     -0.157,
+     0.0,
+     0.836
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     -59.268
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.533,
+   "dur_s": 0.9,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     1.0,
+     -0.126,
+     1.0,
+     0.0
+    ]
+   },
+   "props": {
+    "x": [
+     0.0,
+     -2.937
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "motion_blur": {
+  "type": "none",
+  "follows_velocity": false
+ },
+ "sfx": [],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30.0,
+  "method": "ref_analyze.py (Kamera-Tracking, Kurven-Fit)",
+  "raw": "{\"family_guess\": \"punch-zoom\", \"blur_dip\": 1.14, \"max_pan_px_per_f\": 22.0, \"max_zoom_log_per_f\": 0.0406, \"flash\": false, \"exit_vel_px_f\": 22.0, \"entry_vel_px_f\": 21.6, \"dip_to_black\": false}"
+ },
+ "rules": [],
+ "pitfalls": [
+  "Entwurf: Familie geraten, Phasen nur Kamera — Objekte im Bild im Drill pruefen und ergaenzen"
+ ],
+ "verdict": "untested",
+ "source": {
+  "kind": "reference-replica",
+  "ref": "whatsapp-ref"
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenz; Referenz-Frames nicht weitergeben"
+}

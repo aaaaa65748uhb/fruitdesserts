@@ -1,0 +1,102 @@
+{
+ "id": "whatsapp-ref-t03",
+ "name": "whatsapp-ref Transition 3 @ 3.97s",
+ "family": "blur-dissolve",
+ "summary": "Automatisch gemessen bei 3.97 s: blur-dissolve, Blur-Dip 0.4, Pan max 6.3 px/f.",
+ "styles": [],
+ "duration_s": 1.933,
+ "phases": [
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 1.166,
+   "dur_s": 0.767,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.0,
+     -0.022,
+     0.791,
+     0.266
+    ]
+   },
+   "props": {
+    "x": [
+     0.0,
+     -77.91
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.8,
+   "dur_s": 0.333,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.184,
+     0.352,
+     0.0,
+     0.327
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     -28.553
+    ]
+   }
+  },
+  {
+   "role": "camera",
+   "target": "camera",
+   "start_s": 0.0,
+   "dur_s": 0.733,
+   "curve": {
+    "type": "bezier",
+    "params": [
+     0.727,
+     -0.338,
+     0.0,
+     1.446
+    ]
+   },
+   "props": {
+    "y": [
+     0.0,
+     1.724
+    ]
+   }
+  }
+ ],
+ "overlap_s": 0,
+ "motion_blur": {
+  "type": "zoom",
+  "follows_velocity": true
+ },
+ "sfx": [
+  {
+   "kind": "unknown",
+   "anchor": "start",
+   "offset_s": 0.098
+  }
+ ],
+ "measured": {
+  "is_measured": true,
+  "fps_source": 30.0,
+  "method": "ref_analyze.py (Kamera-Tracking, Kurven-Fit)",
+  "raw": "{\"family_guess\": \"blur-dissolve\", \"blur_dip\": 0.4, \"max_pan_px_per_f\": 6.3, \"max_zoom_log_per_f\": 0.0011, \"flash\": false, \"exit_vel_px_f\": 6.3, \"entry_vel_px_f\": 6.3, \"dip_to_black\": false}"
+ },
+ "rules": [],
+ "pitfalls": [
+  "Entwurf: Familie geraten, Phasen nur Kamera — Objekte im Bild im Drill pruefen und ergaenzen"
+ ],
+ "verdict": "untested",
+ "source": {
+  "kind": "reference-replica",
+  "ref": "whatsapp-ref"
+ },
+ "shareable": true,
+ "license_note": "Messwerte aus Fremdreferenz; Referenz-Frames nicht weitergeben"
+}
