@@ -1,0 +1,151 @@
+{
+ "ok": true,
+ "video": "/home/user/fruitdesserts/videos/ledopia-teaser/edit/ref/source/reference.mp4",
+ "grid": "4x4",
+ "start": 0,
+ "end": 21.185,
+ "fps": 30,
+ "duration": 21.185,
+ "counts": { "cut": 10, "flash": 0, "appear": 0, "disappear": 7, "change": 17, "hold": 5 },
+ "shots": [
+  { "start": 0, "end": 3.967 },
+  { "start": 3.967, "end": 4.033 },
+  { "start": 4.033, "end": 5.133 },
+  { "start": 5.133, "end": 5.2 },
+  { "start": 5.2, "end": 6.8 },
+  { "start": 6.8, "end": 10.9 },
+  { "start": 10.9, "end": 11.833 },
+  { "start": 11.833, "end": 13.167 },
+  { "start": 13.167, "end": 14.9 },
+  { "start": 14.9, "end": 17.167 },
+  { "start": 17.167, "end": 21.185 }
+ ],
+ "holds": [
+  { "t": 15.7, "seconds": 0.73 },
+  { "t": 16.433, "seconds": 0.73 },
+  { "t": 17.767, "seconds": 3.3 }
+ ],
+ "sound": {
+  "bpm": null,
+  "beats": 0,
+  "onsets": 164,
+  "strong_onsets": [ 0.065, 2.235, 2.32, 2.436, 2.486, 2.736, 4.134, 4.61, 4.831, 5.823, 6.169, 6.204, 9.737, 11.962, 12.864, 14.668, 14.703, 15.184, 17.57 ]
+ },
+ "windows": [
+  {
+   "start": 0,
+   "end": 0.4,
+   "what": [ "disappear r1c1,r1c2,r2c1" ],
+   "onsets": [ 0.065, 0.211, 0.291, 0.361 ],
+   "onset_frames": [ 1 ]
+  },
+  {
+   "start": 0,
+   "end": 3.5,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "disappear r2c1" ],
+   "onsets": [ 0.065, 0.211, 0.291, 0.361, 0.516, 0.631, 0.737, 0.867, 0.902, 1.047, 1.082, 1.128, 1.238, 1.363, 1.488, 1.614, 1.719, 1.849, 1.985, 2.11, 2.235, 2.32, 2.36, 2.436, 2.486, 2.616, 2.736, 2.852, 2.987, 3.102, 3.237, 3.363, 3.448, 3.488 ],
+   "onset_frames": [ 1, 14 ]
+  },
+  {
+   "start": 3.6,
+   "end": 4.2,
+   "what": [ "change r2c1,r2c2", "cut", "cut" ],
+   "onsets": [ 3.744, 3.824, 3.864, 3.994, 4.059, 4.134, 4.19 ],
+   "onset_frames": [ 110, 119, 121 ]
+  },
+  {
+   "start": 4.466,
+   "end": 5.267,
+   "what": [ "change r2c3", "cut", "cut" ],
+   "onsets": [ 4.49, 4.61, 4.666, 4.721, 4.831, 4.906, 4.956, 5.056, 5.112, 5.187, 5.237 ],
+   "onset_frames": [ 136, 154, 156 ]
+  },
+  {
+   "start": 5.766,
+   "end": 6.9,
+   "what": [ "change r1c2", "change r2c2", "change r0c2,r2c0,r3c1,r3c2", "cut" ],
+   "onsets": [ 5.823, 5.868, 5.974, 6.169, 6.204, 6.274, 6.314, 6.364, 6.41, 6.465, 6.545, 6.615, 6.675, 6.735, 6.841 ],
+   "onset_frames": [ 175, 184, 195, 204 ]
+  },
+  {
+   "start": 6.866,
+   "end": 8.1,
+   "what": [ "change r0c3,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3", "disappear r3c0" ],
+   "onsets": [ 6.986, 7.031, 7.106, 7.141, 7.236, 7.362, 7.487, 7.612, 7.672, 7.738, 7.863, 7.908, 7.988, 8.083 ],
+   "onset_frames": [ 208, 226 ]
+  },
+  {
+   "start": 8.233,
+   "end": 8.367,
+   "what": [ "change r2c1,r3c0,r3c1,r3c2" ],
+   "onsets": [ 8.239, 8.364 ],
+   "onset_frames": [ 249 ]
+  },
+  {
+   "start": 8.366,
+   "end": 9.833,
+   "what": [ "change r0c0,r0c1,r0c2,r0c3,r1c0,r1c1,r1c2,r1c3,r2c0,r2c1,r2c2,r2c3,r3c0,r3c1,r3c2,r3c3" ],
+   "onsets": [ 8.454, 8.65, 8.845, 8.985, 9.106, 9.191, 9.291, 9.326, 9.366, 9.487, 9.552, 9.592, 9.737 ],
+   "onset_frames": [ 253 ]
+  },
+  {
+   "start": 9.933,
+   "end": 10.1,
+   "what": [ "change r3c2" ],
+   "onsets": [ 9.988 ],
+   "onset_frames": [ 300 ]
+  },
+  {
+   "start": 10.366,
+   "end": 10.967,
+   "what": [ "disappear r2c3", "change r0c0,r2c1,r3c3", "disappear r2c0", "cut" ],
+   "onsets": [ 10.469, 10.599, 10.669, 10.739, 10.855, 10.95 ],
+   "onset_frames": [ 313, 314, 327 ]
+  },
+  {
+   "start": 11.766,
+   "end": 13.234,
+   "what": [ "cut", "change r0c1,r0c2,r1c2,r1c3,r2c2,r2c3,r3c2,r3c3", "disappear r0c0", "cut" ],
+   "onsets": [ 11.862, 11.962, 12.112, 12.238, 12.363, 12.483, 12.579, 12.619, 12.694, 12.739, 12.864, 12.984, 13.115 ],
+   "onset_frames": [ 355, 358, 359, 395 ]
+  },
+  {
+   "start": 13.466,
+   "end": 14.667,
+   "what": [ "change r3c1,r3c2", "change r2c1,r2c2", "change r0c1,r0c2,r2c1,r3c1,r3c2" ],
+   "onsets": [ 13.486, 13.736, 13.861, 14.077, 14.152, 14.222, 14.558 ],
+   "onset_frames": [ 406, 412, 417 ]
+  },
+  {
+   "start": 14.833,
+   "end": 15.033,
+   "what": [ "cut" ],
+   "onsets": [ 14.844 ],
+   "onset_frames": [ 447 ]
+  },
+  {
+   "start": 15.4,
+   "end": 15.6,
+   "what": [ "change r2c3" ],
+   "onsets": [ 15.415, 15.45 ],
+   "onset_frames": [ 464 ]
+  },
+  {
+   "start": 16.366,
+   "end": 16.5,
+   "what": [ "disappear r1c1,r1c2,r2c1,r2c2" ],
+   "onset_frames": [ 493 ]
+  },
+  {
+   "start": 17.1,
+   "end": 17.834,
+   "what": [ "cut", "change r2c1,r2c2" ],
+   "onsets": [ 17.57 ],
+   "onset_frames": [ 515, 521 ]
+  }
+ ],
+ "strip": "/home/user/fruitdesserts/videos/ledopia-hyperframes/.hyperframes/measure/events/events-0-21.19s.png",
+ "file": "/home/user/fruitdesserts/videos/ledopia-hyperframes/.hyperframes/measure/events/events-0-21.19s-map.json",
+ "next": "look at each window's frames: npx hyperframes measure frames <video> --events",
+ "_meta": { "version": "0.10.15", "latestVersion": "0.10.15", "updateAvailable": false, "checkedAt": "2026-12-04T11:13:00.696Z" }
+}
