@@ -1,0 +1,15 @@
+# One-click deploy of BrainChaos on Render (https://render.com) — Blueprint.
+# The game keeps rooms in memory, so it must run as ONE instance (do not scale out).
+services:
+  - type: web
+    name: brainchaos
+    runtime: node
+    plan: free
+    rootDir: brainchaos
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
