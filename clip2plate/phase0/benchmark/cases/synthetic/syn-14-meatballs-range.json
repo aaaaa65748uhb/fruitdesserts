@@ -1,0 +1,98 @@
+{
+ "id": "syn-14-meatballs-range",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "קציצות בקר ברוטב עגבניות (ל-4-6 סועדים) 🍅\n1 ק\"ג בשר בקר טחון\n1 בצל מגורר\n2 פרוסות לחם לבן מושרות במים\n1 ביצה\nחצי כוס פטרוזיליה קצוצה\nכפית בהרט\nרוטב: 1 קופסת רסק, 2 כוסות מים, 2 שיני שום, כף סוכר, מלח\nמבשלים 40 דק' על אש קטנה",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "servings": {
+   "value": 4,
+   "value_max": 6
+  },
+  "ingredients": [
+   {
+    "id": "ground_beef",
+    "q": 1,
+    "u": "kg",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "onion",
+    "q": 1,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "white_bread",
+    "q": 2,
+    "u": "slice",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "egg",
+    "q": 1,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "parsley",
+    "q": 0.5,
+    "u": "cup",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "baharat",
+    "q": 1,
+    "u": "tsp",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "tomato_paste",
+    "q": 1,
+    "u": "can",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "water",
+    "q": 2,
+    "u": "cup",
+    "imp": "staple",
+    "prov": "caption"
+   },
+   {
+    "id": "garlic",
+    "q": 2,
+    "u": "clove",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "sugar",
+    "q": 1,
+    "u": "tbsp",
+    "imp": "staple",
+    "prov": "caption"
+   },
+   {
+    "id": "salt",
+    "q": null,
+    "u": "to_taste",
+    "imp": "staple",
+    "prov": "caption"
+   }
+  ],
+  "steps_min": 1
+ }
+}

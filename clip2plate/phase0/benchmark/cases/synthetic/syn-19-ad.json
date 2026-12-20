@@ -1,0 +1,16 @@
+{
+ "id": "syn-19-ad",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "instagram",
+ "input": {
+  "caption": "מבצע! סט סירים ב-50% הנחה רק השבוע 🛒 לינק בביו #מבצע #מטבח",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": false,
+  "ingredients": [],
+  "steps_min": 0
+ }
+}

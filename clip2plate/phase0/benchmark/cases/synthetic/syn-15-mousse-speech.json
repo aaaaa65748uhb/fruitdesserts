@@ -1,0 +1,32 @@
+{
+ "id": "syn-15-mousse-speech",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "מוס שוקולד בשני מצרכים 🍫",
+  "transcript": "כל מה שצריך זה מאתיים גרם שוקולד מריר ושלוש מאות מיליליטר שמנת מתוקה. ממיסים את השוקולד, מקציפים את השמנת, מקפלים יחד, ולמקרר לשלוש שעות.",
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "servings": "missing",
+  "ingredients": [
+   {
+    "id": "dark_chocolate",
+    "q": 200,
+    "u": "g",
+    "imp": "main",
+    "prov": "transcript"
+   },
+   {
+    "id": "sweet_cream",
+    "q": 300,
+    "u": "ml",
+    "imp": "main",
+    "prov": "transcript"
+   }
+  ],
+  "steps_min": 2
+ }
+}

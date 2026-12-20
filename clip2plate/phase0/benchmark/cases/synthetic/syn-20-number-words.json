@@ -1,0 +1,62 @@
+{
+ "id": "syn-20-number-words",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "סלט טונה מהיר: קופסה אחת טונה בשמן (מסוננת), שתי ביצים קשות, שלושה מלפפונים חמוצים, כף מיונז, חצי בצל סגול. מערבבים ומגישים עם פיתה.",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "ingredients": [
+   {
+    "id": "tuna",
+    "q": 1,
+    "u": "can",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "egg",
+    "q": 2,
+    "u": "unit",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "pickles",
+    "q": 3,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "mayonnaise",
+    "q": 1,
+    "u": "tbsp",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "red_onion",
+    "q": 0.5,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption",
+    "alt_ids": [
+     "onion"
+    ]
+   },
+   {
+    "id": "pita",
+    "q": null,
+    "u": null,
+    "imp": "garnish",
+    "prov": "caption"
+   }
+  ],
+  "steps_min": 1
+ }
+}

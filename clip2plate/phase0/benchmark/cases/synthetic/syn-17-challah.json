@@ -1,0 +1,69 @@
+{
+ "id": "syn-17-challah",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "instagram",
+ "input": {
+  "caption": "חלות לשבת 🍞 1 ק\"ג קמח לבן, 50 גרם שמרים טריים (או 2 כפות יבשים), 3/4 כוס סוכר, 2 ביצים, 3/4 כוס שמן, 1.5 כוסות מים פושרים, כף מלח. מתפיחים שעה, קולעים, מתפיחים חצי שעה, אופים 25-30 דק' ב-180.",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "ingredients": [
+   {
+    "id": "flour",
+    "q": 1,
+    "u": "kg",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "fresh_yeast",
+    "q": 50,
+    "u": "g",
+    "imp": "main",
+    "prov": "caption",
+    "alt_ids": [
+     "dry_yeast"
+    ]
+   },
+   {
+    "id": "sugar",
+    "q": 0.75,
+    "u": "cup",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "egg",
+    "q": 2,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "vegetable_oil",
+    "q": 0.75,
+    "u": "cup",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "water",
+    "q": 1.5,
+    "u": "cup",
+    "imp": "staple",
+    "prov": "caption"
+   },
+   {
+    "id": "salt",
+    "q": 1,
+    "u": "tbsp",
+    "imp": "staple",
+    "prov": "caption"
+   }
+  ],
+  "steps_min": 2
+ }
+}

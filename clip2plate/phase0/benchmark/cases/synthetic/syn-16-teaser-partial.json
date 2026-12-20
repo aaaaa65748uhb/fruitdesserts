@@ -1,0 +1,16 @@
+{
+ "id": "syn-16-teaser-partial",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "החלק השני של הסדרה! 🥘 אז אחרי שהבשר השחים, מוסיפים את הירקות... (את רשימת המצרכים תמצאו בסרטון הקודם)",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": "partial",
+  "ingredients": [],
+  "steps_min": 0
+ }
+}

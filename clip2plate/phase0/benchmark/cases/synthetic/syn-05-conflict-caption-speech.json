@@ -1,0 +1,86 @@
+{
+ "id": "syn-05-conflict-caption-speech",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "פסטה רוזה ב-15 דק' 💗\n250 גר' פסטה פנה\n200 מ\"ל שמנת מתוקה 32%\n1 כוס רוטב עגבניות\n2 שיני שום\nפרמזן מגורר\nמלח ופלפל",
+  "transcript": "היי חברים, היום פסטה רוזה. שמים מים לרתיחה עם הרבה מלח ומבשלים את הפנה. במחבת קצת שמן זית, שתי שיני שום, ואז כוס רוטב עגבניות. עכשיו מוסיפים מאתיים חמישים מיליליטר שמנת מתוקה, מערבבים, מכניסים את הפסטה, ומעל פרמזן. זהו, חמש עשרה דקות.",
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "total_time_minutes": {
+   "value": 15
+  },
+  "ingredients": [
+   {
+    "id": "pasta_penne",
+    "q": 250,
+    "u": "g",
+    "imp": "main",
+    "prov": "caption",
+    "alt_ids": [
+     "pasta"
+    ]
+   },
+   {
+    "id": "sweet_cream",
+    "q": null,
+    "u": "ml",
+    "imp": "main",
+    "prov": "caption",
+    "conflict": [
+     200,
+     250
+    ]
+   },
+   {
+    "id": "tomato_sauce",
+    "q": 1,
+    "u": "cup",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "garlic",
+    "q": 2,
+    "u": "clove",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "parmesan",
+    "q": null,
+    "u": null,
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "salt",
+    "q": null,
+    "u": "to_taste",
+    "imp": "staple",
+    "prov": "caption"
+   },
+   {
+    "id": "black_pepper",
+    "q": null,
+    "u": "to_taste",
+    "imp": "staple",
+    "prov": "caption"
+   },
+   {
+    "id": "olive_oil",
+    "q": null,
+    "u": null,
+    "imp": "staple",
+    "prov": "transcript",
+    "alt_ids": [
+     "vegetable_oil"
+    ]
+   }
+  ],
+  "steps_min": 2
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "syn-21-conflict-screen",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "עוגיות שוקולד צ'יפס רכות 🍪 200 גר' חמאה רכה, 1 כוס סוכר חום, 1 ביצה, 2 כוסות קמח, 1 כפית אבקת אפייה, 150 גר' שוקולד צ'יפס",
+  "transcript": null,
+  "screen": "סוכר חום: 3/4 כוס | 12 דק' ב-175°"
+ },
+ "expected": {
+  "has_recipe": true,
+  "ingredients": [
+   {
+    "id": "butter",
+    "q": 200,
+    "u": "g",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "brown_sugar",
+    "q": null,
+    "u": "cup",
+    "imp": "secondary",
+    "prov": "caption",
+    "conflict": [
+     1,
+     0.75
+    ]
+   },
+   {
+    "id": "egg",
+    "q": 1,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "flour",
+    "q": 2,
+    "u": "cup",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "baking_powder",
+    "q": 1,
+    "u": "tsp",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "chocolate_chips",
+    "q": 150,
+    "u": "g",
+    "imp": "main",
+    "prov": "caption"
+   }
+  ],
+  "steps_min": 0
+ }
+}

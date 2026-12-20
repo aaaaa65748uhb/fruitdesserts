@@ -1,0 +1,1704 @@
+{
+ "_note": "מילון מצרכים עברי ראשוני ל-Clip2Plate. נכתב ידנית בשלב 0; יורחב בשלבים הבאים.",
+ "items": [
+  {
+   "id": "onion",
+   "he": "בצל",
+   "syn": [
+    "בצלים",
+    "בצל יבש",
+    "בצל לבן",
+    "בצל קצוץ",
+    "בצל מגורר"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "red_onion",
+   "he": "בצל סגול",
+   "syn": [
+    "בצלים סגולים",
+    "בצל אדום"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "green_onion",
+   "he": "בצל ירוק",
+   "syn": [
+    "בצלים ירוקים",
+    "בצלצלים"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "garlic",
+   "he": "שום",
+   "syn": [
+    "שיני שום",
+    "שן שום",
+    "ראש שום",
+    "שום כתוש",
+    "שום קצוץ"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "tomato",
+   "he": "עגבנייה",
+   "syn": [
+    "עגבניות",
+    "עגבניה",
+    "עגבניות מגוררות",
+    "עגבנייה מגוררת"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "cherry_tomato",
+   "he": "עגבניות שרי",
+   "syn": [
+    "עגבניית שרי",
+    "שרי"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "cucumber",
+   "he": "מלפפון",
+   "syn": [
+    "מלפפונים"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "red_pepper",
+   "he": "פלפל אדום",
+   "syn": [
+    "פלפלים אדומים",
+    "גמבה",
+    "פלפל גמבה",
+    "גמבה אדומה"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "bell_pepper",
+   "he": "פלפל",
+   "syn": [
+    "פלפלים",
+    "פלפל צהוב",
+    "פלפל ירוק",
+    "פלפל כתום"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "chili",
+   "he": "פלפל חריף",
+   "syn": [
+    "צ'ילי",
+    "פלפל חריף ירוק",
+    "פלפל חריף אדום",
+    "חלפיניו"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "potato",
+   "he": "תפוח אדמה",
+   "syn": [
+    "תפוחי אדמה",
+    "תפו\"א",
+    "תפוא"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "sweet_potato",
+   "he": "בטטה",
+   "syn": [
+    "בטטות"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "carrot",
+   "he": "גזר",
+   "syn": [
+    "גזרים"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "zucchini",
+   "he": "קישוא",
+   "syn": [
+    "קישואים",
+    "זוקיני"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "eggplant",
+   "he": "חציל",
+   "syn": [
+    "חצילים"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "cauliflower",
+   "he": "כרובית",
+   "syn": [],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "broccoli",
+   "he": "ברוקולי",
+   "syn": [],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "cabbage",
+   "he": "כרוב",
+   "syn": [
+    "כרוב לבן",
+    "כרוב סגול"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "celery",
+   "he": "סלרי",
+   "syn": [
+    "גבעול סלרי",
+    "שורש סלרי"
+   ],
+   "cat": "ירקות",
+   "allergens": [
+    "סלרי"
+   ],
+   "staple": false
+  },
+  {
+   "id": "spinach",
+   "he": "תרד",
+   "syn": [
+    "עלי תרד",
+    "בייבי תרד"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "lettuce",
+   "he": "חסה",
+   "syn": [
+    "חסה ערבית",
+    "חסה לליק"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "mushrooms",
+   "he": "פטריות",
+   "syn": [
+    "פטריית",
+    "פטריות שמפיניון",
+    "שמפיניון",
+    "פטריות פורטבלו"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "corn",
+   "he": "תירס",
+   "syn": [
+    "גרעיני תירס",
+    "קלח תירס"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "peas",
+   "he": "אפונה",
+   "syn": [
+    "אפונה ירוקה"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "avocado",
+   "he": "אבוקדו",
+   "syn": [],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "beetroot",
+   "he": "סלק",
+   "syn": [],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "pumpkin",
+   "he": "דלעת",
+   "syn": [
+    "דלורית"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "leek",
+   "he": "כרישה",
+   "syn": [
+    "כרישות"
+   ],
+   "cat": "ירקות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "lemon",
+   "he": "לימון",
+   "syn": [
+    "לימונים",
+    "מיץ לימון",
+    "גרידת לימון",
+    "גרידה מלימון"
+   ],
+   "cat": "פירות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "lime",
+   "he": "ליים",
+   "syn": [
+    "לימון ירוק"
+   ],
+   "cat": "פירות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "banana",
+   "he": "בננה",
+   "syn": [
+    "בננות"
+   ],
+   "cat": "פירות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "apple",
+   "he": "תפוח",
+   "syn": [
+    "תפוחים",
+    "תפוח עץ",
+    "תפוחי עץ"
+   ],
+   "cat": "פירות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "orange",
+   "he": "תפוז",
+   "syn": [
+    "תפוזים",
+    "מיץ תפוזים"
+   ],
+   "cat": "פירות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "strawberries",
+   "he": "תותים",
+   "syn": [
+    "תות",
+    "תות שדה"
+   ],
+   "cat": "פירות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "dates",
+   "he": "תמרים",
+   "syn": [
+    "תמר",
+    "תמרי מג'הול"
+   ],
+   "cat": "פירות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "raisins",
+   "he": "צימוקים",
+   "syn": [],
+   "cat": "פירות",
+   "allergens": [
+    "סולפיטים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "watermelon",
+   "he": "אבטיח",
+   "syn": [],
+   "cat": "פירות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "pomegranate",
+   "he": "רימון",
+   "syn": [
+    "גרגרי רימון",
+    "רימונים"
+   ],
+   "cat": "פירות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "parsley",
+   "he": "פטרוזיליה",
+   "syn": [
+    "פטרוזיליה קצוצה",
+    "צרור פטרוזיליה"
+   ],
+   "cat": "עשבי תיבול",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "cilantro",
+   "he": "כוסברה",
+   "syn": [
+    "כוסברה קצוצה"
+   ],
+   "cat": "עשבי תיבול",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "dill",
+   "he": "שמיר",
+   "syn": [],
+   "cat": "עשבי תיבול",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "mint",
+   "he": "נענע",
+   "syn": [
+    "מנטה",
+    "עלי נענע"
+   ],
+   "cat": "עשבי תיבול",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "basil",
+   "he": "בזיליקום",
+   "syn": [
+    "ריחן",
+    "עלי בזיליקום"
+   ],
+   "cat": "עשבי תיבול",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "thyme",
+   "he": "טימין",
+   "syn": [
+    "קורנית",
+    "תימין",
+    "fresh thyme",
+    "thyme"
+   ],
+   "cat": "עשבי תיבול",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "rosemary",
+   "he": "רוזמרין",
+   "syn": [],
+   "cat": "עשבי תיבול",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "chives",
+   "he": "עירית",
+   "syn": [
+    "עירית קצוצה"
+   ],
+   "cat": "עשבי תיבול",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "oregano",
+   "he": "אורגנו",
+   "syn": [
+    "זעתר יווני"
+   ],
+   "cat": "עשבי תיבול",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "milk",
+   "he": "חלב",
+   "syn": [
+    "חלב 3%",
+    "חלב 1%"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "butter",
+   "he": "חמאה",
+   "syn": [
+    "חמאה מומסת",
+    "חמאה רכה",
+    "חמאה קרה"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "sweet_cream",
+   "he": "שמנת מתוקה",
+   "syn": [
+    "שמנת להקצפה",
+    "שמנת מתוקה 32%",
+    "שמנת מתוקה 38%"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "cooking_cream",
+   "he": "שמנת לבישול",
+   "syn": [
+    "שמנת לבישול 15%",
+    "שמנת לבישול 10%"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "sour_cream",
+   "he": "שמנת חמוצה",
+   "syn": [
+    "שמנת חמוצה 15%",
+    "שמנת חמוצה 27%"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "white_cheese",
+   "he": "גבינה לבנה",
+   "syn": [
+    "גבינה לבנה 5%",
+    "גבינה לבנה 9%",
+    "גבינה רכה"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "cottage_cheese",
+   "he": "קוטג'",
+   "syn": [
+    "קוטג' 5%",
+    "קוטג' 3%",
+    "גבינת קוטג'"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "bulgarian_cheese",
+   "he": "גבינה בולגרית",
+   "syn": [
+    "בולגרית"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "feta",
+   "he": "פטה",
+   "syn": [
+    "גבינת פטה",
+    "גבינה מלוחה"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "parmesan",
+   "he": "פרמזן",
+   "syn": [
+    "גבינת פרמזן",
+    "פרמזן מגורר",
+    "פרמג'יאנו"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "mozzarella",
+   "he": "מוצרלה",
+   "syn": [
+    "גבינת מוצרלה"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "yellow_cheese",
+   "he": "גבינה צהובה",
+   "syn": [
+    "גבינה צהובה מגוררת",
+    "עמק"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "cream_cheese",
+   "he": "גבינת שמנת",
+   "syn": [
+    "ממרח גבינה"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "ricotta",
+   "he": "ריקוטה",
+   "syn": [
+    "גבינת ריקוטה"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "yogurt",
+   "he": "יוגורט",
+   "syn": [
+    "יוגורט יווני",
+    "יוגורט טבעי"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "labneh",
+   "he": "לבנה",
+   "syn": [
+    "לאבנה"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "halloumi",
+   "he": "חלומי",
+   "syn": [
+    "גבינת חלומי"
+   ],
+   "cat": "חלב וגבינות",
+   "allergens": [
+    "חלב"
+   ],
+   "staple": false
+  },
+  {
+   "id": "egg",
+   "he": "ביצה",
+   "syn": [
+    "ביצים",
+    "ביצים L",
+    "ביצים M",
+    "ביצה L",
+    "ביצים קשות",
+    "ביצה קשה",
+    "חלמון",
+    "חלמונים",
+    "חלבון",
+    "חלבונים"
+   ],
+   "cat": "ביצים",
+   "allergens": [
+    "ביצים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "chicken_breast",
+   "he": "חזה עוף",
+   "syn": [
+    "חזה",
+    "פרגית חזה",
+    "שניצל עוף"
+   ],
+   "cat": "בשר ועוף",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "chicken_thighs",
+   "he": "פרגיות",
+   "syn": [
+    "פרגית",
+    "ירכי עוף",
+    "שוקיים"
+   ],
+   "cat": "בשר ועוף",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "chicken_wings",
+   "he": "כנפיים",
+   "syn": [
+    "כנפי עוף",
+    "כנפיים עוף"
+   ],
+   "cat": "בשר ועוף",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "whole_chicken",
+   "he": "עוף שלם",
+   "syn": [
+    "עוף"
+   ],
+   "cat": "בשר ועוף",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "ground_beef",
+   "he": "בשר בקר טחון",
+   "syn": [
+    "בשר טחון",
+    "טחון",
+    "בקר טחון"
+   ],
+   "cat": "בשר ועוף",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "beef",
+   "he": "בשר בקר",
+   "syn": [
+    "בשר",
+    "נתחי בקר",
+    "צלי",
+    "אסאדו"
+   ],
+   "cat": "בשר ועוף",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "salmon",
+   "he": "סלמון",
+   "syn": [
+    "פילה סלמון",
+    "נתחי סלמון"
+   ],
+   "cat": "דגים",
+   "allergens": [
+    "דגים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "white_fish",
+   "he": "דג לבן",
+   "syn": [
+    "פילה דג",
+    "מושט",
+    "דניס",
+    "לברק",
+    "בקלה"
+   ],
+   "cat": "דגים",
+   "allergens": [
+    "דגים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "tuna",
+   "he": "טונה",
+   "syn": [
+    "טונה בשמן",
+    "טונה במים",
+    "קופסת טונה"
+   ],
+   "cat": "דגים",
+   "allergens": [
+    "דגים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "pasta",
+   "he": "פסטה",
+   "syn": [
+    "פסטה יבשה"
+   ],
+   "cat": "פסטה ודגנים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "pasta_penne",
+   "he": "פנה",
+   "syn": [
+    "פסטה פנה",
+    "פנה ריגטה"
+   ],
+   "cat": "פסטה ודגנים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "spaghetti",
+   "he": "ספגטי",
+   "syn": [
+    "פסטה ספגטי"
+   ],
+   "cat": "פסטה ודגנים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "fettuccine",
+   "he": "פטוצ'יני",
+   "syn": [
+    "פטוצ׳יני",
+    "פטוצ'יני"
+   ],
+   "cat": "פסטה ודגנים",
+   "allergens": [
+    "גלוטן",
+    "ביצים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "ptitim",
+   "he": "פתיתים",
+   "syn": [
+    "פתיתים אפויים"
+   ],
+   "cat": "פסטה ודגנים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "rice",
+   "he": "אורז",
+   "syn": [
+    "אורז לבן",
+    "אורז בסמטי",
+    "אורז פרסי",
+    "אורז יסמין"
+   ],
+   "cat": "פסטה ודגנים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "quinoa",
+   "he": "קינואה",
+   "syn": [],
+   "cat": "פסטה ודגנים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "bulgur",
+   "he": "בורגול",
+   "syn": [],
+   "cat": "פסטה ודגנים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "couscous",
+   "he": "קוסקוס",
+   "syn": [],
+   "cat": "פסטה ודגנים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "oats",
+   "he": "שיבולת שועל",
+   "syn": [
+    "קוואקר",
+    "פתיתי שיבולת שועל"
+   ],
+   "cat": "פסטה ודגנים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "flour",
+   "he": "קמח",
+   "syn": [
+    "קמח לבן",
+    "קמח חיטה",
+    "קמח תופח",
+    "קמח מלא",
+    "קמח כוסמין"
+   ],
+   "cat": "אפייה",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "white_bread",
+   "he": "לחם לבן",
+   "syn": [
+    "לחם",
+    "פרוסות לחם",
+    "לחם אחיד"
+   ],
+   "cat": "לחם ומאפים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "pita",
+   "he": "פיתה",
+   "syn": [
+    "פיתות"
+   ],
+   "cat": "לחם ומאפים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "tortilla",
+   "he": "טורטייה",
+   "syn": [
+    "טורטיה",
+    "טורטיות"
+   ],
+   "cat": "לחם ומאפים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "breadcrumbs",
+   "he": "פירורי לחם",
+   "syn": [
+    "פירורי לחם צבעוניים",
+    "פנקו"
+   ],
+   "cat": "לחם ומאפים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "puff_pastry",
+   "he": "בצק עלים",
+   "syn": [],
+   "cat": "לחם ומאפים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "petit_beurre",
+   "he": "ביסקוויטים",
+   "syn": [
+    "פתי בר",
+    "ביסקוויטים פתי בר",
+    "ביסקוויט"
+   ],
+   "cat": "לחם ומאפים",
+   "allergens": [
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "chickpeas",
+   "he": "חומוס",
+   "syn": [
+    "גרגרי חומוס",
+    "חומוס מבושל",
+    "קופסת חומוס",
+    "חומוס יבש"
+   ],
+   "cat": "קטניות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "lentils",
+   "he": "עדשים",
+   "syn": [
+    "עדשים כתומות",
+    "עדשים ירוקות",
+    "עדשים שחורות"
+   ],
+   "cat": "קטניות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "beans",
+   "he": "שעועית",
+   "syn": [
+    "שעועית לבנה",
+    "שעועית אדומה",
+    "שעועית שחורה"
+   ],
+   "cat": "קטניות",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "hummus_spread",
+   "he": "ממרח חומוס",
+   "syn": [
+    "חומוס מוכן",
+    "סלט חומוס"
+   ],
+   "cat": "קטניות",
+   "allergens": [
+    "שומשום"
+   ],
+   "staple": false
+  },
+  {
+   "id": "sugar",
+   "he": "סוכר",
+   "syn": [
+    "סוכר לבן",
+    "סוכר דק"
+   ],
+   "cat": "אפייה",
+   "allergens": [],
+   "staple": true
+  },
+  {
+   "id": "brown_sugar",
+   "he": "סוכר חום",
+   "syn": [
+    "סוכר דמררה"
+   ],
+   "cat": "אפייה",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "powdered_sugar",
+   "he": "אבקת סוכר",
+   "syn": [],
+   "cat": "אפייה",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "vanilla_sugar",
+   "he": "סוכר וניל",
+   "syn": [
+    "שקית סוכר וניל"
+   ],
+   "cat": "אפייה",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "vanilla_extract",
+   "he": "תמצית וניל",
+   "syn": [
+    "וניל"
+   ],
+   "cat": "אפייה",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "baking_powder",
+   "he": "אבקת אפייה",
+   "syn": [],
+   "cat": "אפייה",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "baking_soda",
+   "he": "סודה לשתייה",
+   "syn": [
+    "סודה לשתיה",
+    "סודה לאפייה"
+   ],
+   "cat": "אפייה",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "cornstarch",
+   "he": "קורנפלור",
+   "syn": [
+    "עמילן תירס"
+   ],
+   "cat": "אפייה",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "fresh_yeast",
+   "he": "שמרים טריים",
+   "syn": [
+    "שמרים"
+   ],
+   "cat": "אפייה",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "dry_yeast",
+   "he": "שמרים יבשים",
+   "syn": [
+    "שמרים יבשים אינסטנט"
+   ],
+   "cat": "אפייה",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "cocoa",
+   "he": "קקאו",
+   "syn": [
+    "אבקת קקאו"
+   ],
+   "cat": "אפייה",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "dark_chocolate",
+   "he": "שוקולד מריר",
+   "syn": [
+    "שוקולד מריר 70%",
+    "שוקולד"
+   ],
+   "cat": "אפייה",
+   "allergens": [
+    "חלב",
+    "סויה"
+   ],
+   "staple": false
+  },
+  {
+   "id": "chocolate_chips",
+   "he": "שוקולד צ'יפס",
+   "syn": [
+    "שוקו צ'יפס",
+    "שבבי שוקולד"
+   ],
+   "cat": "אפייה",
+   "allergens": [
+    "חלב",
+    "סויה"
+   ],
+   "staple": false
+  },
+  {
+   "id": "salt",
+   "he": "מלח",
+   "syn": [
+    "מלח גס",
+    "מלח דק",
+    "קורט מלח",
+    "מלח ים"
+   ],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": true
+  },
+  {
+   "id": "black_pepper",
+   "he": "פלפל שחור",
+   "syn": [
+    "פלפל שחור גרוס",
+    "פלפל גרוס"
+   ],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": true
+  },
+  {
+   "id": "paprika_sweet",
+   "he": "פפריקה מתוקה",
+   "syn": [
+    "פפריקה"
+   ],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "paprika_smoked",
+   "he": "פפריקה מעושנת",
+   "syn": [],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "paprika_hot",
+   "he": "פפריקה חריפה",
+   "syn": [],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "cumin",
+   "he": "כמון",
+   "syn": [
+    "כמון טחון"
+   ],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "turmeric",
+   "he": "כורכום",
+   "syn": [],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "cinnamon",
+   "he": "קינמון",
+   "syn": [],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "baharat",
+   "he": "בהרט",
+   "syn": [],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "zaatar",
+   "he": "זעתר",
+   "syn": [],
+   "cat": "תבלינים",
+   "allergens": [
+    "שומשום"
+   ],
+   "staple": false
+  },
+  {
+   "id": "sumac",
+   "he": "סומק",
+   "syn": [],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "garlic_powder",
+   "he": "שום גבישי",
+   "syn": [
+    "אבקת שום",
+    "שום יבש"
+   ],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "onion_powder",
+   "he": "בצל יבש",
+   "syn": [
+    "אבקת בצל"
+   ],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "ginger",
+   "he": "ג'ינג'ר",
+   "syn": [
+    "זנגביל",
+    "ג'ינג'ר טרי"
+   ],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "cardamom",
+   "he": "הל",
+   "syn": [
+    "הל טחון"
+   ],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "chili_flakes",
+   "he": "צ'ילי גרוס",
+   "syn": [
+    "פתיתי צ'ילי"
+   ],
+   "cat": "תבלינים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "chicken_soup_powder",
+   "he": "אבקת מרק עוף",
+   "syn": [
+    "אבקת מרק"
+   ],
+   "cat": "תבלינים",
+   "allergens": [
+    "סלרי"
+   ],
+   "staple": false
+  },
+  {
+   "id": "olive_oil",
+   "he": "שמן זית",
+   "syn": [
+    "שמן זית כתית מעולה",
+    "שמן זית כתית"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [],
+   "staple": true
+  },
+  {
+   "id": "vegetable_oil",
+   "he": "שמן",
+   "syn": [
+    "שמן קנולה",
+    "שמן צמחי",
+    "שמן חמניות",
+    "שמן לטיגון"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [],
+   "staple": true
+  },
+  {
+   "id": "tomato_paste",
+   "he": "רסק עגבניות",
+   "syn": [
+    "רסק",
+    "קופסת רסק"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "tomato_sauce",
+   "he": "רוטב עגבניות",
+   "syn": [
+    "רוטב פסטה",
+    "עגבניות מרוסקות",
+    "פסטה עגבניות"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "soy_sauce",
+   "he": "רוטב סויה",
+   "syn": [
+    "סויה"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [
+    "סויה",
+    "גלוטן"
+   ],
+   "staple": false
+  },
+  {
+   "id": "honey",
+   "he": "דבש",
+   "syn": [],
+   "cat": "שמנים ורטבים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "silan",
+   "he": "סילאן",
+   "syn": [
+    "דבש תמרים"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "tahini",
+   "he": "טחינה",
+   "syn": [
+    "טחינה גולמית",
+    "טחינה מוכנה"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [
+    "שומשום"
+   ],
+   "staple": false
+  },
+  {
+   "id": "mayonnaise",
+   "he": "מיונז",
+   "syn": [],
+   "cat": "שמנים ורטבים",
+   "allergens": [
+    "ביצים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "mustard",
+   "he": "חרדל",
+   "syn": [
+    "חרדל דיז'ון",
+    "דיז'ון"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [
+    "חרדל"
+   ],
+   "staple": false
+  },
+  {
+   "id": "ketchup",
+   "he": "קטשופ",
+   "syn": [],
+   "cat": "שמנים ורטבים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "vinegar",
+   "he": "חומץ",
+   "syn": [
+    "חומץ תפוחים",
+    "חומץ יין"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [
+    "סולפיטים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "balsamic",
+   "he": "חומץ בלסמי",
+   "syn": [
+    "בלסמי"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [
+    "סולפיטים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "schug",
+   "he": "סחוג",
+   "syn": [],
+   "cat": "שמנים ורטבים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "harissa",
+   "he": "חריסה",
+   "syn": [],
+   "cat": "שמנים ורטבים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "coconut_milk",
+   "he": "חלב קוקוס",
+   "syn": [
+    "קרם קוקוס"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "peanut_butter",
+   "he": "חמאת בוטנים",
+   "syn": [],
+   "cat": "שמנים ורטבים",
+   "allergens": [
+    "בוטנים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "pickles",
+   "he": "מלפפונים חמוצים",
+   "syn": [
+    "מלפפון חמוץ",
+    "חמוצים"
+   ],
+   "cat": "שמנים ורטבים",
+   "allergens": [],
+   "staple": false
+  },
+  {
+   "id": "sesame_seeds",
+   "he": "שומשום",
+   "syn": [
+    "שומשום קלוי",
+    "גרעיני שומשום"
+   ],
+   "cat": "אגוזים וזרעים",
+   "allergens": [
+    "שומשום"
+   ],
+   "staple": false
+  },
+  {
+   "id": "walnuts",
+   "he": "אגוזי מלך",
+   "syn": [
+    "אגוזים"
+   ],
+   "cat": "אגוזים וזרעים",
+   "allergens": [
+    "אגוזים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "almonds",
+   "he": "שקדים",
+   "syn": [
+    "שקדים פרוסים",
+    "קמח שקדים"
+   ],
+   "cat": "אגוזים וזרעים",
+   "allergens": [
+    "אגוזים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "pine_nuts",
+   "he": "צנוברים",
+   "syn": [],
+   "cat": "אגוזים וזרעים",
+   "allergens": [
+    "אגוזים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "peanuts",
+   "he": "בוטנים",
+   "syn": [],
+   "cat": "אגוזים וזרעים",
+   "allergens": [
+    "בוטנים"
+   ],
+   "staple": false
+  },
+  {
+   "id": "water",
+   "he": "מים",
+   "syn": [
+    "מים רותחים",
+    "מים פושרים",
+    "מים קרים"
+   ],
+   "cat": "אחר",
+   "allergens": [],
+   "staple": true
+  },
+  {
+   "id": "wine",
+   "he": "יין",
+   "syn": [
+    "יין לבן",
+    "יין אדום"
+   ],
+   "cat": "אחר",
+   "allergens": [
+    "סולפיטים"
+   ],
+   "staple": false
+  }
+ ]
+}

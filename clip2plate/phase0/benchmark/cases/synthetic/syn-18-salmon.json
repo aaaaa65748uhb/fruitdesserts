@@ -1,0 +1,48 @@
+{
+ "id": "syn-18-salmon",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "instagram",
+ "input": {
+  "caption": "פילה סלמון בתנור עם סילאן ושומשום 🐟 4 נתחי סלמון, 3 כפות סילאן, 2 כפות סויה, 1 כף שומשום, 180 מעלות 15 דקות",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "ingredients": [
+   {
+    "id": "salmon",
+    "q": 4,
+    "u": "unit",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "silan",
+    "q": 3,
+    "u": "tbsp",
+    "imp": "secondary",
+    "prov": "caption",
+    "alt_ids": [
+     "honey"
+    ]
+   },
+   {
+    "id": "soy_sauce",
+    "q": 2,
+    "u": "tbsp",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "sesame_seeds",
+    "q": 1,
+    "u": "tbsp",
+    "imp": "garnish",
+    "prov": "caption"
+   }
+  ],
+  "steps_min": 0
+ }
+}

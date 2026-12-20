@@ -1,0 +1,53 @@
+{
+ "id": "syn-06-speech-only",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "ביצים מקושקשות כמו במלון 😍 #שף #ארוחתבוקר",
+  "transcript": "סוד הביצים המקושקשות של המלונות: שוברים שלוש ביצים לקערה, מוסיפים כף שמנת חמוצה וקורט מלח. מחממים כף חמאה על אש נמוכה, ומערבבים כל הזמן עם מרית בלי לעצור, בערך שלוש דקות. מורידים מהאש כשהן עדיין רכות, ומעל עירית קצוצה.",
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "servings": "missing",
+  "ingredients": [
+   {
+    "id": "egg",
+    "q": 3,
+    "u": "unit",
+    "imp": "main",
+    "prov": "transcript"
+   },
+   {
+    "id": "sour_cream",
+    "q": 1,
+    "u": "tbsp",
+    "imp": "secondary",
+    "prov": "transcript"
+   },
+   {
+    "id": "salt",
+    "q": 1,
+    "u": "pinch",
+    "imp": "staple",
+    "prov": "transcript"
+   },
+   {
+    "id": "butter",
+    "q": 1,
+    "u": "tbsp",
+    "imp": "secondary",
+    "prov": "transcript"
+   },
+   {
+    "id": "chives",
+    "q": null,
+    "u": null,
+    "imp": "garnish",
+    "prov": "transcript"
+   }
+  ],
+  "steps_min": 2
+ }
+}

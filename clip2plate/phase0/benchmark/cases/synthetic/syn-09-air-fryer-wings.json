@@ -1,0 +1,55 @@
+{
+ "id": "syn-09-air-fryer-wings",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "כנפיים בair fryer 🔥 קריספי בטירוף\n1 ק\"ג כנפיים\n2 כפות סויה\n1 כף דבש\n1 כפית שום גבישי\nחצי כפית פפריקה מעושנת\n200 מעלות, 22 דקות, להפוך באמצע",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "ingredients": [
+   {
+    "id": "chicken_wings",
+    "q": 1,
+    "u": "kg",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "soy_sauce",
+    "q": 2,
+    "u": "tbsp",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "honey",
+    "q": 1,
+    "u": "tbsp",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "garlic_powder",
+    "q": 1,
+    "u": "tsp",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "paprika_smoked",
+    "q": 0.5,
+    "u": "tsp",
+    "imp": "secondary",
+    "prov": "caption",
+    "alt_ids": [
+     "paprika_sweet"
+    ]
+   }
+  ],
+  "steps_min": 1
+ }
+}

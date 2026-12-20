@@ -1,0 +1,110 @@
+{
+ "id": "syn-01-shakshuka",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "שקשוקה של שישי בבוקר 🍳🔥\nמצרכים (ל-2):\n2 כפות שמן זית\n1 בצל קצוץ\n2 שיני שום\n1 פלפל אדום\n4 עגבניות מגוררות\n1 כף רסק עגבניות\nכפית פפריקה מתוקה\nחצי כפית כמון\nמלח ופלפל\n4 ביצים\nפטרוזיליה לקישוט\nמטגנים בצל ושום, מוסיפים פלפל ועגבניות, מבשלים 10 דק' ושוברים ביצים. מכסים 5 דקות וזהו!\n#שקשוקה #ארוחתבוקר #מתכוניםקלים",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "servings": {
+   "value": 2
+  },
+  "ingredients": [
+   {
+    "id": "olive_oil",
+    "q": 2,
+    "u": "tbsp",
+    "imp": "staple",
+    "prov": "caption",
+    "alt_ids": [
+     "vegetable_oil"
+    ]
+   },
+   {
+    "id": "onion",
+    "q": 1,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "garlic",
+    "q": 2,
+    "u": "clove",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "red_pepper",
+    "q": 1,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption",
+    "alt_ids": [
+     "bell_pepper"
+    ]
+   },
+   {
+    "id": "tomato",
+    "q": 4,
+    "u": "unit",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "tomato_paste",
+    "q": 1,
+    "u": "tbsp",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "paprika_sweet",
+    "q": 1,
+    "u": "tsp",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "cumin",
+    "q": 0.5,
+    "u": "tsp",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "salt",
+    "q": null,
+    "u": "to_taste",
+    "imp": "staple",
+    "prov": "caption"
+   },
+   {
+    "id": "black_pepper",
+    "q": null,
+    "u": "to_taste",
+    "imp": "staple",
+    "prov": "caption"
+   },
+   {
+    "id": "egg",
+    "q": 4,
+    "u": "unit",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "parsley",
+    "q": null,
+    "u": null,
+    "imp": "garnish",
+    "prov": "caption"
+   }
+  ],
+  "steps_min": 2
+ }
+}

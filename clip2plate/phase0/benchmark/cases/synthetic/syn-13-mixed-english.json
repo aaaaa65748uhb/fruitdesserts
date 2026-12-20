@@ -1,0 +1,65 @@
+{
+ "id": "syn-13-mixed-english",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "instagram",
+ "input": {
+  "caption": "Creamy mushroom pasta 🍄 | פסטה פטריות קרמית\n300g פטוצ'יני\n250g פטריות שמפיניון\n200ml שמנת לבישול 15%\n2 cloves garlic\n50g פרמזן\nfresh thyme",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "ingredients": [
+   {
+    "id": "fettuccine",
+    "q": 300,
+    "u": "g",
+    "imp": "main",
+    "prov": "caption",
+    "alt_ids": [
+     "pasta"
+    ]
+   },
+   {
+    "id": "mushrooms",
+    "q": 250,
+    "u": "g",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "cooking_cream",
+    "q": 200,
+    "u": "ml",
+    "imp": "main",
+    "prov": "caption",
+    "alt_ids": [
+     "sweet_cream"
+    ]
+   },
+   {
+    "id": "garlic",
+    "q": 2,
+    "u": "clove",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "parmesan",
+    "q": 50,
+    "u": "g",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "thyme",
+    "q": null,
+    "u": null,
+    "imp": "garnish",
+    "prov": "caption"
+   }
+  ],
+  "steps_min": 0
+ }
+}

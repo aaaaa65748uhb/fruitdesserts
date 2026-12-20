@@ -1,0 +1,59 @@
+{
+ "id": "syn-07-screen-text",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "באנה ברד בקערה אחת 🍌 שמרו לפעם הבאה!",
+  "transcript": null,
+  "screen": "3 בננות בשלות | 2 ביצים | 1/3 כוס שמן | 2/3 כוס סוכר חום | 1.5 כוסות קמח | 1 כפית סודה לשתייה | 180° | 45 דק'"
+ },
+ "expected": {
+  "has_recipe": true,
+  "ingredients": [
+   {
+    "id": "banana",
+    "q": 3,
+    "u": "unit",
+    "imp": "main",
+    "prov": "screen"
+   },
+   {
+    "id": "egg",
+    "q": 2,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "screen"
+   },
+   {
+    "id": "vegetable_oil",
+    "q": 0.333,
+    "u": "cup",
+    "imp": "secondary",
+    "prov": "screen"
+   },
+   {
+    "id": "brown_sugar",
+    "q": 0.667,
+    "u": "cup",
+    "imp": "secondary",
+    "prov": "screen"
+   },
+   {
+    "id": "flour",
+    "q": 1.5,
+    "u": "cup",
+    "imp": "main",
+    "prov": "screen"
+   },
+   {
+    "id": "baking_soda",
+    "q": 1,
+    "u": "tsp",
+    "imp": "secondary",
+    "prov": "screen"
+   }
+  ],
+  "steps_min": 0
+ }
+}

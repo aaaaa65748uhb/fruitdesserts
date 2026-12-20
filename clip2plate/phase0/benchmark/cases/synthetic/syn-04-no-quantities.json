@@ -1,0 +1,77 @@
+{
+ "id": "syn-04-no-quantities",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "instagram",
+ "input": {
+  "caption": "סלט ים תיכוני רענן 🥗 מה צריך: מלפפונים, עגבניות שרי, בצל סגול, פטרוזיליה, נענע, לימון, שמן זית, מלח. חותכים הכול קטן ומתבלים. בתיאבון!",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "servings": "missing",
+  "ingredients": [
+   {
+    "id": "cucumber",
+    "q": null,
+    "u": null,
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "cherry_tomato",
+    "q": null,
+    "u": null,
+    "imp": "main",
+    "prov": "caption",
+    "alt_ids": [
+     "tomato"
+    ]
+   },
+   {
+    "id": "red_onion",
+    "q": null,
+    "u": null,
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "parsley",
+    "q": null,
+    "u": null,
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "mint",
+    "q": null,
+    "u": null,
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "lemon",
+    "q": null,
+    "u": null,
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "olive_oil",
+    "q": null,
+    "u": null,
+    "imp": "staple",
+    "prov": "caption"
+   },
+   {
+    "id": "salt",
+    "q": null,
+    "u": null,
+    "imp": "staple",
+    "prov": "caption"
+   }
+  ],
+  "steps_min": 1
+ }
+}

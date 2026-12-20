@@ -1,0 +1,74 @@
+{
+ "id": "syn-11-vegan-bowl",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "instagram",
+ "input": {
+  "caption": "באול טבעוני עם טחינה 🌱 1 כוס קינואה, 1 בטטה בקוביות, 1 קופסת חומוס מבושל (מסונן), חופן תרד, רבע כוס טחינה גולמית, מיץ מחצי לימון, 2-3 כפות מים, זעתר מעל",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "ingredients": [
+   {
+    "id": "quinoa",
+    "q": 1,
+    "u": "cup",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "sweet_potato",
+    "q": 1,
+    "u": "unit",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "chickpeas",
+    "q": 1,
+    "u": "can",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "spinach",
+    "q": 1,
+    "u": "handful",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "tahini",
+    "q": 0.25,
+    "u": "cup",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "lemon",
+    "q": 0.5,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "water",
+    "q": 2,
+    "u": "tbsp",
+    "imp": "staple",
+    "prov": "caption",
+    "q_max": 3
+   },
+   {
+    "id": "zaatar",
+    "q": null,
+    "u": null,
+    "imp": "garnish",
+    "prov": "caption"
+   }
+  ],
+  "steps_min": 0
+ }
+}

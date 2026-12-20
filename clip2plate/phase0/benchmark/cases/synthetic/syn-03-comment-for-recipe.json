@@ -1,0 +1,16 @@
+{
+ "id": "syn-03-comment-for-recipe",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "instagram",
+ "input": {
+  "caption": "עוגת שוקולד בלי קמח?! 😱 כתבו 'מתכון' בתגובות ואשלח לכם בפרטי 💌",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": false,
+  "ingredients": [],
+  "steps_min": 0
+ }
+}

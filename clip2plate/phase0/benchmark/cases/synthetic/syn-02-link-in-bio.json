@@ -1,0 +1,16 @@
+{
+ "id": "syn-02-link-in-bio",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "הפסטה הכי קרמית שתכינו השבוע 🤤🍝 המתכון המלא בלינק בביו! תייגו חבר שחייב לטעום #פסטה #אוכל #מתכון",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": false,
+  "ingredients": [],
+  "steps_min": 0
+ }
+}

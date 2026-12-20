@@ -1,0 +1,80 @@
+{
+ "id": "syn-08-cheesecake-israeli-units",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "instagram",
+ "input": {
+  "caption": "עוגת גבינה אפויה של סבתא 🧀\n2 גביעי גבינה לבנה 5%\n1 גביע שמנת חמוצה\n3 ביצים L\n3/4 כוס סוכר\n2 כפות קורנפלור\nגרידה מלימון אחד\n1 שקית סוכר וניל\nבסיס: חצי חבילה ביסקוויטים פתי בר + 100 גר' חמאה מומסת\nאופים 50 דקות ב-160 מעלות ומשאירים בתנור הכבוי עם דלת פתוחה.",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "ingredients": [
+   {
+    "id": "white_cheese",
+    "q": 2,
+    "u": "container",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "sour_cream",
+    "q": 1,
+    "u": "container",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "egg",
+    "q": 3,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "sugar",
+    "q": 0.75,
+    "u": "cup",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "cornstarch",
+    "q": 2,
+    "u": "tbsp",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "lemon",
+    "q": 1,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "vanilla_sugar",
+    "q": 1,
+    "u": "package",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "petit_beurre",
+    "q": 0.5,
+    "u": "package",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "butter",
+    "q": 100,
+    "u": "g",
+    "imp": "secondary",
+    "prov": "caption"
+   }
+  ],
+  "steps_min": 1
+ }
+}

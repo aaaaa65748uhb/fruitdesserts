@@ -1,0 +1,9 @@
+{
+  "_note": "Candidate models on NVIDIA Build. Model ids are checked against the live catalog (run.py --list-models) before a run; set enabled=false to skip one.",
+  "candidates": [
+    {"id": "nvidia/nemotron-3-ultra-550b-a55b", "role": "text: recipe extraction, substitutions", "enabled": true},
+    {"id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", "role": "video/image/audio + text", "enabled": true},
+    {"id": "google/gemma-3-27b-it", "role": "alternative (multilingual)", "enabled": true},
+    {"id": "meta/llama-4-maverick-17b-128e-instruct", "role": "alternative (vision + text)", "enabled": true}
+  ]
+}

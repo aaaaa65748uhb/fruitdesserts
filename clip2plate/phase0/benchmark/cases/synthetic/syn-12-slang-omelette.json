@@ -1,0 +1,69 @@
+{
+ "id": "syn-12-slang-omelette",
+ "source": "synthetic",
+ "source_note": "נכתב על ידי Claude לבדיקה בשלב 0. זה לא פוסט אמיתי.",
+ "platform": "tiktok",
+ "input": {
+  "caption": "יאללה מי מכין איתי? 😂🔥 חביתת ירק כמו של סבתא: 3 ביצים, חופן פטרוזיליה, חופן שמיר, 2 בצל ירוק, מלח פלפל, מטגנים בשמן. אש!!! 🔥🔥",
+  "transcript": null,
+  "screen": null
+ },
+ "expected": {
+  "has_recipe": true,
+  "ingredients": [
+   {
+    "id": "egg",
+    "q": 3,
+    "u": "unit",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "parsley",
+    "q": 1,
+    "u": "handful",
+    "imp": "main",
+    "prov": "caption"
+   },
+   {
+    "id": "dill",
+    "q": 1,
+    "u": "handful",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "green_onion",
+    "q": 2,
+    "u": "unit",
+    "imp": "secondary",
+    "prov": "caption"
+   },
+   {
+    "id": "salt",
+    "q": null,
+    "u": "to_taste",
+    "imp": "staple",
+    "prov": "caption"
+   },
+   {
+    "id": "black_pepper",
+    "q": null,
+    "u": "to_taste",
+    "imp": "staple",
+    "prov": "caption"
+   },
+   {
+    "id": "vegetable_oil",
+    "q": null,
+    "u": null,
+    "imp": "staple",
+    "prov": "caption",
+    "alt_ids": [
+     "olive_oil"
+    ]
+   }
+  ],
+  "steps_min": 1
+ }
+}

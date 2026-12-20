@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Clip2Plate recipe extraction output",
+  "type": "object",
+  "required": ["has_recipe", "is_partial", "title", "servings", "total_time_minutes", "ingredients", "steps", "warnings"],
+  "additionalProperties": false,
+  "$defs": {
+    "provenance": {"enum": ["caption", "transcript", "screen", "ai_estimate", "missing", "conflicting"]},
+    "unit": {"enum": ["g", "kg", "ml", "l", "unit", "cup", "tbsp", "tsp", "pinch", "clove", "can", "package", "container", "bunch", "handful", "slice", "to_taste", null]},
+    "numberField": {
+      "type": "object",
+      "required": ["value", "provenance"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {"type": ["number", "null"]},
+        "value_max": {"type": ["number", "null"]},
+        "provenance": {"$ref": "#/$defs/provenance"}
+      }
+    }
+  },
+  "properties": {
+    "has_recipe": {"type": "boolean"},
+    "is_partial": {"type": "boolean"},
+    "title": {"type": ["string", "null"]},
+    "servings": {"$ref": "#/$defs/numberField"},
+    "total_time_minutes": {"$ref": "#/$defs/numberField"},
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name_he", "ingredient_id", "quantity", "unit", "importance", "provenance"],
+        "additionalProperties": false,
+        "properties": {
+          "name_he": {"type": "string"},
+          "ingredient_id": {"type": ["string", "null"]},
+          "quantity": {"type": ["number", "null"]},
+          "quantity_max": {"type": ["number", "null"]},
+          "unit": {"$ref": "#/$defs/unit"},
+          "importance": {"enum": ["main", "secondary", "garnish", "staple"]},
+          "provenance": {"$ref": "#/$defs/provenance"},
+          "conflict_values": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "object",
+              "required": ["quantity", "source"],
+              "additionalProperties": false,
+              "properties": {
+                "quantity": {"type": ["number", "null"]},
+                "unit": {"$ref": "#/$defs/unit"},
+                "source": {"enum": ["caption", "transcript", "screen"]}
+              }
+            }
+          },
+          "note": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "provenance"],
+        "additionalProperties": false,
+        "properties": {
+          "text": {"type": "string"},
+          "timer_seconds": {"type": ["integer", "null"]},
+          "provenance": {"$ref": "#/$defs/provenance"}
+        }
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  }
+}
