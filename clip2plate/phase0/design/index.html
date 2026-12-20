@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>לוח העיצוב של Clip2Plate</title>
+<meta name="claude:search" content="לוח עיצוב לאפליקציית הבישול Clip2Plate בעברית: 21 מסכי טלפון בעיצוב מלא, מאונבורדינג דרך ייבוא מתכון, מסך מתכון ומצב בישול, ועד מטבח, קניות ומצבי שגיאה. כולל צבעים, טיפוגרפיה, רמות זכוכית, רכיבים ומתג שמדגים את המצב הקל למכשירים חלשים. דומה ללוח עיצוב או מוקאפ של אפליקציה שמוגש לאישור.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8F0,#1a130f);--band:light-dark(#ffffff,#231913);--ink:light-dark(#382920,#FFF3E6);--mut:light-dark(#6b5446,#d6c0ad);--line:light-dark(#eadbcc,#3b2d24);
+--tang:#FF783E;--tangd:light-dark(#B84A1A,#FF9A6B);
+--serif:"Frank Ruhl Libre","David Libre",Georgia,serif;--sans:"Heebo","Assistant","Arial Hebrew",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--tangd)}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;margin:0 0 .35em;font-weight:700}
+h1{font-size:clamp(34px,4.8vw,52px);font-weight:900}
+h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font-size:20px}
+p{max-width:68ch}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+section.band:nth-of-type(even){background:var(--band)}
+.wrap{max-width:1240px;margin-inline:auto}
+.k{font:500 15px/1.4 var(--sans);color:var(--mut);margin:0 0 6px}
+.note{font-size:14.5px;color:var(--mut)}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.top p{margin:.2em 0 0}
+.lite{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);font:700 15px var(--sans);cursor:pointer}
+.lite:focus-visible,.toc a:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.lite i{width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.lite i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:inset-inline-start .2s}
+.lite[aria-pressed=true] i{background:var(--tang)}.lite[aria-pressed=true] i::after{inset-inline-start:19px}
+.toc{display:flex;gap:6px;white-space:nowrap;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:6px 12px;border-radius:99px;background:var(--band)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:34px 24px;justify-items:center;margin-top:26px}
+.flow figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.flow figcaption{font-size:14.5px;color:var(--mut);text-align:center;max-width:30ch}
+.flow figcaption b{display:block;color:var(--ink);font-size:15.5px}
+.hero .flow{grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
+/* ---------- phone ---------- */
+.ph{width:272px;flex:none;aspect-ratio:9/19.2;border-radius:44px;background:#120c09;padding:9px;box-shadow:0 30px 60px -26px rgba(56,41,32,.6),inset 0 0 0 2px #4a382d}
+.s{height:100%;border-radius:35px;overflow:hidden;background:#FFF8F0;color:#382920;position:relative;display:flex;flex-direction:column;font:13px/1.4 var(--sans);isolation:isolate}
+.s.bg{background:radial-gradient(circle at 85% 8%,#FFD8BB 0 22%,transparent 46%),radial-gradient(circle at 0% 60%,#e3efe5 0 18%,transparent 40%),#FFF8F0}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;font:700 12px/1 var(--sans);position:relative;z-index:2}
+.sb i{width:16px;height:8px;border-radius:2px;background:currentColor;opacity:.75}
+.hd{padding:6px 18px 10px;position:relative;z-index:2}
+.hd small{display:block;color:#6b5446;font-size:12.5px}
+.hd b{display:block;font:700 21px/1.15 var(--serif)}
+.sv{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.g{background:rgba(255,248,240,.64);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 22px -14px rgba(56,41,32,.45)}
+.g2{background:rgba(255,255,255,.72);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 16px -10px rgba(56,41,32,.35)}
+body.lt .g,body.lt .g2{backdrop-filter:none;-webkit-backdrop-filter:none;background:#FFFBF6;border-color:#f1e3d4}
+body.lt .gd{backdrop-filter:none;-webkit-backdrop-filter:none;background:#3a2c23}
+.chips{display:flex;gap:6px;padding:0 16px 10px;flex-wrap:wrap}
+.chips.one{flex-wrap:nowrap;overflow:hidden;-webkit-mask:linear-gradient(to left,#000 80%,transparent);mask:linear-gradient(to left,#000 80%,transparent)}
+.chip{font-size:12px;padding:3px 10px;border-radius:99px;background:#fff;border:1px solid #eadbcc;white-space:nowrap}
+.chip.on{background:#382920;color:#FFF8F0;border-color:#382920}
+.chip.sg{background:#e3efe5;color:#3F6B4A;border-color:#cfe3d4;font-weight:700}
+.list{display:flex;flex-direction:column;gap:8px;padding:0 12px;flex:1;position:relative;z-index:1}
+.cd{display:flex;align-items:center;gap:10px;border-radius:20px;padding:8px 10px}
+.th{width:46px;height:46px;border-radius:14px;flex:none}
+.cd .tx{flex:1}
+.cd b{display:block;font-size:13.5px}
+.cd small{color:#6b5446;font-size:12px}
+.ring{width:44px;height:44px;flex:none}
+.ring .rt{fill:none;stroke:#f1e3d4;stroke-width:5}
+.ring .rv{fill:none;stroke-width:5;stroke-linecap:round;animation:fill .9s cubic-bezier(.2,.8,.2,1) both}
+.ring text{font:800 11.5px var(--sans);fill:#382920}
+@keyframes fill{from{stroke-dasharray:0 113.1}}
+@media(prefers-reduced-motion:reduce){.ring .rv,.bring .rv{animation:none}}
+.tab{margin:8px 10px 12px;display:flex;justify-content:space-around;align-items:center;border-radius:26px;padding:7px 4px;position:relative;z-index:3}
+.tab span{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:#6b5446;gap:2px}
+.tab span.on{color:#382920;font-weight:700}
+.tab .plus{width:44px;height:44px;border-radius:50%;background:#FF783E;color:#382920;justify-content:center;box-shadow:0 8px 16px -6px rgba(255,120,62,.8)}
+.tab .plus .sv{width:22px;height:22px;stroke-width:2.4}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:16px;min-height:44px;padding:0 14px;font-weight:800;font-size:13.5px}
+.b1{background:#FF783E;color:#382920}.b2{border:1.5px solid #382920}.b3{color:#B84A1A;text-decoration:underline;text-underline-offset:3px;min-height:auto;padding:4px}
+.foot{padding:10px 14px 16px;display:flex;gap:8px;position:relative;z-index:2}
+.foot .btn{flex:1}
+.pv{align-self:flex-start;font:700 11px/1.6 var(--sans);padding:0 8px;border-radius:99px;white-space:nowrap}
+.p1{background:#e3efe5;color:#3F6B4A}.p2{background:#FFD8BB;color:#8f3510}.p3{border:1.3px dashed #382920;color:#382920}.p4{background:#382920;color:#FFF8F0}
+.row{background:#fff;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.row b{font-weight:600}
+.pad{padding:0 16px}
+.title{font:700 22px/1.15 var(--serif);margin:2px 16px 4px}
+.sub{color:#6b5446;font-size:12.5px;margin:0 16px 10px}
+.dots{display:flex;gap:5px;justify-content:center;padding:8px 0 2px}
+.dots i{width:6px;height:6px;border-radius:3px;background:#e2cfbd}.dots i.on{width:18px;background:#FF783E}
+.opt{display:flex;flex-direction:column;gap:2px;border-radius:18px;padding:11px 14px;background:#fff;border:1.5px solid #eadbcc}
+.opt.on{border-color:#FF783E;background:#FFF1E6}
+.opt b{font:700 16px var(--serif)}
+.opt small{color:#6b5446}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 14px}
+.tick{display:flex;align-items:center;gap:7px;background:#fff;border-radius:12px;padding:8px 9px;font-size:12.5px;border:1px solid #f1e3d4}
+.tick .bx{width:18px;height:18px;border-radius:6px;border:1.5px solid #c9b5a3;flex:none;display:grid;place-items:center}
+.tick.on{background:#eef6f0;border-color:#cfe3d4}.tick.on .bx{background:#3F6B4A;border-color:#3F6B4A;color:#fff}
+.tick .bx .sv{width:12px;height:12px;stroke-width:3}
+.lbl{font-weight:700;font-size:12.5px;margin:10px 16px 6px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:7px 0}
+.step .st{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:12px}
+.st.done{background:#3F6B4A;color:#fff}.st.now{background:#FF783E;color:#382920}.st.wait{border:1.5px solid #c9b5a3;color:#6b5446}
+.step .sv{width:13px;height:13px;stroke-width:3}
+.sheet{position:absolute;inset-inline:0;bottom:0;border-radius:28px 28px 34px 34px;padding:10px 14px 16px;z-index:4;display:flex;flex-direction:column;gap:8px}
+.sheet .grab{width:38px;height:4px;border-radius:2px;background:#d8c4b2;margin:0 auto 4px}
+.dim{position:absolute;inset:0;background:rgba(36,25,19,.34);z-index:3}
+.opt-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;font-weight:600}
+.opt-row .ic{width:32px;height:32px;border-radius:10px;background:#FFF1E6;display:grid;place-items:center;color:#B84A1A}
+.field{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #eadbcc;border-radius:14px;padding:0 6px 0 12px;min-height:44px;color:#6b5446}
+.field .btn{min-height:32px;padding:0 10px;border-radius:10px;font-size:12px}
+.hero-img{height:190px;position:relative;flex:none}
+.hero-img .gbtn{position:absolute;top:34px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;z-index:2}
+.hero-img .gbtn.r{inset-inline-start:14px}.hero-img .gbtn.l{inset-inline-end:14px}
+.meta{display:flex;gap:6px;padding:0 16px 8px;flex-wrap:wrap}
+.ing{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f1e3d4;font-size:12.5px}
+.ing .m{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ing .m .sv{width:12px;height:12px;stroke-width:3}
+.m.y{background:#e3efe5;color:#3F6B4A}.m.n{background:#FFD8BB;color:#8f3510}.m.sw{background:#382920;color:#FFF8F0}
+.ing span{flex:1}.ing small{color:#6b5446}
+.bring{width:84px;height:84px;flex:none}
+.bring text{font:800 18px var(--sans);fill:#382920}
+.bring .rv{animation:fill2 .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fill2{from{stroke-dasharray:0 226.2}}
+.stepper{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:6px 8px;justify-content:space-between}
+.stepper .c{width:34px;height:34px;border-radius:10px;background:#FFF1E6;display:grid;place-items:center}
+.stepper b{font:800 18px var(--sans)}
+.tog{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:9px 12px;font-weight:600}
+.tog i{width:36px;height:21px;border-radius:99px;background:#e2cfbd;position:relative;flex:none}
+.tog i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:15px;height:15px;border-radius:50%;background:#fff}
+.tog.on i{background:#3F6B4A}.tog.on i::after{inset-inline-start:18px}
+.ck{background:#2a1f18;color:#FFF8F0}
+.ck .stp{margin:6px 18px 0;color:#FFD8BB;font-size:12.5px}
+.ck .pr{display:flex;gap:4px;margin:6px 18px 0}.ck .pr i{flex:1;height:4px;border-radius:2px;background:#5a463a}.ck .pr i.on{background:#FF783E}
+.ck .big{font:700 22px/1.3 var(--sans);margin:22px 18px 0;flex:1}
+.ck .big small{display:block;font:400 13px/1.5 var(--sans);color:#FFD8BB;margin-top:14px}
+.ck .tm{align-self:flex-start;margin:0 18px 12px;background:#FF783E;color:#382920;border-radius:99px;padding:6px 14px;font:800 15px/1.2 var(--sans);display:flex;gap:6px;align-items:center}
+.ck .mic{margin:0 18px 12px;border-radius:14px;padding:8px 12px;font-size:12px;color:#e8f3ea;display:flex;gap:8px;align-items:center}
+.gd{background:rgba(145,185,154,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12)}
+.ck .b2{border-color:#FFF8F0;color:#FFF8F0}
+.share-card{margin:4px 22px 10px;border-radius:24px;overflow:hidden;background:#FF783E;color:#382920;box-shadow:0 18px 30px -18px rgba(56,41,32,.7)}
+.share-card .pic{height:170px}
+.share-card .cap{padding:10px 14px 12px}
+.share-card .cap b{display:block;font:900 19px/1.15 var(--serif)}
+.share-card .cap small{font-size:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
+.tile{border-radius:18px;overflow:hidden;background:#fff}
+.tile .pic{height:78px}
+.tile div{padding:6px 8px 8px;font-size:12px}
+.tile b{display:block;font-size:12.5px}
+.seg{display:flex;margin:0 14px 10px;background:#f3e6d8;border-radius:12px;padding:3px}
+.seg span{flex:1;text-align:center;padding:6px 4px;border-radius:9px;font-size:12px}
+.seg span.on{background:#fff;font-weight:700;box-shadow:0 2px 6px -3px rgba(56,41,32,.4)}
+.fridge{height:200px;margin:0 14px;border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(#f4f1ea,#e6e1d6)}
+.fridge::before,.fridge::after{content:"";position:absolute;inset-inline:0;height:4px;background:#d3ccbf}
+.fridge::before{top:66px}.fridge::after{top:134px}
+.fridge i{position:absolute;border-radius:8px}
+.fridge .tg{position:absolute;font:700 10.5px var(--sans);padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.92);color:#382920;white-space:nowrap}
+.det{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:7px 10px;font-size:12.5px}
+.det span{flex:1}.det small{color:#6b5446}
+.det .yn{display:flex;gap:4px}.det .yn i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.yn .a{background:#3F6B4A;color:#fff}.yn .b{background:#f3e6d8;color:#6b5446}.yn .sv{width:13px;height:13px;stroke-width:3}
+.aisle{font-weight:700;font-size:12px;color:#6b5446;margin:8px 16px 4px}
+.item{display:flex;align-items:center;gap:9px;padding:7px 16px;font-size:13px}
+.item .bx{width:20px;height:20px;border-radius:7px;border:1.5px solid #c9b5a3;flex:none;display:grid;place-items:center}
+.item.done{color:#7d6858;text-decoration:line-through}.item.done .bx{background:#3F6B4A;border-color:#3F6B4A;color:#fff}
+.item .bx .sv{width:12px;height:12px;stroke-width:3}
+.item small{color:#6b5446;font-size:11.5px;display:block;text-decoration:none}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 26px;gap:8px}
+.empty .art{width:150px;height:120px;position:relative}
+.empty b{font:700 20px/1.2 var(--serif)}
+.empty p{margin:0;color:#6b5446;font-size:13px}
+.banner{margin:0 12px 8px;border-radius:16px;padding:8px 12px;display:flex;gap:8px;align-items:center;font-size:12px}
+/* food art */
+.f1{background:radial-gradient(circle at 36% 40%,#ffcf3a 0 10%,#fffaf0 11% 18%,transparent 19%),radial-gradient(circle at 64% 62%,#ffcf3a 0 10%,#fffaf0 11% 18%,transparent 19%),radial-gradient(circle,#5f8f3e 0 60%,#2e2018 61% 68%,#efe2d2 69%)}
+.f2{background:radial-gradient(circle at 30% 34%,#fff 0 11%,transparent 12%),radial-gradient(circle at 68% 66%,#ffe27a 0 9%,transparent 10%),repeating-linear-gradient(35deg,#f3d38a 0 4px,#e2b65e 4px 7px)}
+.f3{background:radial-gradient(circle at 36% 44%,#c99a6e 0 13%,transparent 14%),radial-gradient(circle at 64% 58%,#c99a6e 0 13%,transparent 14%),radial-gradient(circle,#c8402a 0 60%,#2e2018 61% 68%,#efe2d2 69%)}
+.f4{background:radial-gradient(circle at 32% 34%,#e8455a 0 12%,transparent 13%),radial-gradient(circle at 66% 44%,#f3e9d2 0 11%,transparent 12%),radial-gradient(circle at 46% 70%,#e8455a 0 10%,transparent 11%),radial-gradient(circle,#7fb069 0 60%,#2e2018 61% 68%,#efe2d2 69%)}
+.f5{background:radial-gradient(circle at 30% 40%,#f2a65a 0 14%,transparent 15%),radial-gradient(circle at 62% 36%,#e9d7a6 0 12%,transparent 13%),radial-gradient(circle at 54% 68%,#5f8f3e 0 13%,transparent 14%),radial-gradient(circle,#f6efe2 0 60%,#2e2018 61% 68%,#efe2d2 69%)}
+.f6{background:radial-gradient(ellipse at 50% 62%,#f7e6c4 0 34%,transparent 35%),radial-gradient(ellipse at 50% 46%,#c98a4b 0 36%,transparent 37%),#FFD8BB}
+.bigplate{background:radial-gradient(circle at 42% 44%,#fff 0 4%,transparent 5%),radial-gradient(circle at 58% 54%,#fffbe8 0 5%,transparent 6%),radial-gradient(circle at 48% 60%,#5f8f3e 0 3%,transparent 4%),radial-gradient(circle at 56% 40%,#5f8f3e 0 2.5%,transparent 3.5%),repeating-radial-gradient(circle at 50% 50%,#f3d38a 0 5px,#e2b65e 5px 8px),#e2b65e;-webkit-mask:radial-gradient(circle at 50% 52%,#000 0 38%,transparent 38.5%);mask:radial-gradient(circle at 50% 52%,#000 0 38%,transparent 38.5%)}
+.plate-wrap{background:radial-gradient(circle at 50% 52%,#fffaf2 0 45%,rgba(56,41,32,.18) 46% 48%,transparent 49%),radial-gradient(circle at 20% 20%,#FFB48F 0 20%,transparent 21%),radial-gradient(circle at 85% 80%,#91B99A 0 16%,transparent 17%),#FFD8BB}
+/* board parts */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,124px),1fr));gap:16px 14px}
+.sw i{display:block;height:70px;border-radius:16px;margin-bottom:6px;box-shadow:inset 0 0 0 1px rgba(56,41,32,.12)}
+.sw div{font-size:14px;line-height:1.45}.sw b{display:block}.sw span{display:block;color:var(--mut)}
+code{font:500 13.5px ui-monospace,Menlo,Consolas,monospace;background:var(--band);padding:1px 5px;border-radius:5px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 44px;margin-top:26px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;border-radius:26px;padding:22px;background:radial-gradient(circle at 15% 30%,#FF783E 0 16%,transparent 17%),radial-gradient(circle at 80% 75%,#91B99A 0 20%,transparent 21%),radial-gradient(circle at 55% 15%,#FFD8BB 0 14%,transparent 15%),radial-gradient(circle at 40% 90%,#c8402a 0 10%,transparent 11%),#f6c79f}
+.levels div{border-radius:20px;padding:14px 16px;color:#382920;font-size:14px}
+.levels b{display:block;font:700 17px var(--serif)}
+.lv1{background:rgba(255,248,240,.55);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.45)}
+.lv2{background:rgba(255,248,240,.65);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.5)}
+.lv3{background:rgba(255,248,240,.74);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.6)}
+.lv4{background:#FFFBF6;border:1px solid #f1e3d4}
+.type p{margin:.1em 0}
+.type .t1{font:900 34px/1.1 var(--serif)}.type .t2{font:700 28px/1.1 var(--serif)}.type .t3{font:700 22px/1.2 var(--serif)}
+.type .t4{font:700 18px var(--sans)}.type .t5{font:400 16px var(--sans)}.type .t6{font:400 14px var(--sans);color:var(--mut)}
+.comp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 18px}
+.comp .btn{min-width:120px}
+.comp .b2{border-color:var(--ink);color:var(--ink)}
+.comp .b3{color:var(--tangd)}
+ul.tight{padding-inline-start:1.1em}ul.tight li{margin:.35em 0;max-width:68ch}
+.approve{background:#2a1f18;color:#FFF8F0}
+.approve h2{color:#FFF8F0}
+.approve ol{max-width:68ch;padding-inline-start:1.2em}.approve li{margin:.5em 0}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a1 1 0 0 0 1 1h13"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="fridge" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M6 10h12M9.5 5.5v2M9.5 13v3"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.3L20 7.5H6.4"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L11.8 5.2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m21.5 8-6 4 6 4z"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+<symbol id="text" viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M19 10.5a7 7 0 0 1-14 0M12 17.5V22"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 8.5a2 2 0 0 1 2-2h2.2l1.8-3h6l1.8 3H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.8"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/></symbol>
+<symbol id="wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4.5-2.6M19 13a10 10 0 0 0-2.2-1.6M2 9a15 15 0 0 1 5-2.9M22 9a15 15 0 0 0-8.5-3.9M12 20h.01"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.6A8.5 8.5 0 1 1 21 12z"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></symbol>
+</svg>
+
+<header class="band hero">
+<div class="wrap">
+<div class="top">
+<div>
+<p class="k">שלב 0 · לוח עיצוב לאישור</p>
+<h1>כך תיראה Clip2Plate</h1>
+<p>21 מסכים בעיצוב מלא: מהפתיחה הראשונה ועד הבישול. הכיוון: מגזין אוכל מודרני, זכוכית בכל מקום, עם מצב קל למכשירים חלשים. כל המתכונים והמספרים הם דוגמה. איורי האוכל זמניים, ובאפליקציה יופיעו התמונות מהפוסט המקורי.</p>
+</div>
+<button class="lite" id="lite" type="button" aria-pressed="false"><i></i>להציג מצב קל</button>
+</div>
+<div class="flow">
+<figure>
+<div class="ph"><div class="s bg">
+<div class="sb"><span>18:42</span><i></i></div>
+<div class="hd"><small>ערב טוב</small><b>מה אפשר להכין עכשיו?</b></div>
+<div class="chips one"><span class="chip on">הכול</span><span class="chip">עד 30 דק׳</span><span class="chip">צמחוני</span><span class="chip">ארוחת ערב</span></div>
+<div class="list">
+<div class="cd g2"><span class="th f1"></span><div class="tx"><b>שקשוקה ירוקה</b><small>25 דק׳ · יש הכול</small></div><svg class="ring" viewBox="0 0 44 44"><circle class="rt" cx="22" cy="22" r="18"/><circle class="rv" cx="22" cy="22" r="18" stroke="#3F6B4A" stroke-dasharray="113.1 113.1" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">100%</text></svg></div>
+<div class="cd g2"><span class="th f2"></span><div class="tx"><b>פסטה לימון וריקוטה</b><small>20 דק׳ · חסר 1</small></div><svg class="ring" viewBox="0 0 44 44"><circle class="rt" cx="22" cy="22" r="18"/><circle class="rv" cx="22" cy="22" r="18" stroke="#FF783E" stroke-dasharray="86 113.1" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">76%</text></svg></div>
+<div class="cd g2"><span class="th f3"></span><div class="tx"><b>קציצות דג ברוטב</b><small>45 דק׳ · חסרים 3</small></div><svg class="ring" viewBox="0 0 44 44"><circle class="rt" cx="22" cy="22" r="18"/><circle class="rv" cx="22" cy="22" r="18" stroke="#c9a27a" stroke-dasharray="65.6 113.1" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">58%</text></svg></div>
+<div class="cd g2"><span class="th f4"></span><div class="tx"><b>סלט חלומי ואבטיח</b><small>15 דק׳ · חסרים 2</small></div><svg class="ring" viewBox="0 0 44 44"><circle class="rt" cx="22" cy="22" r="18"/><circle class="rv" cx="22" cy="22" r="18" stroke="#c9a27a" stroke-dasharray="46.4 113.1" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">41%</text></svg></div>
+</div>
+<div class="tab g"><span class="on"><svg class="sv"><use href="#home"/></svg>בית</span><span><svg class="sv"><use href="#book"/></svg>המתכונים</span><span class="plus"><svg class="sv"><use href="#plus"/></svg></span><span><svg class="sv"><use href="#fridge"/></svg>המטבח</span><span><svg class="sv"><use href="#cart"/></svg>קניות</span></div>
+</div></div>
+<figcaption><b>בית</b>מתכונים לפי אחוז התאמה למטבח</figcaption>
+</figure>
+<figure>
+<div class="ph"><div class="s">
+<div class="hero-img plate-wrap"><div class="sb"><span>18:45</span><i></i></div><span class="gbtn r g"><svg class="sv"><use href="#back"/></svg></span><span class="gbtn l g"><svg class="sv"><use href="#share"/></svg></span><div class="bigplate" style="position:absolute;inset:0"></div></div>
+<p class="title" style="margin-top:12px">פסטה לימון וריקוטה</p>
+<div class="meta"><span class="chip"><svg class="sv" style="width:12px;height:12px;vertical-align:-2px"><use href="#clock"/></svg> 20 דק׳</span><span class="chip">2 מנות</span><span class="chip">מאינסטגרם</span></div>
+<div class="pad" style="display:flex;gap:12px;align-items:center;margin-bottom:6px"><svg class="bring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#f1e3d4" stroke-width="8"/><circle class="rv" cx="42" cy="42" r="36" fill="none" stroke="#FF783E" stroke-width="8" stroke-linecap="round" stroke-dasharray="171.9 226.2" transform="rotate(-90 42 42)"/><text x="42" y="49" text-anchor="middle">76%</text></svg><div><b style="font:700 16px var(--serif)">כמעט הכול</b><br><small style="color:#6b5446">עם קוטג׳ במקום ריקוטה<br>ההתאמה עולה ל-93%</small></div></div>
+<div class="pad" style="flex:1">
+<div class="ing"><span class="m y"><svg class="sv"><use href="#check"/></svg></span><span>פסטה</span><small>250 גרם</small></div>
+<div class="ing"><span class="m n"><svg class="sv"><use href="#x"/></svg></span><span>ריקוטה</span><small>200 גרם</small></div>
+<div class="ing"><span class="m y"><svg class="sv"><use href="#check"/></svg></span><span>לימון</span><small>1</small></div>
+</div>
+<div class="foot"><span class="btn b1">לבשל עכשיו</span><span class="btn b2">התאמה</span></div>
+</div></div>
+<figcaption><b>מתכון</b>טבעת התאמה, מה יש ומה חסר</figcaption>
+</figure>
+<figure>
+<div class="ph"><div class="s ck">
+<div class="sb"><span>19:02</span><i></i></div>
+<p class="stp">שלב 3 מתוך 7 · המסך נשאר דולק</p>
+<div class="pr"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<p class="big">מטגנים את הבצל עד שהוא שקוף, כ-6 דקות.<small>צריך לשלב הזה: 2 בצלים, 2 כפות שמן זית</small></p>
+<span class="tm"><svg class="sv"><use href="#timer"/></svg>06:00</span>
+<div class="mic gd"><svg class="sv"><use href="#mic"/></svg>מקשיב: "הבא", "חזור", "טיימר", "תקריא שוב"</div>
+<div class="foot"><span class="btn b2">הקודם</span><span class="btn b1">הבא</span></div>
+</div></div>
+<figcaption><b>מצב בישול</b>שלב אחד במסך, הקראה ופקודות קוליות</figcaption>
+</figure>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="חלקי הלוח"><a href="#base">יסודות</a><a href="#comp">רכיבים</a><a href="#onb">אונבורדינג</a><a href="#imp">ייבוא</a><a href="#cook">מתכון ובישול</a><a href="#kitchen">מטבח וקניות</a><a href="#states">מצבים מיוחדים</a><a href="#ok">מה לאשר</a></nav>
+
+<main>
+<section class="band" id="base"><div class="wrap">
+<p class="k">יסודות</p>
+<h2>צבעי המותג, בגרסה שגם קריאה</h2>
+<div class="sw">
+<div><i style="background:#FF783E"></i><b>Tangerine</b><code dir="ltr">#FF783E</code><span>כפתורים</span></div>
+<div><i style="background:#B84A1A"></i><b>Tangerine Deep</b><code dir="ltr">#B84A1A</code><span>טקסט כתום</span></div>
+<div><i style="background:#FFD8BB"></i><b>Soft Peach</b><code dir="ltr">#FFD8BB</code><span>רקעים ותגים</span></div>
+<div><i style="background:#FFF8F0"></i><b>Vanilla Cream</b><code dir="ltr">#FFF8F0</code><span>רקע האפליקציה</span></div>
+<div><i style="background:#fff"></i><b>Milk White</b><code dir="ltr">#FFFFFF</code><span>כרטיסים</span></div>
+<div><i style="background:#91B99A"></i><b>Sage Green</b><code dir="ltr">#91B99A</code><span>"יש לך"</span></div>
+<div><i style="background:#3F6B4A"></i><b>Sage Deep</b><code dir="ltr">#3F6B4A</code><span>טקסט ירוק, 100%</span></div>
+<div><i style="background:#382920"></i><b>Espresso</b><code dir="ltr">#382920</code><span>טקסט, מצב בישול</span></div>
+</div>
+<div class="cols">
+<div class="type">
+<h3>טיפוגרפיה</h3>
+<p class="t1">כותרת ראשית 34</p>
+<p class="t2">כותרת 28</p>
+<p class="t3">כותרת משנה 22</p>
+<p class="t4">כותרת כרטיס 18</p>
+<p class="t5">גוף הטקסט 16: Heebo, נקי וקריא גם בגדלים קטנים.</p>
+<p class="t6">טקסט משני 14 · כיתוב 12</p>
+<p class="note" style="margin-top:10px">כותרות ב-Frank Ruhl Libre, גוף ב-Heebo. כל הגדלים מתרחבים לפי הגדרת הגופן בטלפון.</p>
+</div>
+<div>
+<h3>ארבע רמות זכוכית</h3>
+<div class="levels">
+<div class="lv1"><b>עדינה</b>סרגל לשוניות. טשטוש 30, אטימות 55%</div>
+<div class="lv2"><b>כרטיס</b>טשטוש 24, אטימות 65%</div>
+<div class="lv3"><b>גיליון</b>מאחורי טקסט ארוך. טשטוש 30, אטימות 74%</div>
+<div class="lv4"><b>מצב קל</b>בלי טשטוש, צבע אטום. במכשירים חלשים</div>
+</div>
+<p class="note">המתג בראש העמוד מחליף את כל המסכים למצב קל, כדי לראות שהעיצוב עובד גם בלי טשטוש.</p>
+</div>
+</div>
+<div class="cols">
+<div><h3>מרווחים ופינות</h3><p>רשת של 4 (4, 8, 12, 16, 24, 32). פינות: 12 לשדות, 20 לכרטיסים, 28 לגיליונות, ועגול מלא לתגים. יעד מגע מינימלי 44.</p></div>
+<div><h3>תנועה</h3><p>קפיץ לכרטיסים ולגיליונות (damping 18, stiffness 220). טבעת ההתאמה מתמלאת ב-900 מילישניות. לחיצה מקטינה ל-97% עם רטט קל. כשמופעלת "הפחתת תנועה" בטלפון, יש רק עמעום עדין.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="comp"><div class="wrap">
+<p class="k">רכיבים</p>
+<h2>אותם רכיבים בכל המסכים</h2>
+<div class="cols">
+<div>
+<h3>כפתורים</h3>
+<div class="comp"><span class="btn b1">לבשל עכשיו</span><span class="btn b2">התאמה</span><span class="btn b3">לקניות</span></div>
+<p class="note">כפתור ראשי: כתום עם כיתוב חום כהה (ניגודיות 5.3 ל-1). כפתור משני: מסגרת. פעולה שלישית: קישור.</p>
+<h3>תגי מקור</h3>
+<div class="comp"><span class="pv p1">מהתיאור</span><span class="pv p1">מהדיבור</span><span class="pv p1">מהמסך</span><span class="pv p2">הערכת AI</span><span class="pv p3">חסר</span><span class="pv p4">סותר</span></div>
+<p class="note">ירוק: נלקח מהמקור. אפרסק: המערכת העריכה. מקווקו: חסר. חום מלא: המקורות סותרים, ובוחרים ידנית.</p>
+</div>
+<div>
+<h3>טבעת התאמה</h3>
+<div class="comp">
+<svg class="ring" viewBox="0 0 44 44" style="width:64px;height:64px"><circle class="rt" cx="22" cy="22" r="18"/><circle class="rv" cx="22" cy="22" r="18" stroke="#3F6B4A" stroke-dasharray="113.1 113.1" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">100%</text></svg>
+<svg class="ring" viewBox="0 0 44 44" style="width:64px;height:64px"><circle class="rt" cx="22" cy="22" r="18"/><circle class="rv" cx="22" cy="22" r="18" stroke="#FF783E" stroke-dasharray="86 113.1" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">76%</text></svg>
+<svg class="ring" viewBox="0 0 44 44" style="width:64px;height:64px"><circle class="rt" cx="22" cy="22" r="18"/><circle class="rv" cx="22" cy="22" r="18" stroke="#c9a27a" stroke-dasharray="46.4 113.1" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">41%</text></svg>
+</div>
+<p class="note">ירוק מ-85% ומעלה, כתום בין 60 ל-84, חום בהיר מתחת ל-60. המספר תמיד כתוב בתוך הטבעת, כך שהצבע לא נושא לבד את המידע.</p>
+<h3>מצרך ברשימה</h3>
+<p class="note">סימן ירוק: יש. אפרסק: חסר. חום עם חיצים: יש תחליף בבית.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="onb"><div class="wrap">
+<p class="k">אונבורדינג</p>
+<h2>חמישה מסכים קצרים, ואפשר לדלג על כל אחד</h2>
+<div class="flow">
+<figure><div class="ph"><div class="s plate-wrap" style="background:radial-gradient(circle at 50% 38%,#fffaf2 0 26%,rgba(56,41,32,.14) 27% 28%,transparent 29%),radial-gradient(circle at 15% 12%,#FFB48F 0 14%,transparent 15%),radial-gradient(circle at 88% 58%,#91B99A 0 12%,transparent 13%),#FFD8BB">
+<div class="sb"><span>09:12</span><i></i></div>
+<div class="bigplate" style="position:absolute;left:0;right:0;top:40px;height:300px;-webkit-mask:radial-gradient(circle at 50% 50%,#000 0 34%,transparent 34.5%);mask:radial-gradient(circle at 50% 50%,#000 0 34%,transparent 34.5%)"></div>
+<div style="margin-top:auto;padding:0 20px 8px;position:relative"><p style="font:900 34px/1 var(--serif);margin:0;text-align:right" dir="ltr">Clip2Plate</p><p style="font:700 18px/1.3 var(--serif);margin:6px 0 14px">מהפיד שלך לצלחת שלך</p></div>
+<div class="foot" style="flex-direction:column;gap:6px"><span class="btn b1">בואו נתחיל</span><small style="text-align:center;color:#6b5446">בלי הרשמה. אפשר להתחבר עם Google אחר כך.</small></div>
+</div></div><figcaption><b>פתיחה</b>מותג, סלוגן ופעולה אחת</figcaption></figure>
+
+<figure><div class="ph"><div class="s">
+<div class="sb"><span>09:12</span><i></i></div>
+<div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+<p class="title" style="margin-top:14px">איך לפנות אליך?</p>
+<p class="sub">כך נכתוב את כל ההודעות באפליקציה. אפשר לשנות בכל זמן.</p>
+<div class="pad" style="display:flex;flex-direction:column;gap:8px">
+<div class="opt"><b>את</b><small>"מה תרצי לבשל היום?"</small></div>
+<div class="opt on"><b>אתה</b><small>"מה תרצה לבשל היום?"</small></div>
+<div class="opt"><b>בלשון רבים</b><small>"מה תרצו לבשל היום?"</small></div>
+</div>
+<div class="foot" style="margin-top:auto"><span class="btn b1">המשך</span><span class="btn b3" style="flex:none">דילוג</span></div>
+</div></div><figcaption><b>צורת פנייה</b>עד שבוחרים, פונים ברבים</figcaption></figure>
+
+<figure><div class="ph"><div class="s">
+<div class="sb"><span>09:13</span><i></i></div>
+<div class="dots"><i></i><i class="on"></i><i></i><i></i></div>
+<p class="title" style="margin-top:10px">מי אוכל ומה לא</p>
+<div class="pad"><div class="stepper"><span style="display:flex;gap:6px;align-items:center;font-weight:600"><svg class="sv"><use href="#users"/></svg>אוכלים בבית</span><span style="display:flex;align-items:center;gap:10px"><span class="c"><svg class="sv"><use href="#minus"/></svg></span><b>2</b><span class="c"><svg class="sv"><use href="#plus"/></svg></span></span></div></div>
+<p class="lbl">תזונה</p>
+<div class="chips"><span class="chip on">הכול</span><span class="chip">צמחוני</span><span class="chip">טבעוני</span></div>
+<p class="lbl" style="margin-top:2px">אלרגיות</p>
+<div class="chips"><span class="chip">גלוטן</span><span class="chip sg">חלב</span><span class="chip">ביצים</span><span class="chip">אגוזים</span><span class="chip">בוטנים</span><span class="chip sg">שומשום</span><span class="chip">סויה</span><span class="chip">דגים</span></div>
+<div class="pad"><div class="tog on"><span>כשרות: לא לערבב בשר וחלב</span><i></i></div></div>
+<p class="sub" style="margin-top:8px">האלרגיות נשמרות רק בטלפון.</p>
+<div class="foot" style="margin-top:auto"><span class="btn b1">המשך</span><span class="btn b3" style="flex:none">דילוג</span></div>
+</div></div><figcaption><b>משק בית ותזונה</b>כשרות אופציונלית</figcaption></figure>
+
+<figure><div class="ph"><div class="s">
+<div class="sb"><span>09:13</span><i></i></div>
+<div class="dots"><i></i><i></i><i class="on"></i><i></i></div>
+<p class="title" style="margin-top:10px">מה תמיד יש בבית?</p>
+<p class="sub">את אלה לא נספור בחישוב ההתאמה.</p>
+<div class="grid2">
+<span class="tick on"><span class="bx"><svg class="sv"><use href="#check"/></svg></span>מלח</span>
+<span class="tick on"><span class="bx"><svg class="sv"><use href="#check"/></svg></span>פלפל שחור</span>
+<span class="tick on"><span class="bx"><svg class="sv"><use href="#check"/></svg></span>שמן זית</span>
+<span class="tick on"><span class="bx"><svg class="sv"><use href="#check"/></svg></span>שמן</span>
+<span class="tick on"><span class="bx"><svg class="sv"><use href="#check"/></svg></span>סוכר</span>
+<span class="tick"><span class="bx"></span>קמח</span>
+<span class="tick on"><span class="bx"><svg class="sv"><use href="#check"/></svg></span>שום</span>
+<span class="tick on"><span class="bx"><svg class="sv"><use href="#check"/></svg></span>בצל</span>
+<span class="tick"><span class="bx"></span>ביצים</span>
+<span class="tick"><span class="bx"></span>רסק עגבניות</span>
+<span class="tick on"><span class="bx"><svg class="sv"><use href="#check"/></svg></span>פפריקה</span>
+<span class="tick"><span class="bx"></span>כמון</span>
+</div>
+<div class="foot" style="margin-top:auto"><span class="btn b1">אישור (8)</span></div>
+</div></div><figcaption><b>רשימת יסוד</b>מאשרים פעם אחת</figcaption></figure>
+
+<figure><div class="ph"><div class="s">
+<div class="sb"><span>09:14</span><i></i></div>
+<div class="dots"><i></i><i></i><i></i><i class="on"></i></div>
+<p class="title" style="margin-top:10px">ככה שומרים מתכון</p>
+<div style="margin:6px 22px 12px;height:210px;border-radius:24px;background:linear-gradient(160deg,#3b2d24,#1d1511);position:relative;overflow:hidden">
+<div style="position:absolute;inset:14px 14px auto;height:96px;border-radius:14px" class="f2"></div>
+<div class="g" style="position:absolute;inset-inline:10px;bottom:10px;border-radius:18px;padding:10px;display:flex;gap:10px;justify-content:center">
+<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#6b5446"><span style="width:38px;height:38px;border-radius:12px;background:#e9dccd"></span>הודעה</span>
+<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:800"><span style="width:38px;height:38px;border-radius:12px;background:#FF783E;box-shadow:0 0 0 3px #fff,0 0 0 5px #FF783E"></span>Clip2Plate</span>
+<span style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#6b5446"><span style="width:38px;height:38px;border-radius:12px;background:#e9dccd"></span>העתקה</span>
+</div></div>
+<div class="pad">
+<div class="step"><span class="st now">1</span><span>בסרטון לוחצים על "שיתוף"</span></div>
+<div class="step"><span class="st now">2</span><span>בוחרים ב-Clip2Plate</span></div>
+<div class="step"><span class="st now">3</span><span>המתכון מחכה לבדיקה קצרה</span></div>
+</div>
+<div class="foot" style="margin-top:auto"><span class="btn b1">הבנתי</span></div>
+</div></div><figcaption><b>הדגמת שיתוף</b>תפריט שיתוף כללי, לא של אפליקציה מסוימת</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="imp"><div class="wrap">
+<p class="k">ייבוא</p>
+<h2>מקישור למתכון, עם בדיקה שקופה</h2>
+<div class="flow">
+<figure><div class="ph"><div class="s bg">
+<div class="sb"><span>18:44</span><i></i></div>
+<div class="hd"><small>ערב טוב</small><b>מה אפשר להכין עכשיו?</b></div>
+<div class="list"><div class="cd g2"><span class="th f1"></span><div class="tx"><b>שקשוקה ירוקה</b><small>25 דק׳</small></div></div><div class="cd g2"><span class="th f2"></span><div class="tx"><b>פסטה לימון וריקוטה</b><small>20 דק׳</small></div></div></div>
+<div class="dim"></div>
+<div class="sheet g" style="background:rgba(255,248,240,.9)">
+<span class="grab"></span>
+<b style="font:700 19px var(--serif)">הוספת מתכון</b>
+<div class="field"><svg class="sv"><use href="#link"/></svg><span style="flex:1">הדבקת קישור</span><span class="btn b1">הדבקה</span></div>
+<div class="opt-row"><span class="ic"><svg class="sv"><use href="#video"/></svg></span>העלאת סרטון</div>
+<div class="opt-row"><span class="ic"><svg class="sv"><use href="#image"/></svg></span>צילום מסך</div>
+<div class="opt-row"><span class="ic"><svg class="sv"><use href="#text"/></svg></span>הדבקת טקסט</div>
+<small style="color:#6b5446;text-align:center">הכי מהיר: לשתף ישר מטיקטוק, אינסטגרם או יוטיוב</small>
+</div>
+</div></div><figcaption><b>גיליון ייבוא</b>נפתח מכפתור ה-+</figcaption></figure>
+
+<figure><div class="ph"><div class="s">
+<div class="sb"><span>18:44</span><i></i></div>
+<div style="margin:8px 16px 12px;display:flex;gap:12px;align-items:center"><span class="th f1" style="width:64px;height:64px;border-radius:18px"></span><div><b style="font:700 18px var(--serif)">שקשוקה ירוקה</b><br><small style="color:#6b5446">מטיקטוק · הקרדיט ליוצר/ת נשמר</small></div></div>
+<div class="pad">
+<div class="step"><span class="st done"><svg class="sv"><use href="#check"/></svg></span><span><b>קראנו את התיאור</b><br><small style="color:#6b5446">נמצאו 9 מצרכים</small></span></div>
+<div class="step"><span class="st now">2</span><span><b>מתמללים את הדיבור</b><br><small style="color:#6b5446">כדי למצוא כמויות שלא כתובות</small></span></div>
+<div class="step"><span class="st wait">3</span><span><b>מסדרים את המתכון</b></span></div>
+</div>
+<div style="margin:14px 16px;height:6px;border-radius:3px;background:#f1e3d4;overflow:hidden"><div style="width:58%;height:100%;background:#FF783E;border-radius:3px"></div></div>
+<p class="sub">אפשר לצאת. נשלח התראה כשהמתכון מוכן.</p>
+<div class="foot" style="margin-top:auto"><span class="btn b2">להמשיך ברקע</span></div>
+</div></div><figcaption><b>התקדמות</b>שלבים אמיתיים, לא אנימציה מזויפת</figcaption></figure>
+
+<figure><div class="ph"><div class="s">
+<div class="sb"><span>18:45</span><i></i></div>
+<p class="title" style="margin-top:6px">בדיקת המתכון</p>
+<div class="chips"><span class="chip sg">7 מוכנים</span><span class="chip" style="background:#382920;color:#FFF8F0">2 לבדיקה</span></div>
+<div class="list" style="gap:6px">
+<div class="row"><b>4 ביצים</b><span class="pv p1">מהתיאור</span></div>
+<div class="row"><b>2 כפות שמן זית</b><span class="pv p1">מהדיבור</span></div>
+<div class="row"><b>חבילת תרד</b><span class="pv p1">מהמסך</span></div>
+<div class="row"><b>מלח לפי הטעם</b><span class="pv p2">הערכת AI</span></div>
+<div class="row" style="border:1.5px solid #382920"><b>כמה פטה?</b><span style="display:flex;gap:6px"><span class="chip on">200 גרם · תיאור</span><span class="chip">250 · דיבור</span></span></div>
+<div class="row" style="border:1.3px dashed #382920"><b>זמן בישול</b><span class="pv p3">חסר · להוסיף</span></div>
+</div>
+<div class="foot"><span class="btn b1">שמירה</span></div>
+</div></div><figcaption><b>בדיקת מתכון</b>סתירה: בוחרים. חסר: נשאר חסר</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="cook"><div class="wrap">
+<p class="k">מתכון ובישול</p>
+<h2>מהתאמה, דרך בישול, ועד כרטיס עם קרדיט</h2>
+<div class="flow">
+<figure><div class="ph"><div class="s">
+<div class="sb"><span>18:46</span><i></i></div>
+<p class="title">פסטה לימון וריקוטה</p>
+<div class="list" style="gap:6px">
+<div class="row" style="flex-direction:row;align-items:center;gap:10px"><span class="m n" style="width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#FFD8BB;color:#8f3510"><svg class="sv" style="width:12px;height:12px;stroke-width:3"><use href="#x"/></svg></span><span style="flex:1"><b>ריקוטה</b><br><small style="color:#6b5446">חסר במטבח</small></span><span class="btn b3" style="font-size:12px">לקניות</span></div>
+</div>
+<div class="dim"></div>
+<div class="sheet g" style="background:rgba(255,248,240,.92)">
+<span class="grab"></span>
+<b style="font:700 19px var(--serif)">התאמת המתכון</b>
+<div class="stepper"><span style="font-weight:600">מנות</span><span style="display:flex;align-items:center;gap:10px"><span class="c"><svg class="sv"><use href="#minus"/></svg></span><b>4</b><span class="c"><svg class="sv"><use href="#plus"/></svg></span></span></div>
+<div class="tog"><span>בלי מוצרי חלב</span><i></i></div>
+<div class="row" style="gap:6px"><span style="display:flex;align-items:center;gap:8px;font-weight:700"><svg class="sv"><use href="#swap"/></svg>ריקוטה ← קוטג' 5%</span><small style="color:#6b5446">יש לך בבית. המרקם יהיה קצת פחות קרמי.</small><span class="pv p2"><svg class="sv" style="width:11px;height:11px;vertical-align:-1px"><use href="#spark"/></svg> הערכת AI</span></div>
+<small style="display:flex;gap:6px;align-items:center;color:#8f3510"><svg class="sv" style="width:14px;height:14px"><use href="#alert"/></svg>מכיל חלב. כדאי לבדוק את התווית.</small>
+<span class="btn b1">להחיל</span>
+</div>
+</div></div><figcaption><b>התאמה</b>מנות, תחליפים ואזהרת אלרגנים</figcaption></figure>
+
+<figure><div class="ph"><div class="s ck">
+<div class="sb"><span>19:09</span><i></i></div>
+<p class="stp">שלב 4 מתוך 7</p>
+<div class="pr"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+<p class="big">מוסיפים את הפסטה למחבת עם כוס ממי הבישול.<small>הטיימר של הפסטה עובד ברקע</small></p>
+<div class="gd" style="margin:0 18px 10px;border-radius:16px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center"><span style="display:flex;gap:8px;align-items:center"><svg class="sv"><use href="#timer"/></svg>פסטה</span><b style="font:800 20px var(--sans);color:#FF9A6B">03:41</b></div>
+<div class="mic gd"><svg class="sv"><use href="#mic"/></svg>שמעתי: "הבא"</div>
+<div class="foot"><span class="btn b2">הקודם</span><span class="btn b1">הבא</span></div>
+</div></div><figcaption><b>טיימר פעיל</b>ממשיך לרוץ בין השלבים</figcaption></figure>
+
+<figure><div class="ph"><div class="s bg">
+<div class="sb"><span>19:21</span><i></i></div>
+<p class="title" style="text-align:center;margin-top:8px">בישלת את זה!</p>
+<div class="share-card"><div class="pic plate-wrap" style="position:relative"><div class="bigplate" style="position:absolute;inset:0"></div></div><div class="cap"><b>בישלתי את זה: פסטה לימון וריקוטה</b><small>המתכון במקור: היוצר/ת המקורי/ת · Clip2Plate</small></div></div>
+<div class="pad" style="display:flex;flex-direction:column;gap:8px">
+<span class="btn b1"><svg class="sv"><use href="#chat"/></svg>שליחה בוואטסאפ</span>
+<span class="btn b2"><svg class="sv"><use href="#share"/></svg>לסטורי</span>
+</div>
+<p class="sub" style="text-align:center;margin-top:10px">אפשר להוסיף צילום של המנה שלך</p>
+</div></div><figcaption><b>סיום ושיתוף</b>הקרדיט ליוצר/ת תמיד על הכרטיס</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="kitchen"><div class="wrap">
+<p class="k">מטבח וקניות</p>
+<h2>מה יש בבית, ומה לקנות</h2>
+<div class="flow">
+<figure><div class="ph"><div class="s bg">
+<div class="sb"><span>12:30</span><i></i></div>
+<div class="hd"><b>המתכונים שלי</b></div>
+<div class="pad" style="margin-bottom:8px"><div class="field"><svg class="sv"><use href="#search"/></svg>חיפוש מתכון או מצרך</div></div>
+<div class="seg"><span class="on">הכול 24</span><span>מחכים 18</span><span>בישלת 6</span></div>
+<div class="tiles">
+<div class="tile"><div class="pic f1"></div><div><b>שקשוקה ירוקה</b>100%</div></div>
+<div class="tile"><div class="pic f2"></div><div><b>פסטה לימון</b>76%</div></div>
+<div class="tile"><div class="pic f5"></div><div><b>באול טחינה</b>68%</div></div>
+<div class="tile"><div class="pic f6"></div><div><b>עוגת גבינה</b>52%</div></div>
+</div>
+<div class="tab g" style="margin-top:auto"><span><svg class="sv"><use href="#home"/></svg>בית</span><span class="on"><svg class="sv"><use href="#book"/></svg>המתכונים</span><span class="plus"><svg class="sv"><use href="#plus"/></svg></span><span><svg class="sv"><use href="#fridge"/></svg>המטבח</span><span><svg class="sv"><use href="#cart"/></svg>קניות</span></div>
+</div></div><figcaption><b>המתכונים שלי</b>חיפוש, ו"מחכים": מה ששמרת ועוד לא בישלת</figcaption></figure>
+
+<figure><div class="ph"><div class="s bg">
+<div class="sb"><span>12:31</span><i></i></div>
+<div class="hd"><b>המטבח שלי</b></div>
+<div class="pad" style="margin-bottom:8px"><span class="btn b1"><svg class="sv"><use href="#camera"/></svg>צילום מקרר</span></div>
+<p class="lbl">יסודות (8)</p>
+<div class="chips"><span class="chip">מלח</span><span class="chip">פלפל</span><span class="chip">שמן זית</span><span class="chip">שום</span><span class="chip">בצל</span><span class="chip">+3</span></div>
+<p class="lbl" style="margin-top:2px">במקרר</p>
+<div class="list" style="gap:6px">
+<div class="row" style="flex-direction:row;justify-content:space-between;align-items:center"><b>ביצים</b><span class="pv p1">מצילום · אושר</span></div>
+<div class="row" style="flex-direction:row;justify-content:space-between;align-items:center"><b>גבינה לבנה</b><span class="pv p1">סימנת</span></div>
+<div class="row" style="flex-direction:row;justify-content:space-between;align-items:center"><b>לימון</b><span class="pv p1">מהקניות</span></div>
+</div>
+<div class="tab g"><span><svg class="sv"><use href="#home"/></svg>בית</span><span><svg class="sv"><use href="#book"/></svg>המתכונים</span><span class="plus"><svg class="sv"><use href="#plus"/></svg></span><span class="on"><svg class="sv"><use href="#fridge"/></svg>המטבח</span><span><svg class="sv"><use href="#cart"/></svg>קניות</span></div>
+</div></div><figcaption><b>המטבח שלי</b>לכל פריט כתוב מאיפה הוא הגיע</figcaption></figure>
+
+<figure><div class="ph"><div class="s">
+<div class="sb"><span>12:32</span><i></i></div>
+<p class="title">מה מצאנו במקרר</p>
+<div class="fridge">
+<i style="top:18px;inset-inline-start:22px;width:34px;height:44px;background:#f7f4ee;box-shadow:inset 0 0 0 2px #dcd5c8"></i><span class="tg" style="top:10px;inset-inline-start:12px">חלב</span>
+<i style="top:30px;inset-inline-start:84px;width:56px;height:30px;background:#efe1c2;border-radius:10px"></i><span class="tg" style="top:20px;inset-inline-start:84px">ביצים</span>
+<i style="top:92px;inset-inline-start:30px;width:46px;height:36px;background:#fff;box-shadow:inset 0 0 0 2px #e3dccf"></i><span class="tg" style="top:80px;inset-inline-start:20px">גבינה לבנה?</span>
+<i style="top:100px;inset-inline-start:120px;width:30px;height:28px;background:#d9452b;border-radius:40%"></i><span class="tg" style="top:84px;inset-inline-start:110px">פלפל?</span>
+<i style="top:154px;inset-inline-start:40px;width:70px;height:34px;background:#7fb069;border-radius:16px"></i><span class="tg" style="top:144px;inset-inline-start:36px">חסה</span>
+</div>
+<div class="list" style="gap:6px;margin-top:10px">
+<div class="det"><span><b>חלב</b> <small>בטוח</small></span><span class="yn"><i class="a"><svg class="sv"><use href="#check"/></svg></i><i class="b"><svg class="sv"><use href="#x"/></svg></i></span></div>
+<div class="det"><span><b>גבינה לבנה</b> <small>כנראה</small></span><span class="yn"><i class="a"><svg class="sv"><use href="#check"/></svg></i><i class="b"><svg class="sv"><use href="#x"/></svg></i></span></div>
+<div class="det"><span><b>פלפל אדום</b> <small>לא בטוח</small></span><span class="yn"><i class="b"><svg class="sv"><use href="#check"/></svg></i><i class="b"><svg class="sv"><use href="#x"/></svg></i></span></div>
+</div>
+<p class="sub" style="margin-top:8px">אנחנו לא בודקים טריות או תוקף מתמונה.</p>
+<div class="foot"><span class="btn b1">הוספה למטבח (4)</span></div>
+</div></div><figcaption><b>צילום מקרר</b>שום דבר לא נכנס בלי אישור</figcaption></figure>
+
+<figure><div class="ph"><div class="s">
+<div class="sb"><span>17:05</span><i></i></div>
+<div class="hd"><b>קניות</b><small>5 פריטים · ל-2 מתכונים</small></div>
+<p class="aisle">ירקות ופירות</p>
+<div class="item"><span class="bx"></span><span>לימון<small>לפסטה לימון וריקוטה</small></span></div>
+<div class="item done"><span class="bx"><svg class="sv"><use href="#check"/></svg></span><span>תרד</span></div>
+<p class="aisle">חלב וגבינות</p>
+<div class="item"><span class="bx"></span><span>ריקוטה · 200 גרם<small>לפסטה לימון וריקוטה</small></span></div>
+<div class="item"><span class="bx"></span><span>פטה · 200 גרם<small>לשקשוקה ירוקה</small></span></div>
+<p class="aisle">מזווה</p>
+<div class="item"><span class="bx"></span><span>פנה · 500 גרם</span></div>
+<div class="foot" style="margin-top:auto"><span class="btn b2"><svg class="sv"><use href="#chat"/></svg>שליחה בוואטסאפ</span></div>
+<div class="tab g" style="margin-top:0"><span><svg class="sv"><use href="#home"/></svg>בית</span><span><svg class="sv"><use href="#book"/></svg>המתכונים</span><span class="plus"><svg class="sv"><use href="#plus"/></svg></span><span><svg class="sv"><use href="#fridge"/></svg>המטבח</span><span class="on"><svg class="sv"><use href="#cart"/></svg>קניות</span></div>
+</div></div><figcaption><b>קניות</b>לפי מחלקות בסופר, ולאיזה מתכון כל פריט</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="states"><div class="wrap">
+<p class="k">מצבים מיוחדים</p>
+<h2>גם כשאין מתכון, אין רשת או אין עדיין כלום</h2>
+<div class="flow">
+<figure><div class="ph"><div class="s">
+<div class="sb"><span>10:02</span><i></i></div>
+<div class="empty">
+<div class="art"><span style="position:absolute;inset:8px 25px;border-radius:50%;background:#fffaf2;box-shadow:0 0 0 6px #FFD8BB,0 12px 20px -10px rgba(56,41,32,.5)"></span><span style="position:absolute;width:40px;height:40px;border-radius:12px;background:#FF783E;top:0;inset-inline-end:10px;display:grid;place-items:center;color:#382920"><svg class="sv"><use href="#plus"/></svg></span></div>
+<b>עוד לא נשמרו מתכונים</b>
+<p>הדרך הכי מהירה: לשתף סרטון מתכון מטיקטוק, אינסטגרם או יוטיוב.</p>
+<span class="btn b1" style="width:100%;margin-top:8px">איך משתפים?</span>
+<span class="btn b3">או להתחיל מספריית הפתיחה</span>
+</div>
+</div></div><figcaption><b>ספרייה ריקה</b>פעולה אחת ברורה</figcaption></figure>
+
+<figure><div class="ph"><div class="s">
+<div class="sb"><span>18:50</span><i></i></div>
+<div class="empty" style="flex:none;padding-top:44px;padding-bottom:16px">
+<div class="art" style="height:90px"><span style="position:absolute;inset:0 35px;border-radius:24px;background:#FFD8BB;display:grid;place-items:center;color:#8f3510"><svg class="sv" style="width:40px;height:40px"><use href="#search"/></svg></span></div>
+<b>לא מצאנו מתכון בתיאור</b>
+<p>היוצר/ת כתב/ה "המתכון בלינק בביו". כדי לא לנחש, צריך עוד מקור אחד:</p>
+</div>
+<div class="pad" style="display:flex;flex-direction:column;gap:8px">
+<div class="opt-row"><span class="ic"><svg class="sv"><use href="#video"/></svg></span>להעלות את הסרטון</div>
+<div class="opt-row"><span class="ic"><svg class="sv"><use href="#image"/></svg></span>צילום מסך של המתכון</div>
+<div class="opt-row"><span class="ic"><svg class="sv"><use href="#text"/></svg></span>להדביק את הטקסט</div>
+</div>
+<div class="foot" style="margin-top:auto"><span class="btn b2">שמירה כקישור בלבד</span></div>
+</div></div><figcaption><b>אין מתכון</b>אומרים את האמת ומציעים דרך</figcaption></figure>
+
+<figure><div class="ph"><div class="s bg">
+<div class="sb"><span>08:15</span><i></i></div>
+<div class="banner g"><svg class="sv"><use href="#wifioff"/></svg><span>אין חיבור. הספרייה ומצב הבישול עובדים כרגיל.</span></div>
+<div class="hd"><small>בוקר טוב</small><b>מה אפשר להכין עכשיו?</b></div>
+<div class="list">
+<div class="cd g2"><span class="th f1"></span><div class="tx"><b>שקשוקה ירוקה</b><small>שמור בטלפון</small></div><svg class="ring" viewBox="0 0 44 44"><circle class="rt" cx="22" cy="22" r="18"/><circle class="rv" cx="22" cy="22" r="18" stroke="#3F6B4A" stroke-dasharray="113.1 113.1" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">100%</text></svg></div>
+<div class="cd g2" style="opacity:.55"><span class="th f2"></span><div class="tx"><b>ייבוא חדש</b><small>יחכה עד שהרשת תחזור</small></div></div>
+</div>
+<div class="tab g"><span class="on"><svg class="sv"><use href="#home"/></svg>בית</span><span><svg class="sv"><use href="#book"/></svg>המתכונים</span><span class="plus"><svg class="sv"><use href="#plus"/></svg></span><span><svg class="sv"><use href="#fridge"/></svg>המטבח</span><span><svg class="sv"><use href="#cart"/></svg>קניות</span></div>
+</div></div><figcaption><b>אופליין</b>מה ממשיך לעבוד, ומה מחכה</figcaption></figure>
+</div>
+</div></section>
+</main>
+
+<footer class="band approve" id="ok"><div class="wrap">
+<h2>מה צריך לאשר</h2>
+<ol>
+<li><b>הכיוון הכללי</b>: צבעים, טיפוגרפיה וזכוכית. כדאי לנסות גם את המתג "מצב קל" בראש העמוד.</li>
+<li><b>המסכים והזרימות</b>: אונבורדינג, ייבוא, מתכון, בישול, מטבח וקניות.</li>
+<li><b>הטקסטים</b>: שמות הלשוניות, הניסוחים והטון ("חבר/ה שמבין/ה באוכל").</li>
+</ol>
+<p>אפשר להשאיר הערה על כל מסך ישירות בעמוד. אחרי האישור, בשלב 1 הרכיבים האלה נבנים כקוד אמיתי באפליקציה.</p>
+</div></footer>
+
+<script>
+{
+  const btn = document.getElementById('lite');
+  const set = on => {
+    document.body.classList.toggle('lt', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.lastChild.textContent = on ? 'מצב קל פעיל' : 'להציג מצב קל';
+  };
+  let saved = false;
+  try { saved = localStorage.getItem('c2p-lite') === '1'; } catch (e) {}
+  set(saved);
+  btn.addEventListener('click', () => {
+    const on = !document.body.classList.contains('lt');
+    set(on);
+    try { localStorage.setItem('c2p-lite', on ? '1' : '0'); } catch (e) {}
+  });
+}
+</script>
+</body>
+</html>
