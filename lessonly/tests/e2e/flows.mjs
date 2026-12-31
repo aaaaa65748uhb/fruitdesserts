@@ -369,7 +369,7 @@ export async function records(b, url) {
   await p.locator('.notes').getByText('בלי לתרגם בראש').waitFor();
   await u.click('מחיקת הרישום');
   await u.toast('הרישום נמחק');
-  await p.locator('.toasts').getByRole('button', { name: 'ביטול' }).click();
+  await p.locator('.toasts').getByRole('button', { name: 'ביטול' }).last().click();
   await p.locator('.notes').getByText('בלי לתרגם בראש').waitFor();
   await p.getByRole('group', { name: 'חלקי התיק' }).getByRole('button', { name: 'שיעורי בית' }).click();
   await has(u.main(), 'ציון 92', 'עבודה יפה');
@@ -485,7 +485,7 @@ export async function money(b, url) {
 
   // Backup, delete, restore from the file, restore the automatic copy.
   await u.nav('הגדרות');
-  const file = await saved(p, () => u.main().getByRole('link', { name: 'הורדת גיבוי מלא' }).click(), 'backup.json');
+  const file = await saved(p, () => u.main().getByRole('link', { name: /הורדת גיבוי מלא|שמירת גיבוי/ }).click(), 'backup.json');
   assert.ok(!/password|scrypt|token/i.test(readFileSync(file, 'utf8')), 'the backup must not hold secrets');
   await u.send('DELETE', `/api/students/${s}`, {});
   await u.addStudent('נוסף אחרי הגיבוי');
@@ -556,7 +556,7 @@ export async function phone(b, url) {
   await u.sheet('עריכה והזזה');
   await p.goBack(); await u.sheet(/אלכסנדרה/);
   await p.goBack(); await u.noSheet();
-  assert.equal(new URL(p.url()).pathname, '/');
+  assert.equal(u.path(), '/');
 
   // Dragging the handle down closes a dialog.
   await p.locator('.line').first().click();

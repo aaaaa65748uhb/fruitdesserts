@@ -1,16 +1,20 @@
-// Presses every button of the real app in a real browser. Usage: npm run build && npm run test:e2e [name…]
+// Presses every button of the real app in a real browser.
+//   npm run build && npm run test:e2e [name…]
+//   npm run build:phone && npm run test:phone [name…]
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as flows from './flows.mjs';
-import { browser, freePort, out, startServer, User } from './kit.mjs';
+import * as phoneFlows from './phone.mjs';
+import { browser, freePort, out, startFiles, startServer, User } from './kit.mjs';
 
-const only = process.argv.slice(2);
+const local = process.argv.includes('--phone');
+const only = process.argv.slice(2).filter((x) => x !== '--phone');
 const dir = mkdtempSync(join(tmpdir(), 'lessonly-e2e-'));
 const port = await freePort(), port2 = await freePort();
 // The restart test turns its own copy off and on, so it can run beside the others.
-const [server, first, b] = await Promise.all([startServer(join(dir, 'a'), port), startServer(join(dir, 'b'), port2), browser()]);
+const [server, first, b] = await Promise.all(local ? [startFiles(port), startFiles(port2), browser()] : [startServer(join(dir, 'a'), port), startServer(join(dir, 'b'), port2), browser()]);
 let second = first;
 let failed = 0;
 const run = async (name, f) => {
@@ -50,8 +54,11 @@ try {
     assert.equal((await u.get('/api/students'))[0].notes, 'נכתב בזמן שהשרת כבוי');
     await u.close('restart');
   };
-  await Promise.all([...Object.entries(flows).map(([n, f]) => [n, () => f(b, server.url)]), ['restart', restart]].filter(([n]) => !only.length || only.includes(n)).map(([n, f]) => run(n, f)));
-  const log = (server.log() + second.log()).split('\n').filter((l) => /"level":(50|60)/.test(l));
+  // Signing in belongs to the server edition; the phone edition has flows of its own.
+  const { account, ...shared } = flows;
+  const all = local ? [...Object.entries({ ...shared, ...phoneFlows }).map(([n, f]) => [n, () => f(b, server.url)])] : [...Object.entries(flows).map(([n, f]) => [n, () => f(b, server.url)]), ['restart', restart]];
+  await Promise.all(all.filter(([n]) => !only.length || only.includes(n)).map(([n, f]) => run(n, f)));
+  const log = local ? [] : (server.log() + second.log()).split('\n').filter((l) => /"level":(50|60)/.test(l));
   if (log.length) { failed++; console.log('FAIL  server errors\n', log.slice(0, 3).join('\n')); }
 } finally {
   await b.close();

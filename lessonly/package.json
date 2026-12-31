@@ -10,10 +10,13 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "vite build",
+    "build:phone": "vite build --mode phone",
+    "engine": "node scripts/engine.mjs",
     "start": "node server/index.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test tests/server/*.test.ts",
-    "test:e2e": "node tests/e2e/run.mjs"
+    "test:e2e": "node tests/e2e/run.mjs",
+    "test:phone": "node tests/e2e/run.mjs --phone"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",

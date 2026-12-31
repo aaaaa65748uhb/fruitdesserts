@@ -1,8 +1,7 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import { type App, f, HttpError, parse, settingsSchema, withDefaults } from './http.ts';
-import type { Me } from '../shared/types.ts';
+import { type App, f, HttpError, parse, withDefaults } from './http.ts';
 
 const COOKIE = 'lessonly_sid';
 const SESSION_DAYS = 90;
@@ -146,17 +145,6 @@ export function authRoutes(app: App, opts: { signup: boolean }) {
   http.post('/api/auth/logout', async (req, reply) => {
     await db.query('delete from sessions where token_hash = $1', [req.sid]);
     reply.clearCookie(COOKIE, { path: '/' });
-    return { ok: true };
-  });
-
-  http.get('/api/me', async (req): Promise<Me> => ({ ...req.teacher, vapid_public_key: app.vapid.publicKey }));
-
-  http.patch('/api/me', async (req) => {
-    const b = parse(z.object({ name: f.name.optional(), timezone: f.timezone.optional(), settings: settingsSchema.partial().optional() }), req.body);
-    const t = req.teacher;
-    await db.query('update teachers set name = $2, timezone = $3, settings = $4::jsonb where id = $1',
-      [t.id, b.name ?? t.name, b.timezone ?? t.timezone, JSON.stringify({ ...t.settings, ...b.settings })]);
-    app.poke();
     return { ok: true };
   });
 

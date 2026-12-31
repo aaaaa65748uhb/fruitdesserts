@@ -9,8 +9,10 @@ import { authRoutes } from './auth.ts';
 import { backupRoutes } from './backup.ts';
 import type { DB } from './db.ts';
 import { type App, HttpError } from './http.ts';
-import { loadVapid, reminderRoutes, startScheduler } from './reminders.ts';
+import { deliver, loadVapid, pushRoutes, startScheduler } from './push.ts';
+import { reminderRoutes } from './reminders.ts';
 import { lessonRoutes } from './routes/lessons.ts';
+import { meRoutes } from './routes/me.ts';
 import { homeworkRoutes, paymentRoutes } from './routes/money.ts';
 import { overviewRoutes } from './routes/overview.ts';
 import { studentRoutes } from './routes/students.ts';
@@ -71,9 +73,11 @@ export async function buildApp(o: Options): Promise<App> {
 
   const app: App = {
     http, db: o.db, now: o.now ?? (() => new Date()), poke: () => {}, vapid: await loadVapid(o.db), pushHosts: o.pushHosts ?? PUSH_SERVICES,
+    deliver: (id, fresh) => void deliver(app, id, fresh).catch((e) => http.log.error(e)),
   };
 
   authRoutes(app, { signup: o.signup ?? true });
+  meRoutes(app);
   studentRoutes(app);
   lessonRoutes(app);
   paymentRoutes(app);
@@ -81,6 +85,7 @@ export async function buildApp(o: Options): Promise<App> {
   overviewRoutes(app);
   backupRoutes(app);
   reminderRoutes(app);
+  pushRoutes(app);
 
   const web = o.web && existsSync(join(o.web, 'index.html')) ? o.web : null;
   if (web) {

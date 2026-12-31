@@ -5,6 +5,8 @@ import { count, fromStudents } from '../../../shared/text.ts';
 import { diffDays, fmtLong, fmtMin, fmtRelative, MONTHS, nowIn } from '../../../shared/time.ts';
 import type { Dashboard as Data, Lesson } from '../../../shared/types.ts';
 import { client, useApi, useMe } from '../api.ts';
+import { PHONE } from '../edition.ts';
+import { BackupReminder } from '../phone/Start.tsx';
 import { useSheets } from '../sheets.tsx';
 import { Avatar, Button, Empty, Money, PayTag, Ready, StatusTag } from '../ui.tsx';
 
@@ -43,7 +45,7 @@ export function Dashboard() {
   return (
     <>
       <div className="page-head"><div><h1>{greeting(now.min)}, {me.name.split(' ')[0]}</h1><p>{fmtLong(now.date)}</p></div></div>
-      <Ready q={q} rows={6}>{(d) => (d.students_total === 0 ? <Start /> : <Board d={d} now={now} />)}</Ready>
+      <Ready q={q} rows={6}>{(d) => (d.students_total === 0 ? <Start /> : <>{PHONE && <BackupReminder />}<Board d={d} now={now} /></>)}</Ready>
     </>
   );
 }

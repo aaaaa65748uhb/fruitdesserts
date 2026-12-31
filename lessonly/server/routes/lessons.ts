@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { Q } from '../db.ts';
 import { type App, f, HttpError, idParam, like, notFound, parse, type Teacher, today, where } from '../http.ts';
@@ -97,7 +96,7 @@ export function lessonRoutes(app: App) {
       const rows = await q.query(`
         insert into lessons (teacher_id, student_id, date, start_min, duration, price, series_id)
         select $1, $2, d, $4, $5, $6, $7 from unnest($3::date[]) as d returning id, date`,
-        [t.id, student, dates, b.start_min, b.duration, b.price, dates.length > 1 ? randomUUID() : null]);
+        [t.id, student, dates, b.start_min, b.duration, b.price, dates.length > 1 ? crypto.randomUUID() : null]);
       return { id: rows.find((r) => r.date === b.date)!.id, student_id: student, count: rows.length };
     });
     app.poke();

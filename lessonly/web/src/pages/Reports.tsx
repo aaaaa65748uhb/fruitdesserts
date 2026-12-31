@@ -1,3 +1,5 @@
+import { FileLink } from '../files.tsx';
+import { isApple, PHONE } from '../edition.ts';
 import { ChevronDown, FileSpreadsheet, Printer } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -23,8 +25,9 @@ export default function Reports() {
       <div className="page-head">
         <h1>דוחות</h1>
         <div className="actions no-print">
-          <a className="btn soft" href={`/api/export.xlsx?year=${year}${month ? `&month=${month}` : ''}`} download><FileSpreadsheet size={18} /><span>Excel</span></a>
-          <Button icon={<Printer size={18} />} onClick={() => print()}>הדפסה או PDF</Button>
+          <FileLink className="btn soft" href={`/api/export.xlsx?year=${year}${month ? `&month=${month}` : ''}`}><FileSpreadsheet size={18} /><span>Excel</span></FileLink>
+          {/* Printing from an app on an iPhone's home screen is not dependable. */}
+          {!(PHONE && isApple()) && <Button icon={<Printer size={18} />} onClick={() => print()}>הדפסה או PDF</Button>}
         </div>
       </div>
       <p className="print-only">{me.name} · {period} · הופק ב־{fmtDate(nowIn(me.timezone).date)}</p>

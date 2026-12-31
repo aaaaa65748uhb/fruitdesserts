@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import type { Q } from './db.ts';
 import { type App, f, HttpError, idParam, notFound, parse, settingsSchema, type Teacher, today } from './http.ts';
@@ -15,6 +14,8 @@ const backupSchema = z.object({
   app: z.literal('lessonly', 'זה לא קובץ גיבוי של Lessonly.'),
   version: z.literal(1, 'קובץ הגיבוי נוצר בגרסה אחרת של Lessonly.'),
   created_at: stamp,
+  /** Whose diary it is. Missing in older files. */
+  name: f.name.optional(),
   settings: settingsSchema.partial(),
   students: z.array(z.object({
     id: f.id, name: f.name, phone: f.phone, email: z.string().max(200), subject: f.short, price: f.price, duration: f.duration,
@@ -40,7 +41,7 @@ const TABLES = ['students', 'lessons', 'payments', 'homework', 'student_notes'] 
 const COLUMNS = Object.fromEntries(TABLES.map((t) => [t, Object.keys((backupSchema.shape[t] as z.ZodArray<z.ZodObject>).element.shape)]));
 
 async function dump(q: Q, t: Teacher, now: Date): Promise<Backup> {
-  const out: any = { app: 'lessonly', version: 1, created_at: now.toISOString(), settings: t.settings };
+  const out: any = { app: 'lessonly', version: 1, created_at: now.toISOString(), name: t.name, settings: t.settings };
   for (const table of TABLES) out[table] = await q.query(`select ${COLUMNS[table]!.join(', ')} from ${table} where teacher_id = $1 order by created_at, id`, [t.id]);
   return JSON.parse(JSON.stringify(out));
 }
@@ -68,7 +69,7 @@ async function restore(app: App, t: Teacher, b: Backup) {
   const ids = new Map<string, string>();
   const fresh = (id: string | null) => {
     if (id === null) return null;
-    if (!ids.has(id)) ids.set(id, randomUUID());
+    if (!ids.has(id)) ids.set(id, crypto.randomUUID());
     return ids.get(id)!;
   };
   const owner = new Map(b.lessons.map((l) => [l.id, l.student_id]));
@@ -194,6 +195,6 @@ export function backupRoutes(app: App) {
     ];
     const period = b.year ? `-${b.year}${b.month ? `-${String(b.month).padStart(2, '0')}` : ''}` : '';
     reply.header('content-disposition', `attachment; filename="lessonly-report${period}.xlsx"`).type('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    return Buffer.from(workbook(sheets));
+    return workbook(sheets);
   });
 }

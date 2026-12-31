@@ -18,6 +18,13 @@ export class ApiError extends Error {
 const OFFLINE = 'אין חיבור לשרת. כדאי לבדוק את האינטרנט ולנסות שוב.';
 
 export async function api<T = any>(method: string, url: string, body?: unknown): Promise<T> {
+  // Written out, so the ordinary build leaves the phone's engine out.
+  if (import.meta.env.MODE === 'phone') {
+    const { handle } = await import('./phone/local.ts');
+    const r = await handle(method, url, body);
+    if (r.status !== 200) throw new ApiError(r.status, r.data);
+    return r.data as T;
+  }
   let res: Response;
   try {
     res = await fetch(url, {
@@ -39,6 +46,8 @@ export const client = new QueryClient({
     queries: {
       queryFn: ({ queryKey }) => api('GET', queryKey[0] as string),
       staleTime: 10_000,
+      // The phone edition has nothing to wait for when there is no internet.
+      networkMode: import.meta.env.MODE === 'phone' ? 'always' : 'online',
       retry: (n, e) => n < 2 && !(e instanceof ApiError && e.status >= 400 && e.status < 500),
     },
   },

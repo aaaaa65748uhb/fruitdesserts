@@ -3,11 +3,13 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router';
 import type { Me, Notification } from '../../shared/types.ts';
 import { client, MeContext, useApi, useMe, useSave } from './api.ts';
+import { PHONE } from './edition.ts';
 import { DeleteLessonSheet, FinishSheet, LessonFormSheet, LessonSheet, MissedSheet } from './forms/lesson.tsx';
 import { DeleteStudentSheet, HomeworkFormSheet, PaymentFormSheet, ShareSheet, StudentFormSheet } from './forms/others.tsx';
 import { Auth, RecoverySheet } from './pages/Auth.tsx';
 import { Dashboard } from './pages/Dashboard.tsx';
 import { BellSheet, SearchSheet } from './pages/Finder.tsx';
+import { Welcome } from './phone/Start.tsx';
 import { type Sheet, SheetFrame, SheetProvider, useSheets } from './sheets.tsx';
 import { Button, Empty, Failed, getTheme, Loading, setTheme } from './ui.tsx';
 
@@ -52,6 +54,7 @@ export function App() {
     );
   }
   if (me.error && me.error.status !== 401) return <div className="boot"><Failed message={me.error.message} retry={me.refetch} /></div>;
+  if (PHONE) return <Welcome />;
   return <Auth onSignedIn={(c) => { setCode(c); client.clear(); void client.invalidateQueries(); void me.refetch(); }} />;
 }
 
@@ -101,7 +104,7 @@ function Shell({ code, onCode }: { code: string | null; onCode: () => void }) {
 
   return (
     <div className="shell">
-      <a className="skip" href="#main">דילוג לתוכן</a>
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')!.focus(); }}>דילוג לתוכן</a>
       <aside className="side">
         <Link to="/" aria-label="Lessonly – למסך הראשי"><Logo /></Link>
         <Button kind="primary" icon={<Plus size={19} />} onClick={() => open({ k: 'lesson-form' })}>שיעור חדש</Button>
@@ -112,8 +115,8 @@ function Shell({ code, onCode }: { code: string | null; onCode: () => void }) {
         <Link to="/" aria-label="Lessonly – למסך הראשי"><Logo /></Link>
         <span /><button className="icon-btn" aria-label="חיפוש" onClick={() => open({ k: 'search' })}><Search size={22} /></button><BellButton />
       </header>
-      <main id="main">
-        {!online && <p className="notice red offline"><WifiOff size={17} />אין חיבור לאינטרנט. אפשר לצפות במה שכבר נטען, ושמירה תתאפשר כשהחיבור יחזור.</p>}
+      <main id="main" tabIndex={-1}>
+        {!online && !PHONE && <p className="notice red offline"><WifiOff size={17} />אין חיבור לאינטרנט. אפשר לצפות במה שכבר נטען, ושמירה תתאפשר כשהחיבור יחזור.</p>}
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
@@ -179,11 +182,11 @@ function MoreSheet() {
   const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark');
   const signOut = useSignOut();
   return (
-    <SheetFrame title={me.name} sub={me.email}>
+    <SheetFrame title={me.name} sub={PHONE ? undefined : me.email}>
       <div className="menu">
         {NAV.slice(3).map((n) => <button key={n.to} onClick={() => navigate(n.to, { replace: true })}><n.icon size={22} /><span><b>{n.label}</b></span></button>)}
         <button onClick={() => { setTheme(dark ? 'light' : 'dark'); setDark(!dark); }}>{dark ? <Sun size={22} /> : <Moon size={22} />}<span><b>{dark ? 'מצב בהיר' : 'מצב כהה'}</b>{getTheme() === 'auto' && <small>כרגע לפי המכשיר</small>}</span></button>
-        <button onClick={signOut}><LogOut size={22} /><span><b>יציאה מהחשבון</b></span></button>
+        {!PHONE && <button onClick={signOut}><LogOut size={22} /><span><b>יציאה מהחשבון</b></span></button>}
       </div>
     </SheetFrame>
   );

@@ -1,2 +1,4 @@
 *.bat text eol=crlf
 *.command text eol=lf
+*.bin binary
+app/** -text linguist-generated

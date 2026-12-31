@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { nowIn, zonedToEpoch } from '../../shared/time.ts';
-import { startScheduler } from '../../server/reminders.ts';
+import { startScheduler } from '../../server/push.ts';
 import { Client, type Running, startApp } from './helpers.ts';
 
 let r: Running;

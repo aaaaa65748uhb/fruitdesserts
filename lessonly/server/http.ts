@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { FastifyInstance } from 'fastify';
 import type { DB } from './db.ts';
-import { DEFAULT_SETTINGS, HOMEWORK_STATUSES, LESSON_STATUSES, LIST_MAX, METHODS, type Settings } from '../shared/types.ts';
+import { DEFAULT_SETTINGS, HOMEWORK_STATUSES, LESSON_STATUSES, LIST_MAX, METHODS, type Notification, type Settings } from '../shared/types.ts';
 import { isValidTimezone, nowIn } from '../shared/time.ts';
 
 export interface Teacher { id: string; name: string; email: string; timezone: string; settings: Settings }
@@ -16,6 +16,8 @@ export interface App {
   now: () => Date;
   /** Something that affects reminders changed; re-plan the next wake-up. */
   poke: () => void;
+  /** Shows new reminders outside the app too, where that is possible. */
+  deliver: (teacherId: string, fresh: Notification[]) => void;
   vapid: { publicKey: string; privateKey: string };
   pushHosts: RegExp;
 }
