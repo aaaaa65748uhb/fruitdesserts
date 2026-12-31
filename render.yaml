@@ -1,0 +1,21 @@
+# Puts Lessonly (the lessonly/ folder) on Render's free plan.
+# The steps are in lessonly/README.md. Nothing here touches the FridgeTok app.
+services:
+  - type: web
+    name: lessonly
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: lessonly
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # The address of the Postgres database. Render asks for it once and keeps it secret.
+      - key: DATABASE_URL
+        sync: false
+      # Only the first person to open the site can create an account.
+      - key: SIGNUP
+        value: closed
